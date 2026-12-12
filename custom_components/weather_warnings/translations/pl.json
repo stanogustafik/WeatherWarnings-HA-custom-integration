@@ -1,0 +1,176 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Dodaj obserwowaną lokalizację",
+        "description": "Jak określić lokalizację, dla której mają być śledzone ostrzeżenia?",
+        "menu_options": {
+          "home": "Lokalizacja domu (z ustawień Home Assistant)",
+          "coordinates": "Wybierz miejsce na mapie",
+          "area": "Wybierz kraj i powiat z listy",
+          "entity": "Śledź lokalizację osoby lub urządzenia"
+        }
+      },
+      "home": {
+        "title": "Lokalizacja domu",
+        "description": "Twój dom znajduje się na obszarze {area} ({region}). Ostrzeżenia będą zgodne z lokalizacją domu ustawioną w Home Assistant.",
+        "data": {
+          "name": "Nazwa (opcjonalnie)"
+        }
+      },
+      "coordinates": {
+        "title": "Miejsce na mapie",
+        "description": "Przesuń pinezkę w miejsce, które chcesz obserwować. Powiat zostanie określony automatycznie.",
+        "data": {
+          "location": "Lokalizacja",
+          "name": "Nazwa (opcjonalnie)"
+        }
+      },
+      "area": {
+        "title": "Kraj",
+        "data": {
+          "country": "Kraj"
+        }
+      },
+      "area_select": {
+        "title": "Okres / ORP / powiat",
+        "description": "Obszary według podziału stosowanego przez {provider}.",
+        "data": {
+          "area": "Okres / ORP / powiat",
+          "name": "Nazwa (opcjonalnie)"
+        }
+      },
+      "entity": {
+        "title": "Osoba lub urządzenie",
+        "description": "Ostrzeżenia będą zgodne z bieżącą lokalizacją wybranej osoby lub urządzenia (np. telefonu z aplikacją Home Assistant).",
+        "data": {
+          "entity_id": "Osoba lub urządzenie",
+          "name": "Nazwa (opcjonalnie)"
+        }
+      }
+    },
+    "error": {
+      "outside_supported": "To miejsce nie znajduje się w obsługiwanym kraju (obecnie Słowacja, Czechy i Polska)."
+    },
+    "abort": {
+      "already_configured": "Ta lokalizacja jest już obserwowana.",
+      "home_outside": "Lokalizacja Twojego domu nie znajduje się w obsługiwanym kraju (obecnie Słowacja, Czechy i Polska). Wybierz miejsce na mapie lub z listy."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Opcje",
+        "data": {
+          "language": "Język ostrzeżeń",
+          "scan_interval": "Interwał aktualizacji (min)",
+          "descriptions": "Pobieraj pełną treść ostrzeżenia"
+        },
+        "data_description": {
+          "language": "Język nazw zjawisk, tekstów w stanach sensorów i w kalendarzu. Nazwy encji są zgodne z językiem Home Assistant. Pełne treści ostrzeżeń pochodzą ze źródła: SHMÚ publikuje je tylko po słowacku, ČHMÚ po czesku i angielsku, IMGW tylko po polsku."
+        }
+      }
+    }
+  },
+  "selector": {
+    "country": {
+      "options": {
+        "sk": "Słowacja (SHMÚ)",
+        "cz": "Czechy (ČHMÚ)",
+        "pl": "Polska (IMGW-PIB)"
+      }
+    },
+    "language": {
+      "options": {
+        "auto": "Jak w Home Assistant",
+        "sk": "Slovenčina",
+        "cs": "Čeština",
+        "pl": "Polski",
+        "en": "English"
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "area": {
+        "name": "Obszar"
+      },
+      "level_current": {
+        "name": "Aktualny stopień ostrzeżenia"
+      },
+      "level_today": {
+        "name": "Stopień ostrzeżenia dziś"
+      },
+      "level_tomorrow": {
+        "name": "Stopień ostrzeżenia jutro"
+      },
+      "level_day_after": {
+        "name": "Stopień ostrzeżenia pojutrze"
+      },
+      "active_warnings": {
+        "name": "Liczba obowiązujących ostrzeżeń"
+      },
+      "active_phenomena": {
+        "name": "Obowiązuje teraz"
+      },
+      "all_warnings": {
+        "name": "Wszystkie ostrzeżenia"
+      },
+      "last_update": {
+        "name": "Aktualizacja źródła"
+      },
+      "next_update": {
+        "name": "Następna aktualizacja źródła"
+      },
+      "warnings_today": {
+        "name": "Ostrzeżenia dziś"
+      },
+      "warnings_tomorrow": {
+        "name": "Ostrzeżenia jutro"
+      },
+      "warnings_day_after": {
+        "name": "Ostrzeżenia pojutrze"
+      },
+      "next_warning": {
+        "name": "Najbliższe ostrzeżenie"
+      },
+      "situation": {
+        "name": "Opis sytuacji"
+      }
+    },
+    "binary_sensor": {
+      "warning_active": {
+        "name": "Ostrzeżenie obowiązuje",
+        "state": {
+          "on": "Tak",
+          "off": "Nie"
+        }
+      },
+      "warning_today": {
+        "name": "Ostrzeżenie dziś",
+        "state": {
+          "on": "Tak",
+          "off": "Nie"
+        }
+      },
+      "warning_tomorrow": {
+        "name": "Ostrzeżenie jutro",
+        "state": {
+          "on": "Tak",
+          "off": "Nie"
+        }
+      }
+    },
+    "calendar": {
+      "calendar": {
+        "name": "Ostrzeżenia"
+      }
+    }
+  },
+  "issues": {
+    "source_format": {
+      "title": "{provider}: zmienił się format danych",
+      "description": "Nie można odczytać ostrzeżeń z {provider}, ponieważ źródło zmieniło format danych ({error}). Do czasu aktualizacji integracji ostrzeżenia dla tych lokalizacji są niedostępne. Sprawdź, czy w HACS jest dostępna aktualizacja Weather Warnings."
+    }
+  }
+}

@@ -33,10 +33,10 @@
         }
       },
       "area_select": {
-        "title": "District / ORP",
+        "title": "District / ORP / county",
         "description": "Areas as used by {provider}.",
         "data": {
-          "area": "District / ORP",
+          "area": "District / ORP / county",
           "name": "Name (optional)"
         }
       },
@@ -50,11 +50,11 @@
       }
     },
     "error": {
-      "outside_supported": "This place is not in a supported country (currently Slovakia and Czechia)."
+      "outside_supported": "This place is not in a supported country (currently Slovakia, Czechia and Poland)."
     },
     "abort": {
       "already_configured": "This location is already being watched.",
-      "home_outside": "Your home location is not in a supported country (currently Slovakia and Czechia). Pick a place on the map or from the list instead."
+      "home_outside": "Your home location is not in a supported country (currently Slovakia, Czechia and Poland). Pick a place on the map or from the list instead."
     }
   },
   "options": {
@@ -67,7 +67,7 @@
           "descriptions": "Download full warning text"
         },
         "data_description": {
-          "language": "Language of phenomenon names, texts in sensor states and the calendar. Entity names follow the Home Assistant language. Full warning texts are published by SHMÚ only in Slovak; ČHMÚ texts are in Czech or English."
+          "language": "Language of phenomenon names, texts in sensor states and the calendar. Entity names follow the Home Assistant language. Full warning texts come from the source: SHMÚ publishes them in Slovak only, ČHMÚ in Czech and English, IMGW in Polish only."
         }
       }
     }
@@ -76,7 +76,8 @@
     "country": {
       "options": {
         "sk": "Slovakia (SHMÚ)",
-        "cz": "Czechia (ČHMÚ)"
+        "cz": "Czechia (ČHMÚ)",
+        "pl": "Poland (IMGW-PIB)"
       }
     },
     "language": {
@@ -84,6 +85,7 @@
         "auto": "Same as Home Assistant",
         "sk": "Slovenčina",
         "cs": "Čeština",
+        "pl": "Polski",
         "en": "English"
       }
     }
@@ -131,6 +133,9 @@
       },
       "next_warning": {
         "name": "Next warning"
+      },
+      "situation": {
+        "name": "Situation details"
       }
     },
     "binary_sensor": {

@@ -1,0 +1,153 @@
+<p align="center"><img src="../custom_components/weather_warnings/brand/logo@2x.png" alt="Weather Warnings" width="380"></p>
+
+[English](../README.md) | [Slovensky](README.sk.md) | **Česky** | [Polski](README.pl.md)
+
+# Weather Warnings – výstrahy před nebezpečným počasím pro Home Assistant
+
+Integrace přebírá **oficiální výstrahy národních meteorologických služeb** pro konkrétní území (okres, ORP, powiat …) a vytváří z nich senzory a kalendář: co platí **právě teď**, co přijde jako **nejbližší** a jaké výstrahy jsou vydány na **dnes, zítra a pozítří** – včetně celého textu výstrahy.
+
+Cílem je postupně pokrýt co nejvíce evropských zemí. Zatím podporované:
+
+| Země | Zdroj | Území | Formát dat |
+|---|---|---|---|
+| 🇸🇰 Slovensko | [SHMÚ](https://www.shmu.sk/sk/?page=987) | 72 okresů | HTML stránka výstrah |
+| 🇨🇿 Česko | [ČHMÚ](https://vystrahy-cr.chmi.cz/) | 206 ORP (obcí s rozšířenou působností) | CAP 1.2 (standard) |
+| 🇵🇱 Polsko | [IMGW-PIB](https://meteo.imgw.pl/) | 380 okresů (powiatů) | veřejné JSON API |
+
+## Instalace
+
+**HACS:** HACS → Integrace → ⋮ → *Custom repositories* → `https://github.com/stanogustafik/WeatherWarnings-HA-custom-integration`, kategorie *Integration* → nainstalovat → restartovat HA.
+
+**Ručně:** složku `custom_components/weather_warnings` zkopírujte do `config/custom_components/` a restartujte HA.
+
+## Přidání sledované lokality
+
+**Nastavení → Zařízení a služby → Přidat integraci → „Weather Warnings“** a vyberte, jak určit lokalitu:
+
+| Způsob | Co dělá |
+|---|---|
+| **Poloha domova** | Území se určí z polohy domova v nastavení HA. |
+| **Místo na mapě** | Posunete špendlík, okres / ORP / powiat se určí automaticky. |
+| **Země a území ze seznamu** | Výběr země a poté okresu / ORP / powiatu. |
+| **Poloha osoby nebo zařízení** | Sleduje `person.*` nebo `device_tracker.*` (např. telefon s aplikací HA). Když se přesune, výstrahy se přepnou na nové území – i mezi zeměmi. Mimo podporované země jsou výstrahy *nedostupné* a senzor Území ukáže „Mimo podporované území“. |
+
+Lokalit můžete přidat libovolně mnoho (např. dva okresy) – další přidáte přes **Weather Warnings → Přidat službu**. Každá lokalita je samostatné zařízení s vlastními entitami. Data jednoho zdroje se stahují jednou pro všechny lokality v dané zemi.
+
+## Možnosti
+
+V možnostech lokality (**Weather Warnings → ⚙️**) lze nastavit:
+
+* **Jazyk výstrah** – *Podle Home Assistantu* (výchozí), slovenština, čeština, polština nebo angličtina. Týká se názvů jevů, textů ve stavech senzorů a kalendáře. Názvy samotných entit se řídí jazykem Home Assistantu.
+  * Plný text výstrahy pochází ze zdroje: SHMÚ jej publikuje jen slovensky, ČHMÚ česky a anglicky, IMGW jen polsky. Názvy jevů integrace překládá sama.
+* **Interval aktualizace** – výchozí 15 min.
+* **Stahovat plný text výstrahy** (SHMÚ).
+
+## Entity (pro každou lokalitu)
+
+| Entita | Stav | Atributy |
+|---|---|---|
+| **Platí nyní** | např. `Sněžení (2), Vítr na horách (1)` nebo `Žádné` | `phenomena`, `warnings` |
+| **Výstrahy dnes / zítra / pozítří** | všechny výstrahy dne i s časem, např. `Sněžení (2) celý den, Vítr na horách (1) od 13:00` | `date`, `level`, `color`, `phenomena`, `warnings` |
+| **Nejbližší výstraha** | výstraha, která ještě nezačala, např. `Vítr na horách (1) – dnes 13:00` | `phenomenon`, `level`, `start`, `end`, `description` … |
+| **Popis situace** | platné a nadcházející výstrahy, např. `Sněžení (2), Vítr na horách (1)` | `text` – celý text všech výstrah (Markdown), `warnings` |
+| **Výstrahy** (kalendář) | každá výstraha je událost od–do s textem a doporučeními | – |
+| Aktuální stupeň výstrahy | 0–3, nejvyšší stupeň právě platných výstrah | `color`, `phenomena`, `warnings` |
+| Stupeň výstrahy dnes / zítra / pozítří | 0–3 | `date`, `color`, `phenomena`, `warnings` |
+| Území | název okresu / ORP / powiatu | `country`, `area_code`, `region`, `source`, `latitude`, `longitude` |
+| Výstraha platí / dnes / zítra (binární) | Ano / Ne | `level`, `phenomena` |
+| *Diagnostika:* Počet platných výstrah, Všechny výstrahy, Aktualizace zdroje | | |
+
+Stupně: **0** bez výstrahy, **1** žlutá, **2** oranžová, **3** červená (stejně pro všechny země).
+
+Každá položka v atributu `warnings`:
+
+```yaml
+phenomenon: Rizikové sněhové jevy   # název jevu v jazyce výstrah
+phenomenon_id: snow-ice             # stabilní klíč jevu (nezávislý na jazyce)
+level: 1
+start: "2026-12-11T18:00:00+01:00"
+end: "2026-12-14T00:00:00+01:00"    # null = do odvolání
+probability: 80                      # % – pokud zdroj uvádí (IMGW)
+description: "Sněžení s tvorbou sněhové pokrývky …"
+instruction: "Jezdit a chodit velmi opatrně …"   # pokud zdroj uvádí (ČHMÚ)
+```
+
+Stav se přepne přesně v čase začátku a konce výstrahy, nečeká na další stažení dat.
+
+## Příklady
+
+Karta s přehledem:
+
+```yaml
+type: entities
+title: Výstrahy – Domov
+entities:
+  - sensor.domov_plati_nyni
+  - sensor.domov_nejblizsi_vystraha
+  - sensor.domov_vystrahy_dnes
+  - sensor.domov_vystrahy_zitra
+```
+
+Celý text výstrah – jako detail území na webu zdroje:
+
+```yaml
+type: markdown
+title: Výstrahy – Domov
+content: "{{ state_attr('sensor.domov_popis_situace', 'text') }}"
+```
+
+Notifikace při začátku každé výstrahy (přes kalendář):
+
+```yaml
+automation:
+  - alias: "Výstraha – notifikace"
+    triggers:
+      - trigger: calendar
+        event: start
+        entity_id: calendar.domov_vystrahy
+    actions:
+      - action: notify.mobile_app_telefon
+        data:
+          title: "⚠️ {{ trigger.calendar_event.summary }}"
+          message: "{{ trigger.calendar_event.description }}"
+```
+
+ID entit závisí na názvu lokality a jazyce Home Assistantu.
+
+## Spolehlivost
+
+* Výstrahy se **každý den mění – to je v pořádku**, integrace vždy čte to, co zdroj právě zveřejňuje (každých 15 min).
+* Problém nastane jen tehdy, když **zdroj změní formát** svých dat. Proto:
+  * všude, kde existuje, se používá standardní nebo oficiální strojový formát (CAP u ČHMÚ, veřejné API u IMGW),
+  * každý den běží na GitHubu [automatická kontrola](../.github/workflows/live-check.yml) proti živým datům všech zdrojů – při změně formátu přijde správci e-mail dříve, než si toho všimnou uživatelé,
+  * pokud by se formát změnil, entity dotčené země budou *nedostupné* (ne chybné) a v HA se zobrazí **oprava (Repairs)** s vysvětlením.
+* Hranice území jsou zjednodušené (přesnost na stovky metrů). Těsně u hranice se může vybrat sousední území; pokud se území dvou zemí překrývají, vyhraje to, ve kterém bod leží hlouběji.
+
+## Přidání další země
+
+1. `custom_components/weather_warnings/providers/<služba>.py` – třída odvozená od `Provider`, která vrátí výstrahy pro všechna území země (`ProviderData`) a uvede jazyky, ve kterých zdroj publikuje (`languages`).
+2. `custom_components/weather_warnings/data/<země>.json` – území s názvy a hranicemi (WGS84), viz `scripts/build_geodata.py`.
+3. Záznam v `providers/__init__.py`, název země v překladech (`selector.country`) a překlady jevů v `phenomena.py`.
+4. Testy s uloženými daty v `tests/fixtures/` a kontrola v `scripts/live_check.py`.
+
+Pokud služba publikuje CAP (většina evropských služeb kvůli MeteoAlarmu), stačí upravit parser ČHMÚ.
+
+## Logo
+
+Ikona a logo jsou přímo v integraci ve složce [`custom_components/weather_warnings/brand/`](../custom_components/weather_warnings/brand). Home Assistant 2026.3 a novější je zobrazí sám, starší verze ukážou místo ikony šedý čtverec. Zdrojové SVG soubory jsou ve složce [`brand/`](../brand).
+
+## Vývoj
+
+```bash
+pip install -r requirements_test.txt
+pytest
+python scripts/live_check.py     # kontrola proti živým datům
+```
+
+## Zdroje dat
+
+* © Slovenský hydrometeorologický ústav (SHMÚ) – výstrahy a hranice okresů
+* © Český hydrometeorologický ústav (ČHMÚ) – výstrahy (CAP) a mapa ORP
+* Číselník ORP (kód CISORP) – Český statistický úřad
+* © Instytut Meteorologii i Gospodarki Wodnej – PIB (IMGW-PIB) – výstrahy
+* Hranice polských okresů: Geoportal (GUGiK), přes [waszkiewiczja/GeoJSON-Polska-Wojewodztwa-Powiaty-Gminy](https://github.com/waszkiewiczja/GeoJSON-Polska-Wojewodztwa-Powiaty-Gminy) (public domain)

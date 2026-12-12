@@ -84,10 +84,12 @@ def _distance_km(area: Area, lon: float, lat: float) -> float:
 def locate(countries: list[str], lat: float, lon: float) -> Area | None:
     """Nájde územie, v ktorom leží bod (blokujúce – volať v executore)."""
     candidates: list[Area] = []
+    containing: list[Area] = []
     for country in countries:
         for area in load_areas(country).values():
             if _contains(area, lon, lat):
-                return area
+                containing.append(area)
+                break  # v rámci krajiny sa územia neprekrývajú
             min_lon, min_lat, max_lon, max_lat = area.bbox
             margin = 0.1
             if (
@@ -95,6 +97,12 @@ def locate(countries: list[str], lat: float, lon: float) -> Area | None:
                 and min_lat - margin <= lat <= max_lat + margin
             ):
                 candidates.append(area)
+    if len(containing) == 1:
+        return containing[0]
+    if containing:
+        # Pri štátnej hranici sa (zjednodušené) územia susedných krajín môžu mierne
+        # prekrývať – vyhrá to, v ktorom leží bod hlbšie (ďalej od jeho hranice).
+        return max(containing, key=lambda area: _distance_km(area, lon, lat))
     best: tuple[float, Area | None] = (math.inf, None)
     for area in candidates:
         dist = _distance_km(area, lon, lat)

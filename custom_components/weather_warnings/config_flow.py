@@ -64,10 +64,12 @@ from .coordinator import async_get_area, async_locate
 from .geo import load_areas
 from .providers import PROVIDERS
 
-HOME_NAME = {"sk": "Domov", "cs": "Domov", "en": "Home"}
+HOME_NAME = {"sk": "Domov", "cs": "Domov", "pl": "Dom", "en": "Home"}
 
 
 def _sort_key(name: str) -> str:
+    # „powiat krakowski“ sa radí pod K, nie pod P
+    name = name.removeprefix("powiat ").replace("ł", "l").replace("Ł", "L")
     norm = unicodedata.normalize("NFKD", name)
     return "".join(c for c in norm if not unicodedata.combining(c)).lower()
 

@@ -21,6 +21,7 @@ class Warning:
     description: str | None = None
     instruction: str | None = None
     icon_url: str | None = None
+    probability: int | None = None  # %, ak zdroj uvádza (IMGW)
 
     @property
     def key(self) -> tuple:
@@ -59,6 +60,8 @@ class Warning:
             data["instruction"] = self.instruction
         if self.icon_url:
             data["icon_url"] = self.icon_url
+        if self.probability is not None:
+            data["probability"] = self.probability
         return data
 
 

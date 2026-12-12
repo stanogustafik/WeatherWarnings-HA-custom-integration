@@ -33,10 +33,10 @@
         }
       },
       "area_select": {
-        "title": "Okres / ORP",
+        "title": "Okres / ORP / powiat",
         "description": "Území podle členění, které používá {provider}.",
         "data": {
-          "area": "Okres / ORP",
+          "area": "Okres / ORP / powiat",
           "name": "Název (nepovinné)"
         }
       },
@@ -50,11 +50,11 @@
       }
     },
     "error": {
-      "outside_supported": "Toto místo není v podporované zemi (zatím Slovensko a Česko)."
+      "outside_supported": "Toto místo není v podporované zemi (zatím Slovensko, Česko a Polsko)."
     },
     "abort": {
       "already_configured": "Tato lokalita se už sleduje.",
-      "home_outside": "Poloha vašeho domova není v podporované zemi (zatím Slovensko a Česko). Vyberte místo na mapě nebo ze seznamu."
+      "home_outside": "Poloha vašeho domova není v podporované zemi (zatím Slovensko, Česko a Polsko). Vyberte místo na mapě nebo ze seznamu."
     }
   },
   "options": {
@@ -67,7 +67,7 @@
           "descriptions": "Stahovat plný text výstrahy"
         },
         "data_description": {
-          "language": "Jazyk názvů jevů, textů ve stavech senzorů a v kalendáři. Názvy entit se řídí jazykem Home Assistantu. Plné texty výstrah SHMÚ publikuje jen slovensky, ČHMÚ česky nebo anglicky."
+          "language": "Jazyk názvů jevů, textů ve stavech senzorů a v kalendáři. Názvy entit se řídí jazykem Home Assistantu. Plné texty výstrah pocházejí ze zdroje: SHMÚ je publikuje jen slovensky, ČHMÚ česky a anglicky, IMGW jen polsky."
         }
       }
     }
@@ -76,7 +76,8 @@
     "country": {
       "options": {
         "sk": "Slovensko (SHMÚ)",
-        "cz": "Česko (ČHMÚ)"
+        "cz": "Česko (ČHMÚ)",
+        "pl": "Polsko (IMGW-PIB)"
       }
     },
     "language": {
@@ -84,6 +85,7 @@
         "auto": "Podle Home Assistantu",
         "sk": "Slovenčina",
         "cs": "Čeština",
+        "pl": "Polski",
         "en": "English"
       }
     }
@@ -131,6 +133,9 @@
       },
       "next_warning": {
         "name": "Nejbližší výstraha"
+      },
+      "situation": {
+        "name": "Popis situace"
       }
     },
     "binary_sensor": {

@@ -4,7 +4,7 @@ import pytest
 
 from custom_components.weather_warnings.geo import load_areas, locate
 
-COUNTRIES = ["sk", "cz"]
+COUNTRIES = ["sk", "cz", "pl"]
 
 
 @pytest.mark.parametrize(
@@ -24,6 +24,21 @@ COUNTRIES = ["sk", "cz"]
         (50.2294, 17.2046, "cz", "Jeseník"),
         (48.8555, 16.0488, "cz", "Znojmo"),
         (50.2239, 12.1950, "cz", "Aš"),  # na západnom okraji ČR
+        (50.0614, 19.9366, "pl", "Kraków"),
+        (52.2297, 21.0122, "pl", "Warszawa"),
+        (54.3520, 18.6466, "pl", "Gdańsk"),
+        (49.2992, 19.9496, "pl", "powiat tatrzański"),  # Zakopane
+        # mestá rozdelené hranicou (rieka Olza) – stred mesta na každej strane
+        (49.7494, 18.6323, "pl", "powiat cieszyński"),  # Cieszyn
+        (49.7461, 18.6262, "cz", "Český Těšín"),
+        (49.9041, 18.3576, "cz", "Bohumín"),
+        (50.4167, 16.1630, "cz", "Náchod"),
+        (50.4430, 16.2430, "pl", "powiat kłodzki"),  # Kudowa-Zdrój
+        (50.9116, 14.6183, "cz", "Varnsdorf"),
+        (48.8127, 14.3175, "cz", "Český Krumlov"),
+        (49.4404, 12.9298, "cz", "Domažlice"),
+        (53.4285, 14.5528, "pl", "Szczecin"),
+        (49.4306, 22.5853, "pl", "powiat bieszczadzki"),  # Ustrzyki Dolne, juhovýchod Poľska
     ],
 )
 def test_locate(lat, lon, country, name):
@@ -32,9 +47,11 @@ def test_locate(lat, lon, country, name):
     assert (area.country, area.name) == (country, name)
 
 
-@pytest.mark.parametrize(("lat", "lon"), [(48.2082, 16.3738), (52.52, 13.405), (47.4979, 19.0402)])
+@pytest.mark.parametrize(
+    ("lat", "lon"), [(48.2082, 16.3738), (52.52, 13.405), (47.4979, 19.0402), (54.6872, 25.2797)]
+)
 def test_locate_outside(lat, lon):
-    """Viedeň, Berlín, Budapešť – mimo podporovaných krajín."""
+    """Viedeň, Berlín, Budapešť, Vilnius – mimo podporovaných krajín."""
     assert locate(COUNTRIES, lat, lon) is None
 
 
@@ -43,3 +60,6 @@ def test_area_lists():
     assert len(load_areas("cz")) == 206
     assert load_areas("cz")["2103"].name == "Brandýs nad Labem-Stará Boleslav"
     assert load_areas("sk")["KS"].region == "Košický kraj"
+    assert len(load_areas("pl")) == 380
+    assert load_areas("pl")["1261"].name == "Kraków"
+    assert load_areas("pl")["1206"].region == "województwo małopolskie"

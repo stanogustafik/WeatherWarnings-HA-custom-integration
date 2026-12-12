@@ -33,10 +33,10 @@
         }
       },
       "area_select": {
-        "title": "Okres / ORP",
+        "title": "Okres / ORP / powiat",
         "description": "Územia podľa členenia, ktoré používa {provider}.",
         "data": {
-          "area": "Okres / ORP",
+          "area": "Okres / ORP / powiat",
           "name": "Názov (nepovinné)"
         }
       },
@@ -50,11 +50,11 @@
       }
     },
     "error": {
-      "outside_supported": "Toto miesto nie je v podporovanej krajine (zatiaľ Slovensko a Česko)."
+      "outside_supported": "Toto miesto nie je v podporovanej krajine (zatiaľ Slovensko, Česko a Poľsko)."
     },
     "abort": {
       "already_configured": "Táto lokalita sa už sleduje.",
-      "home_outside": "Poloha tvojho domova nie je v podporovanej krajine (zatiaľ Slovensko a Česko). Vyber miesto na mape alebo zo zoznamu."
+      "home_outside": "Poloha tvojho domova nie je v podporovanej krajine (zatiaľ Slovensko, Česko a Poľsko). Vyber miesto na mape alebo zo zoznamu."
     }
   },
   "options": {
@@ -67,7 +67,7 @@
           "descriptions": "Sťahovať plný text výstrahy"
         },
         "data_description": {
-          "language": "Jazyk názvov javov, textov v stavoch senzorov a v kalendári. Názvy entít sa riadia jazykom Home Assistantu. Plné texty výstrah SHMÚ publikuje len po slovensky, ČHMÚ po česky alebo anglicky."
+          "language": "Jazyk názvov javov, textov v stavoch senzorov a v kalendári. Názvy entít sa riadia jazykom Home Assistantu. Plné texty výstrah pochádzajú zo zdroja: SHMÚ ich publikuje len po slovensky, ČHMÚ po česky a anglicky, IMGW len po poľsky."
         }
       }
     }
@@ -76,7 +76,8 @@
     "country": {
       "options": {
         "sk": "Slovensko (SHMÚ)",
-        "cz": "Česko (ČHMÚ)"
+        "cz": "Česko (ČHMÚ)",
+        "pl": "Poľsko (IMGW-PIB)"
       }
     },
     "language": {
@@ -84,6 +85,7 @@
         "auto": "Podľa Home Assistantu",
         "sk": "Slovenčina",
         "cs": "Čeština",
+        "pl": "Polski",
         "en": "English"
       }
     }
@@ -131,6 +133,9 @@
       },
       "next_warning": {
         "name": "Najbližšia výstraha"
+      },
+      "situation": {
+        "name": "Popis situácie"
       }
     },
     "binary_sensor": {

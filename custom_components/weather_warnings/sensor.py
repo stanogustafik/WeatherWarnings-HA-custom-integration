@@ -42,8 +42,9 @@ def _warnings_attr(warnings: list[Warning]) -> dict[str, Any]:
 @dataclass(frozen=True, kw_only=True)
 class WarningsSensorDescription(SensorEntityDescription):
     value_fn: Callable[[LocationData, datetime, str], Any]
-    attrs_fn: Callable[[LocationData, datetime], dict[str, Any]] | None = None
+    attrs_fn: Callable[..., dict[str, Any]] | None = None
     is_level: bool = False
+    attrs_need_lang: bool = False  # attrs_fn dostane aj jazyk výstrah
     requires_area: bool = True
 
 
@@ -78,6 +79,23 @@ def _next_attrs(data: LocationData, now: datetime) -> dict[str, Any]:
     if (warning := _next_warning(data, now)) is None:
         return {}
     return {"color": LEVEL_COLORS.get(warning.level), **warning.as_dict()}
+
+
+def _situation_text(data: LocationData, now: datetime, lang: str) -> str:
+    warnings = data.upcoming_warnings(now)
+    if not warnings:
+        return texts.text("none", lang)
+    return texts.join([texts.label(w) for w in warnings])
+
+
+def _situation_attrs(data: LocationData, now: datetime, lang: str) -> dict[str, Any]:
+    """Celý text všetkých platných a budúcich výstrah (Markdown) – pre kartu Markdown."""
+    warnings = data.upcoming_warnings(now)
+    return {
+        "text": "\n\n---\n\n".join(texts.details(w, data.tz, lang) for w in warnings)
+        or texts.text("none", lang),
+        **_warnings_attr(warnings),
+    }
 
 
 def _day_text(day: int, key: str) -> WarningsSensorDescription:
@@ -171,6 +189,13 @@ SENSORS: tuple[WarningsSensorDescription, ...] = (
     _day_text(1, "warnings_tomorrow"),
     _day_text(2, "warnings_day_after"),
     WarningsSensorDescription(
+        key="situation",
+        icon="mdi:text-box-outline",
+        value_fn=_situation_text,
+        attrs_fn=_situation_attrs,
+        attrs_need_lang=True,
+    ),
+    WarningsSensorDescription(
         key="next_warning",
         icon="mdi:clock-alert-outline",
         value_fn=_next_text,
@@ -239,9 +264,12 @@ class WarningsSensor(WarningsEntity, SensorEntity):
 
     @property
     def extra_state_attributes(self) -> dict[str, Any] | None:
-        if self.entity_description.attrs_fn is None:
+        desc = self.entity_description
+        if desc.attrs_fn is None:
             return None
-        return self.entity_description.attrs_fn(self.coordinator.data, dt_util.utcnow())
+        if desc.attrs_need_lang:
+            return desc.attrs_fn(self.coordinator.data, dt_util.utcnow(), self._lang)
+        return desc.attrs_fn(self.coordinator.data, dt_util.utcnow())
 
     @property
     def icon(self) -> str | None:

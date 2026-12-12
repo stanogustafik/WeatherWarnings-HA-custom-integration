@@ -12,6 +12,7 @@ from pytest_homeassistant_custom_component.common import MockConfigEntry
 
 from custom_components.weather_warnings.const import DOMAIN
 from custom_components.weather_warnings.providers.chmi import CAP_URL
+from custom_components.weather_warnings.providers.imgw import API_URL as IMGW_URL
 from custom_components.weather_warnings.providers.shmu import PAGE_URL, POPUP_URL
 
 from .conftest import load_fixture
@@ -27,6 +28,7 @@ def site(aioclient_mock):
         aioclient_mock.get(PAGE_URL.format(day=day), text=load_fixture(f"page_d{day}.html"))
     aioclient_mock.get(POPUP_URL.format(code="BB"), text=load_fixture("popup_bb.html"))
     aioclient_mock.get(CAP_URL, text=load_fixture("chmi_cap.xml"))
+    aioclient_mock.get(IMGW_URL, text=load_fixture("imgw_warnings.json"))
     return aioclient_mock
 
 
@@ -260,3 +262,45 @@ async def test_format_change_raises_repair_issue(hass: HomeAssistant, aioclient_
     issue = ir.async_get(hass).async_get_issue(DOMAIN, "source_format_cz")
     assert issue is not None
     assert issue.translation_placeholders["provider"] == "ČHMÚ"
+
+
+@pytest.mark.parametrize(
+    ("language", "upcoming", "situation_start"),
+    [
+        ("pl", "Oblodzenie (1) – dziś 17:00", "**Oblodzenie – stopień 1**"),
+        ("sk", "Zľadovatenie (1) – dnes 17:00", "**Zľadovatenie – 1. stupeň**"),
+    ],
+)
+async def test_polish_county(hass: HomeAssistant, site, language, upcoming, situation_start) -> None:
+    await _setup(
+        hass,
+        {"mode": "area", "country": "pl", "area": "0463"},
+        "Torun",
+        "pl_0463",
+        options={"language": language},
+    )
+    assert _state(hass, "sensor.torun_district").state == "Toruń"
+    assert _state(hass, "sensor.torun_current_warning_level").state == "0"
+    assert _state(hass, "sensor.torun_warning_level_today").state == "1"
+    assert _state(hass, "sensor.torun_next_warning").state == upcoming
+    situation = _state(hass, "sensor.torun_situation_details")
+    text = situation.attributes["text"]
+    assert text.startswith(situation_start)
+    assert "80" in text and "%" in text  # pravdepodobnosť z IMGW
+    assert "Prognozuje się zamarzanie mokrej nawierzchni" in text  # text IMGW (len po poľsky)
+
+
+async def test_situation_details_slovak(hass: HomeAssistant, site) -> None:
+    await _setup(
+        hass,
+        {"mode": "area", "country": "sk", "area": "BB"},
+        "Banská Bystrica",
+        "sk_BB",
+        options={"language": "sk"},
+    )
+    situation = _state(hass, "sensor.banska_bystrica_situation_details")
+    assert situation.state == "Sneženie (2), Vietor na horách (1)"
+    text = situation.attributes["text"]
+    assert text.startswith("**Sneženie – 2. stupeň**  \n11.12. 06:00 – 14.12. 06:00")
+    assert "V okrese Banská Bystrica" in text
+    assert "**Vietor na horách – 1. stupeň**" in text

@@ -12,18 +12,31 @@ from .const import FALLBACK_LANGUAGE
 from .models import Warning
 
 _TEXTS: dict[str, dict[str, str]] = {
-    "none": {"sk": "Žiadne", "cs": "Žádné", "en": "None"},
+    "none": {"sk": "Žiadne", "cs": "Žádné", "pl": "Brak", "en": "None"},
     "outside": {
         "sk": "Mimo podporovaného územia",
         "cs": "Mimo podporované území",
+        "pl": "Poza obsługiwanym obszarem",
         "en": "Outside supported area",
     },
-    "all_day": {"sk": "celý deň", "cs": "celý den", "en": "all day"},
-    "from": {"sk": "od {t}", "cs": "od {t}", "en": "from {t}"},
-    "until": {"sk": "do {t}", "cs": "do {t}", "en": "until {t}"},
-    "today": {"sk": "dnes", "cs": "dnes", "en": "today"},
-    "tomorrow": {"sk": "zajtra", "cs": "zítra", "en": "tomorrow"},
-    "level": {"sk": "{n}. stupeň", "cs": "{n}. stupeň", "en": "level {n}"},
+    "all_day": {"sk": "celý deň", "cs": "celý den", "pl": "cały dzień", "en": "all day"},
+    "from": {"sk": "od {t}", "cs": "od {t}", "pl": "od {t}", "en": "from {t}"},
+    "until": {"sk": "do {t}", "cs": "do {t}", "pl": "do {t}", "en": "until {t}"},
+    "until_notice": {
+        "sk": "do odvolania",
+        "cs": "do odvolání",
+        "pl": "do odwołania",
+        "en": "until further notice",
+    },
+    "today": {"sk": "dnes", "cs": "dnes", "pl": "dziś", "en": "today"},
+    "tomorrow": {"sk": "zajtra", "cs": "zítra", "pl": "jutro", "en": "tomorrow"},
+    "level": {"sk": "{n}. stupeň", "cs": "{n}. stupeň", "pl": "stopień {n}", "en": "level {n}"},
+    "probability": {
+        "sk": "Pravdepodobnosť: {p} %",
+        "cs": "Pravděpodobnost: {p} %",
+        "pl": "Prawdopodobieństwo: {p}%",
+        "en": "Probability: {p}%",
+    },
 }
 
 _EN_MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
@@ -77,6 +90,37 @@ def when(value: datetime, now: datetime, tz: tzinfo | None, lang: str) -> str:
     else:
         day = _date(local.date(), lang)
     return f"{day} {local.strftime('%H:%M')}"
+
+
+def moment(value: datetime, tz: tzinfo | None, lang: str) -> str:
+    """„14.12. 06:00“."""
+    local = value.astimezone(tz) if tz else value
+    return f"{_date(local.date(), lang)} {local.strftime('%H:%M')}"
+
+
+def period(warning: Warning, tz: tzinfo | None, lang: str) -> str:
+    """„11.12. 06:00 – 14.12. 06:00“, „od 11.12. 06:00 do odvolania“."""
+    end = moment(warning.end, tz, lang) if warning.end else text("until_notice", lang)
+    if warning.start is None:
+        return text("until", lang, t=end) if warning.end else end
+    return f"{moment(warning.start, tz, lang)} – {end}"
+
+
+def details(warning: Warning, tz: tzinfo | None, lang: str) -> str:
+    """Celý popis jednej výstrahy v Markdowne (ako detail okresu na webe zdroja)."""
+    lines = [
+        f"**{warning.phenomenon} – {text('level', lang, n=str(warning.level))}**",
+        period(warning, tz, lang),
+    ]
+    if warning.value:
+        lines.append(f"{warning.value_label}: {warning.value}" if warning.value_label else warning.value)
+    if warning.probability is not None:
+        lines.append(text("probability", lang, p=str(warning.probability)))
+    body = "  \n".join(lines)
+    for extra in (warning.description, warning.instruction):
+        if extra:
+            body += "\n\n" + extra
+    return body
 
 
 def join(parts: list[str]) -> str:

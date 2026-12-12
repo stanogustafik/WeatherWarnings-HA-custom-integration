@@ -7,14 +7,19 @@ Výstup: custom_components/weather_warnings/data/<krajina>.json
 
 Zdroje:
   SK – okresy SHMÚ:  https://www.shmu.sk/assets/maps/meteo_map.json (GeoJSON, WGS84)
-  CZ – ORP ČHMÚ:     https://vystrahy-cr.chmi.cz/data/map.svg (SVG v rovnobežkovom
-                     zobrazení, georeferencované podľa krajných bodov ČR)
+  CZ – ORP ČHMÚ:     https://vystrahy-cr.chmi.cz/data/map.svg (SVG bez súradníc;
+                     prevod pixelov na WGS84 je kvadratický polynóm nafitovaný na presné
+                     hranice SR a PL a krajné body ČR – viď scripts/fit_cz_georef.py)
        názvy ORP:    číselník ORP (kód CISORP, názov, kraj), napr.
                      https://raw.githubusercontent.com/msusicky/ockovani-covid/HEAD/data/obce_orp.csv
                      (overené proti názvom v https://vystrahy-cr.chmi.cz/data2/alerts.json)
+  PL – powiaty (kód TERYT) a województwa, GeoJSON WGS84 z Geoportalu (public domain):
+       https://github.com/waszkiewiczja/GeoJSON-Polska-Wojewodztwa-Powiaty-Gminy
+       (powiaty.json, wojewodztwa.json)
 
-Použitie:
-    python scripts/build_geodata.py --sk meteo_map.json --cz-svg map.svg --cz-names obce_orp.csv
+Použitie (každá krajina je voliteľná):
+    python scripts/build_geodata.py --sk meteo_map.json --cz-svg map.svg --cz-names obce_orp.csv \
+        --pl-powiaty powiaty.json --pl-wojewodztwa wojewodztwa.json
 """
 
 from __future__ import annotations
@@ -27,9 +32,14 @@ from pathlib import Path
 
 OUT = Path(__file__).resolve().parent.parent / "custom_components/weather_warnings/data"
 
-# Krajné body ČR (WGS84) – používajú sa na georeferencovanie SVG mapy ČHMÚ
-CZ_LON_W, CZ_LON_E = 12.0905, 18.8592
-CZ_LAT_S, CZ_LAT_N = 48.5518, 51.0557
+# Prevod pixelov SVG mapy ČHMÚ na (lon, lat): [x, y, 1, x²/1e3, xy/1e3, y²/1e3] · koef.
+# Výstup scripts/fit_cz_georef.py (odchýlka na hraniciach so SR a PL ~0,15 km).
+CZ_GEOREF = (
+    (0.00510411560107464, 0.00025259031038886003, 11.672872505351043,
+     -1.3870737167519184e-05, -0.0002800236100255716, -4.571828977673906e-05),
+    (0.00016231296289944577, -0.0032032037070689467, 51.118751049897654,
+     -0.000106551827077794, -1.106078439203708e-06, 2.865231712875669e-06),
+)
 
 SK_REGIONS = {
     "BA": "Bratislavský", "MA": "Bratislavský", "PK": "Bratislavský", "SC": "Bratislavský",
@@ -118,13 +128,9 @@ def build_cz(svg_path: Path, names_path: Path) -> dict:
                 if len(pts) >= 3:
                     rings.append([(float(x), float(y)) for x, y in pts])
         raw[code] = rings
-    xs = [x for rs in raw.values() for r in rs for x, _ in r]
-    ys = [y for rs in raw.values() for r in rs for _, y in r]
-    x0, x1, y0, y1 = min(xs), max(xs), min(ys), max(ys)
-
     def to_lonlat(x: float, y: float) -> tuple[float, float]:
-        lon = CZ_LON_W + (x - x0) / (x1 - x0) * (CZ_LON_E - CZ_LON_W)
-        lat = CZ_LAT_N - (y - y0) / (y1 - y0) * (CZ_LAT_N - CZ_LAT_S)
+        terms = (x, y, 1.0, x * x / 1e3, x * y / 1e3, y * y / 1e3)
+        lon, lat = (sum(c * t for c, t in zip(row, terms)) for row in CZ_GEOREF)
         return lon, lat
 
     with names_path.open(encoding="utf-8") as fh:
@@ -149,17 +155,47 @@ def build_cz(svg_path: Path, names_path: Path) -> dict:
     return {"areas": dict(sorted(areas.items()))}
 
 
+def build_pl(powiaty_path: Path, wojewodztwa_path: Path) -> dict:
+    regions = {
+        f["properties"]["JPT_KOD_JE"]: "województwo " + f["properties"]["JPT_NAZWA_"]
+        for f in json.loads(wojewodztwa_path.read_text(encoding="utf-8"))["features"]
+    }
+    areas = {}
+    for feature in json.loads(powiaty_path.read_text(encoding="utf-8"))["features"]:
+        props, geom = feature["properties"], feature["geometry"]
+        code, name = props["JPT_KOD_JE"], props["JPT_NAZWA_"]
+        # mestské okresy („powiat Kraków“) -> „Kraków“, ostatné ostanú „powiat krakowski“
+        if name.startswith("powiat ") and name[7:8].isupper():
+            name = name[7:]
+        polys = geom["coordinates"] if geom["type"] == "MultiPolygon" else [geom["coordinates"]]
+        rings = [_ring(poly[0], 0.005, 3) for poly in polys]
+        areas[code] = {
+            "name": name,
+            "region": regions[code[:2]],
+            "polygons": [r for r in rings if len(r) >= 4],
+        }
+    return {"areas": dict(sorted(areas.items()))}
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--sk", type=Path, required=True)
-    ap.add_argument("--cz-svg", type=Path, required=True)
-    ap.add_argument("--cz-names", type=Path, required=True)
+    ap.add_argument("--sk", type=Path)
+    ap.add_argument("--cz-svg", type=Path)
+    ap.add_argument("--cz-names", type=Path)
+    ap.add_argument("--pl-powiaty", type=Path)
+    ap.add_argument("--pl-wojewodztwa", type=Path)
     args = ap.parse_args()
     OUT.mkdir(parents=True, exist_ok=True)
-    for country, data in (
-        ("sk", build_sk(args.sk)),
-        ("cz", build_cz(args.cz_svg, args.cz_names)),
-    ):
+    builds = []
+    if args.sk:
+        builds.append(("sk", build_sk(args.sk)))
+    if args.cz_svg and args.cz_names:
+        builds.append(("cz", build_cz(args.cz_svg, args.cz_names)))
+    if args.pl_powiaty and args.pl_wojewodztwa:
+        builds.append(("pl", build_pl(args.pl_powiaty, args.pl_wojewodztwa)))
+    if not builds:
+        ap.error("zadaj aspoň jednu krajinu")
+    for country, data in builds:
         target = OUT / f"{country}.json"
         target.write_text(
             json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8"

@@ -27,6 +27,7 @@ pkg.__path__ = [str(ROOT)]
 sys.modules["ww"] = pkg
 providers = importlib.import_module("ww.providers")
 chmi = importlib.import_module("ww.providers.chmi")
+imgw = importlib.import_module("ww.providers.imgw")
 shmu = importlib.import_module("ww.providers.shmu")
 shmu_parser = importlib.import_module("ww.providers.shmu_parser")
 
@@ -88,10 +89,27 @@ async def check_cz(session: aiohttp.ClientSession) -> list[str]:
     return problems
 
 
+async def check_pl(session: aiohttp.ClientSession) -> list[str]:
+    problems = []
+    provider = imgw.ImgwProvider(session, "pl")
+    text = await provider._get_text(imgw.API_URL)
+    items = json.loads(text)
+    data = imgw.parse_warnings(text)
+    codes = known_codes("pl")
+    api_codes = {str(c) for item in items for c in item.get("teryt") or []}
+    if unknown := api_codes - codes:
+        problems.append(f"PL: neznáme kódy TERYT {sorted(unknown)}")
+    for item in items:
+        if imgw._dt(item.get("obowiazuje_od")) is None:
+            problems.append(f"PL: nečitateľný čas {item.get('obowiazuje_od')!r}")
+    print(f"PL: {len(items)} výstrah, {len(data.areas)} okresov s výstrahou, publikované {data.updated}")
+    return problems
+
+
 async def main() -> int:
     async with aiohttp.ClientSession(trust_env=True) as session:
         problems: list[str] = []
-        for check in (check_sk, check_cz):
+        for check in (check_sk, check_cz, check_pl):
             try:
                 problems += await check(session)
             except Exception as err:  # noqa: BLE001 – každá chyba je nález

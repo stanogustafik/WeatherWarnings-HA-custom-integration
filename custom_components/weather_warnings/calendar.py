@@ -39,6 +39,9 @@ class WarningsCalendar(WarningsEntity, CalendarEntity):
         level = texts.text("level", lang, n=str(warning.level))
         details = [
             f"{warning.value_label}: {warning.value}" if warning.value else None,
+            texts.text("probability", lang, p=str(warning.probability))
+            if warning.probability is not None
+            else None,
             warning.description,
             warning.instruction,
         ]
