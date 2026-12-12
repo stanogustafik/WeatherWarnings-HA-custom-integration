@@ -1,0 +1,73 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Select district",
+        "description": "Choose the Slovak district to receive SHMÚ weather warnings for.",
+        "data": {
+          "district": "District"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Cannot connect to www.shmu.sk.",
+      "invalid_response": "SHMÚ returned an unexpected page format."
+    },
+    "abort": {
+      "already_configured": "This district is already configured."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Options",
+        "data": {
+          "scan_interval": "Update interval (min)",
+          "descriptions": "Download full warning text"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "level_current": {
+        "name": "Current warning level"
+      },
+      "level_today": {
+        "name": "Warning level today"
+      },
+      "level_tomorrow": {
+        "name": "Warning level tomorrow"
+      },
+      "level_day_after": {
+        "name": "Warning level day after tomorrow"
+      },
+      "active_warnings": {
+        "name": "Active warnings"
+      },
+      "active_phenomena": {
+        "name": "Active phenomena"
+      },
+      "all_warnings": {
+        "name": "All warnings"
+      },
+      "last_update": {
+        "name": "SHMÚ last update"
+      },
+      "next_update": {
+        "name": "SHMÚ next update"
+      }
+    },
+    "binary_sensor": {
+      "warning_active": {
+        "name": "Warning active"
+      },
+      "warning_today": {
+        "name": "Warning today"
+      },
+      "warning_tomorrow": {
+        "name": "Warning tomorrow"
+      }
+    }
+  }
+}

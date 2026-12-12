@@ -1,0 +1,73 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Výber okresu",
+        "description": "Vyber okres, pre ktorý sa majú sťahovať meteorologické výstrahy SHMÚ.",
+        "data": {
+          "district": "Okres"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Nepodarilo sa pripojiť k www.shmu.sk.",
+      "invalid_response": "Stránka SHMÚ vrátila neočakávaný formát."
+    },
+    "abort": {
+      "already_configured": "Tento okres je už nakonfigurovaný."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Nastavenia",
+        "data": {
+          "scan_interval": "Interval aktualizácie (min)",
+          "descriptions": "Sťahovať plný text výstrahy"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "level_current": {
+        "name": "Aktuálny stupeň výstrahy"
+      },
+      "level_today": {
+        "name": "Stupeň výstrahy dnes"
+      },
+      "level_tomorrow": {
+        "name": "Stupeň výstrahy zajtra"
+      },
+      "level_day_after": {
+        "name": "Stupeň výstrahy pozajtra"
+      },
+      "active_warnings": {
+        "name": "Počet platných výstrah"
+      },
+      "active_phenomena": {
+        "name": "Platné javy"
+      },
+      "all_warnings": {
+        "name": "Všetky výstrahy"
+      },
+      "last_update": {
+        "name": "Aktualizované SHMÚ"
+      },
+      "next_update": {
+        "name": "Najbližšia aktualizácia SHMÚ"
+      }
+    },
+    "binary_sensor": {
+      "warning_active": {
+        "name": "Výstraha platí"
+      },
+      "warning_today": {
+        "name": "Výstraha dnes"
+      },
+      "warning_tomorrow": {
+        "name": "Výstraha zajtra"
+      }
+    }
+  }
+}
