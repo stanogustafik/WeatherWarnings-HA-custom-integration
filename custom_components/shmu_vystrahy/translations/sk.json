@@ -10,7 +10,7 @@
       }
     },
     "error": {
-      "cannot_connect": "Nepodarilo sa pripojiť k www.shmu.sk.",
+      "cannot_connect": "Nepodarilo sa pripojiť k webu SHMÚ.",
       "invalid_response": "Stránka SHMÚ vrátila neočakávaný formát."
     },
     "abort": {

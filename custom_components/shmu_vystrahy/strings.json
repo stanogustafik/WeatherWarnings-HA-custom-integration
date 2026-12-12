@@ -10,7 +10,7 @@
       }
     },
     "error": {
-      "cannot_connect": "Cannot connect to www.shmu.sk.",
+      "cannot_connect": "Cannot connect to the SHMÚ website.",
       "invalid_response": "SHMÚ returned an unexpected page format."
     },
     "abort": {

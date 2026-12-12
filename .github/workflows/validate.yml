@@ -18,7 +18,8 @@ jobs:
       - uses: hacs/action@main
         with:
           category: integration
-          ignore: brands
+          # popis, témy a licenciu repozitára treba nastaviť v GitHube až pre zaradenie do predvoleného HACS katalógu
+          ignore: brands description topics license
 
   tests:
     runs-on: ubuntu-latest
