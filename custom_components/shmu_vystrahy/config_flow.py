@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import unicodedata
 from typing import Any
 
 import voluptuous as vol
@@ -37,10 +38,16 @@ from .const import (
 )
 
 
+def _sort_key(name: str) -> str:
+    """Abecedné zoradenie bez ohľadu na diakritiku."""
+    norm = unicodedata.normalize("NFKD", name)
+    return "".join(c for c in norm if not unicodedata.combining(c)).lower()
+
+
 def _district_selector() -> SelectSelector:
     options = [
         SelectOptionDict(value=code, label=name)
-        for code, name in sorted(DISTRICTS.items(), key=lambda item: item[1])
+        for code, name in sorted(DISTRICTS.items(), key=lambda item: _sort_key(item[1]))
     ]
     return SelectSelector(
         SelectSelectorConfig(options=options, mode=SelectSelectorMode.DROPDOWN)

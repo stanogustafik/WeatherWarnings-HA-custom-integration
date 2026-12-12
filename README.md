@@ -23,10 +23,10 @@ V možnostiach integrácie sa dá nastaviť interval aktualizácie (predvolene 1
 | `sensor.…_all_warnings` – Všetky výstrahy | počet všetkých výstrah (dnes až pozajtra) | `warnings` |
 | `sensor.…_shmu_last_update` | čas poslednej aktualizácie výstrah SHMÚ | – |
 | `sensor.…_shmu_next_update` (predvolene vypnutá) | najneskorší čas ďalšej aktualizácie | – |
-| `binary_sensor.…_warning_active` | `on`, ak práve platí výstraha | `level`, `phenomena` |
+| `binary_sensor.…_warning_active` | `on` (Áno), ak práve platí výstraha | `level`, `phenomena` |
 | `binary_sensor.…_warning_today` / `_tomorrow` | `on`, ak je v daný deň výstraha | `level`, `phenomena` |
 
-Názvy entít sa riadia jazykom HA (slovensky alebo anglicky); `entity_id` sa tvorí z anglického názvu.
+Názvy entít aj `entity_id` sa riadia jazykom HA pri pridaní integrácie. V tabuľke sú anglické `entity_id`, v slovenskom HA budú napr. `sensor.shmu_vystrahy_banska_bystrica_aktualny_stupen_vystrahy`.
 
 Každá položka v atribúte `warnings`:
 

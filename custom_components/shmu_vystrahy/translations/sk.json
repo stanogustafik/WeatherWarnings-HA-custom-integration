@@ -60,13 +60,25 @@
     },
     "binary_sensor": {
       "warning_active": {
-        "name": "Výstraha platí"
+        "name": "Výstraha platí",
+        "state": {
+          "on": "Áno",
+          "off": "Nie"
+        }
       },
       "warning_today": {
-        "name": "Výstraha dnes"
+        "name": "Výstraha dnes",
+        "state": {
+          "on": "Áno",
+          "off": "Nie"
+        }
       },
       "warning_tomorrow": {
-        "name": "Výstraha zajtra"
+        "name": "Výstraha zajtra",
+        "state": {
+          "on": "Áno",
+          "off": "Nie"
+        }
       }
     }
   }

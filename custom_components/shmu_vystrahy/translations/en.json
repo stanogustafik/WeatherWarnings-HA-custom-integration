@@ -60,13 +60,25 @@
     },
     "binary_sensor": {
       "warning_active": {
-        "name": "Warning active"
+        "name": "Warning active",
+        "state": {
+          "on": "Yes",
+          "off": "No"
+        }
       },
       "warning_today": {
-        "name": "Warning today"
+        "name": "Warning today",
+        "state": {
+          "on": "Yes",
+          "off": "No"
+        }
       },
       "warning_tomorrow": {
-        "name": "Warning tomorrow"
+        "name": "Warning tomorrow",
+        "state": {
+          "on": "Yes",
+          "off": "No"
+        }
       }
     }
   }

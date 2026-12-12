@@ -4,10 +4,7 @@ from __future__ import annotations
 
 from typing import Any
 
-from homeassistant.components.binary_sensor import (
-    BinarySensorDeviceClass,
-    BinarySensorEntity,
-)
+from homeassistant.components.binary_sensor import BinarySensorEntity
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 from homeassistant.util import dt as dt_util
@@ -34,7 +31,7 @@ async def async_setup_entry(
 class ShmuWarningBinarySensor(ShmuEntity, BinarySensorEntity):
     """Zapnutý, ak je v okrese výstraha (teraz / v daný deň)."""
 
-    _attr_device_class = BinarySensorDeviceClass.SAFETY
+    _attr_icon = "mdi:alert-circle-outline"
 
     def __init__(
         self, coordinator: ShmuCoordinator, key: str, day: int | None = None
