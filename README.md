@@ -1,88 +1,118 @@
-# SHMÚ výstrahy – Home Assistant integrácia
+<p align="center"><img src="brand/logo@2x.png" alt="Weather Warnings" width="380"></p>
 
-Integrácia pre Home Assistant, ktorá preberá **meteorologické výstrahy pre okresy Slovenska** zo stránky [SHMÚ](https://www.shmu.sk/sk/?page=987) a vytvára z nich senzory.
+# Weather Warnings – výstrahy pred počasím pre Home Assistant
+
+Integrácia preberá **oficiálne výstrahy národných meteorologických služieb** pre konkrétne územie (okres, ORP …) a vytvára z nich senzory: čo platí **práve teraz** aj predpoveď výstrah na **dnes, zajtra a pozajtra**.
+
+Cieľom je postupne pokryť čo najviac európskych krajín. Zatiaľ podporované:
+
+| Krajina | Zdroj | Územie | Formát dát |
+|---|---|---|---|
+| 🇸🇰 Slovensko | [SHMÚ](https://www.shmu.sk/sk/?page=987) | 72 okresov | HTML stránka výstrah |
+| 🇨🇿 Česko | [ČHMÚ](https://vystrahy-cr.chmi.cz/) | 206 ORP (obcí s rozšírenou pôsobnosťou) | CAP 1.2 (štandard) |
 
 ## Inštalácia
 
-**HACS (vlastný repozitár):** HACS → Integrácie → ⋮ → *Custom repositories* → `https://github.com/stanogustafik/WeatherWarnings-HA-custom-integration`, kategória *Integration* → nainštalovať → reštartovať HA.
+**HACS:** HACS → Integrácie → ⋮ → *Custom repositories* → `https://github.com/stanogustafik/WeatherWarnings-HA-custom-integration`, kategória *Integration* → nainštalovať → reštartovať HA.
 
-**Ručne:** priečinok `custom_components/shmu_vystrahy` skopíruj do `config/custom_components/` a reštartuj HA.
+**Ručne:** priečinok `custom_components/weather_warnings` skopíruj do `config/custom_components/` a reštartuj HA.
 
-Potom: **Nastavenia → Zariadenia a služby → Pridať integráciu → „SHMÚ výstrahy“** a vyber okres. Pre viac okresov pridaj integráciu viackrát.
+## Pridanie sledovanej lokality
+
+**Nastavenia → Zariadenia a služby → Pridať integráciu → „Weather Warnings“** a vyber, ako určiť lokalitu:
+
+| Spôsob | Čo robí |
+|---|---|
+| **Poloha domova** | Územie sa určí z polohy domova v nastaveniach HA. |
+| **Miesto na mape** | Posunieš špendlík, okres/ORP sa určí automaticky. |
+| **Krajina a okres zo zoznamu** | Klasický výber: krajina → okres / ORP. |
+| **Poloha osoby alebo zariadenia** | Sleduje `person.*` alebo `device_tracker.*` (napr. telefón s aplikáciou HA). Keď sa presunie, výstrahy sa prepnú na nové územie – aj medzi krajinami. Mimo podporovaných krajín sú výstrahy *nedostupné* a senzor Územie ukáže „Mimo podporovaného územia“. |
+
+Lokalít môžeš pridať ľubovoľne veľa – každá je samostatné zariadenie s vlastnými entitami. Dáta jedného zdroja sa sťahujú raz pre všetky lokality v danej krajine.
 
 V možnostiach integrácie sa dá nastaviť interval aktualizácie (predvolene 15 min) a či sa má sťahovať plný text výstrahy.
 
-## Entity (pre každý okres)
+## Entity (pre každú lokalitu)
 
 | Entita | Stav | Atribúty |
 |---|---|---|
-| `sensor.…_current_warning_level` – Aktuálny stupeň výstrahy | 0–3 (najvyšší stupeň práve platných výstrah) | `color`, `level_name`, `phenomena`, `warnings` |
-| `sensor.…_warning_level_today` / `_tomorrow` / `_day_after_tomorrow` | 0–3 (stupeň okresu podľa mapy SHMÚ pre daný deň) | `date`, `color`, `phenomena`, `warnings` |
-| `sensor.…_active_warnings` – Počet platných výstrah | počet | `phenomena`, `warnings` |
-| `sensor.…_active_phenomena` – Platné javy | napr. `Sneženie (2. st.), Vietor na horách (1. st.)` alebo `Žiadne` | – |
-| `sensor.…_all_warnings` – Všetky výstrahy | počet všetkých výstrah (dnes až pozajtra) | `warnings` |
-| `sensor.…_shmu_last_update` | čas poslednej aktualizácie výstrah SHMÚ | – |
-| `sensor.…_shmu_next_update` (predvolene vypnutá) | najneskorší čas ďalšej aktualizácie | – |
-| `binary_sensor.…_warning_active` | `on` (Áno), ak práve platí výstraha | `level`, `phenomena` |
-| `binary_sensor.…_warning_today` / `_tomorrow` | `on`, ak je v daný deň výstraha | `level`, `phenomena` |
+| Územie | názov okresu / ORP | `country`, `area_code`, `region`, `source`, `latitude`, `longitude` |
+| Aktuálny stupeň výstrahy | 0–3, najvyšší stupeň práve platných výstrah | `color`, `phenomena`, `warnings` |
+| Stupeň výstrahy dnes / zajtra / pozajtra | 0–3 | `date`, `color`, `phenomena`, `warnings` |
+| Počet platných výstrah | počet | `phenomena`, `warnings` |
+| Platné javy | napr. `Sneženie (2), Vietor na horách (1)` alebo `Žiadne` | – |
+| Všetky výstrahy | počet platných a budúcich výstrah | `warnings` |
+| Aktualizácia zdroja | čas vydania výstrah | – |
+| Výstraha platí / dnes / zajtra (binárne) | Áno / Nie | `level`, `phenomena` |
 
-Názvy entít aj `entity_id` sa riadia jazykom HA pri pridaní integrácie. V tabuľke sú anglické `entity_id`, v slovenskom HA budú napr. `sensor.shmu_vystrahy_banska_bystrica_aktualny_stupen_vystrahy`.
+Stupne: **0** bez výstrahy, **1** žltá, **2** oranžová, **3** červená (rovnako pre všetky krajiny).
 
 Každá položka v atribúte `warnings`:
 
 ```yaml
-phenomenon: Sneženie
-phenomenon_id: snezenie        # stabilný kľúč (podľa ikony SHMÚ)
+phenomenon: Sneženie            # názov javu podľa zdroja
+phenomenon_id: snezenie         # stabilný kľúč javu
 level: 2
 start: "2026-12-11T06:00:00+01:00"
-end: "2026-12-14T06:00:00+01:00"
-value_label: Sneh
+end: "2026-12-14T06:00:00+01:00"   # null = do odvolania
+value_label: Sneh                  # ak zdroj uvádza
 value: 50 - 60 cm
 description: "V okrese Banská Bystrica sa MIESTAMI … očakáva výskyt silného sneženia …"
-icon_url: https://www.shmu.sk/img/vystrahy/znacky/snezenie2.png
+instruction: "Jezdit a chodit velmi opatrně …"   # ak zdroj uvádza (ČHMÚ)
 ```
 
-Stupne: 0 = bez výstrahy, 1 = žltá, 2 = oranžová, 3 = červená.
-
-Stav „práve platí“ sa prepočíta presne v čase začiatku a konca výstrahy, nečaká na ďalšie stiahnutie dát.
+Stav „práve platí“ sa prepne presne v čase začiatku a konca výstrahy, nečaká na ďalšie stiahnutie dát.
 
 ## Príklad automatizácie
 
 ```yaml
 automation:
-  - alias: "Výstraha SHMÚ – notifikácia"
-    trigger:
-      - platform: numeric_state
-        entity_id: sensor.shmu_vystrahy_banska_bystrica_current_warning_level
+  - alias: "Výstraha – notifikácia"
+    triggers:
+      - trigger: numeric_state
+        entity_id: sensor.domov_aktualny_stupen_vystrahy
         above: 0
-    action:
-      - service: notify.mobile_app_telefon
+    actions:
+      - action: notify.mobile_app_telefon
         data:
-          title: "⚠️ SHMÚ: {{ state_attr(trigger.entity_id, 'level_name') }}"
+          title: "⚠️ {{ state_attr('sensor.domov_uzemie', 'source') }}: {{ states('sensor.domov_uzemie') }}"
           message: >
             {% for w in state_attr(trigger.entity_id, 'warnings') %}
-            {{ w.phenomenon }} ({{ w.level }}. st.) do {{ as_timestamp(w.end) | timestamp_custom('%d.%m. %H:%M') }}
+            {{ w.phenomenon }} ({{ w.level }}) do {{ as_timestamp(w.end) | timestamp_custom('%d.%m. %H:%M') }}
             {% endfor %}
 ```
 
-## Ako to funguje
+## Spoľahlivosť
 
-SHMÚ nemá verejné API pre okresné výstrahy, integrácia preto číta stránku výstrah:
+* Výstrahy sa **každý deň menia – to je v poriadku**, integrácia vždy číta to, čo zdroj práve zverejňuje (každých 15 min).
+* Problém nastane len vtedy, keď **zdroj zmení formát** svojich dát. Preto:
+  * pre ČHMÚ sa používa medzinárodný štandard **CAP**, ktorý sa prakticky nemení,
+  * každý deň beží na GitHube [automatická kontrola](.github/workflows/live-check.yml) proti živým dátam všetkých zdrojov – pri zmene formátu príde správcovi e-mail ešte skôr, než si to všimnú používatelia,
+  * ak by sa formát zmenil, entity dotknutej krajiny budú *nedostupné* (nie nesprávne) a v HA sa zobrazí **oprava (Repairs)** s vysvetlením.
 
-- `https://www.shmu.sk/sk/?page=987&id=&d=0|1|2` – z inline JavaScriptu (`v_small_map_meteo_vystrahy_data`, `var d`, `HINTS_ITEMS`) berie stupeň pre každý okres a deň a zoznam výstrah (jav, stupeň, hodnota, trvanie),
-- `https://www.shmu.sk/popups/meteo/vystrahy.php?region=KÓD` – plný text výstrahy pre okres (len ak má okres výstrahu).
+## Pridanie ďalšej krajiny
 
-Hlavné stránky sa sťahujú raz pre všetky nakonfigurované okresy (krátka cache), takže pri 15-minútovom intervale ide o 3 + (počet okresov s výstrahou) requestov.
+1. `custom_components/weather_warnings/providers/<služba>.py` – trieda odvodená od `Provider`, ktorá vráti výstrahy pre všetky územia krajiny (`ProviderData`).
+2. `custom_components/weather_warnings/data/<krajina>.json` – územia s názvami a hranicami (WGS84), viď `scripts/build_geodata.py`.
+3. Záznam v `providers/__init__.py` a názov krajiny v prekladoch (`selector.country`).
+4. Testy s uloženými dátami v `tests/fixtures/` a kontrola v `scripts/live_check.py`.
 
-Keďže ide o parsovanie HTML, zmena webu SHMÚ môže integráciu pokaziť – vtedy budú entity *nedostupné* a v logu bude chyba „Neočakávaný formát stránky SHMÚ“.
+Ak služba publikuje CAP (väčšina európskych služieb kvôli MeteoAlarmu), stačí upraviť parser ČHMÚ.
+
+## Logo
+
+Ikona a logo sú v priečinku [`brand/`](brand). Aby ich Home Assistant a HACS zobrazovali, treba ich poslať do repozitára [home-assistant/brands](https://github.com/home-assistant/brands) ako `custom_integrations/weather_warnings/`.
 
 ## Vývoj
 
 ```bash
-pip install pytest-homeassistant-custom-component
+pip install -r requirements_test.txt
 pytest
+python scripts/live_check.py     # kontrola proti živým dátam
 ```
 
-Testy bežia nad uloženými stránkami SHMÚ v `tests/fixtures/`.
+## Zdroje dát
 
-Dáta: © Slovenský hydrometeorologický ústav.
+* © Slovenský hydrometeorologický ústav (SHMÚ) – výstrahy a hranice okresov
+* © Český hydrometeorologický ústav (ČHMÚ) – výstrahy (CAP) a mapa ORP
+* Číselník ORP (kód CISORP) – Český statistický úřad

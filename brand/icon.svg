@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <linearGradient id="lvl" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFD54A"/>
+      <stop offset="0.55" stop-color="#FF9A1F"/>
+      <stop offset="1" stop-color="#E53935"/>
+    </linearGradient>
+  </defs>
+  <!-- výstražný trojuholník so zaoblenými rohmi -->
+  <path d="M128 34 L230 214 L26 214 Z" fill="url(#lvl)" stroke="url(#lvl)" stroke-width="30" stroke-linejoin="round"/>
+  <!-- mrak -->
+  <path d="M84 176 a24 24 0 0 1 2-47.8 a34 34 0 0 1 64.6-9.6 a28 28 0 0 1 21.4 57.4 Z" fill="#ffffff"/>
+  <!-- blesk -->
+  <path d="M137 128 L106 186 L127 186 L114 230 L160 166 L138 166 L152 128 Z" fill="#263238" stroke="#ffffff" stroke-width="7" stroke-linejoin="round"/>
+</svg>

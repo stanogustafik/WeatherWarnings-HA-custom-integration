@@ -1,0 +1,142 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Přidat sledovanou lokalitu",
+        "description": "Jak určit lokalitu, pro kterou se mají sledovat výstrahy?",
+        "menu_options": {
+          "home": "Poloha domova (z nastavení Home Assistanta)",
+          "coordinates": "Vybrat místo na mapě",
+          "area": "Vybrat zemi a okres/ORP ze seznamu",
+          "entity": "Sledovat polohu osoby nebo zařízení"
+        }
+      },
+      "home": {
+        "title": "Poloha domova",
+        "description": "Váš domov leží v území {area} ({region}). Výstrahy se budou řídit polohou domova nastavenou v Home Assistantu.",
+        "data": {
+          "name": "Název (nepovinné)"
+        }
+      },
+      "coordinates": {
+        "title": "Místo na mapě",
+        "description": "Posuňte špendlík na místo, které chcete sledovat. Okres/ORP se určí automaticky.",
+        "data": {
+          "location": "Poloha",
+          "name": "Název (nepovinné)"
+        }
+      },
+      "area": {
+        "title": "Země",
+        "data": {
+          "country": "Země"
+        }
+      },
+      "area_select": {
+        "title": "Okres / ORP",
+        "description": "Území podle členění, které používá {provider}.",
+        "data": {
+          "area": "Okres / ORP",
+          "name": "Název (nepovinné)"
+        }
+      },
+      "entity": {
+        "title": "Osoba nebo zařízení",
+        "description": "Výstrahy se budou řídit aktuální polohou vybrané osoby nebo zařízení (např. telefonu s aplikací Home Assistant).",
+        "data": {
+          "entity_id": "Osoba nebo zařízení",
+          "name": "Název (nepovinné)"
+        }
+      }
+    },
+    "error": {
+      "outside_supported": "Toto místo není v podporované zemi (zatím Slovensko a Česko)."
+    },
+    "abort": {
+      "already_configured": "Tato lokalita se už sleduje.",
+      "home_outside": "Poloha vašeho domova není v podporované zemi (zatím Slovensko a Česko). Vyberte místo na mapě nebo ze seznamu."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Nastavení",
+        "data": {
+          "scan_interval": "Interval aktualizace (min)",
+          "descriptions": "Stahovat plný text výstrahy"
+        }
+      }
+    }
+  },
+  "selector": {
+    "country": {
+      "options": {
+        "sk": "Slovensko (SHMÚ)",
+        "cz": "Česko (ČHMÚ)"
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "area": {
+        "name": "Území"
+      },
+      "level_current": {
+        "name": "Aktuální stupeň výstrahy"
+      },
+      "level_today": {
+        "name": "Stupeň výstrahy dnes"
+      },
+      "level_tomorrow": {
+        "name": "Stupeň výstrahy zítra"
+      },
+      "level_day_after": {
+        "name": "Stupeň výstrahy pozítří"
+      },
+      "active_warnings": {
+        "name": "Počet platných výstrah"
+      },
+      "active_phenomena": {
+        "name": "Platné jevy"
+      },
+      "all_warnings": {
+        "name": "Všechny výstrahy"
+      },
+      "last_update": {
+        "name": "Aktualizace zdroje"
+      },
+      "next_update": {
+        "name": "Příští aktualizace zdroje"
+      }
+    },
+    "binary_sensor": {
+      "warning_active": {
+        "name": "Výstraha platí",
+        "state": {
+          "on": "Ano",
+          "off": "Ne"
+        }
+      },
+      "warning_today": {
+        "name": "Výstraha dnes",
+        "state": {
+          "on": "Ano",
+          "off": "Ne"
+        }
+      },
+      "warning_tomorrow": {
+        "name": "Výstraha zítra",
+        "state": {
+          "on": "Ano",
+          "off": "Ne"
+        }
+      }
+    }
+  },
+  "issues": {
+    "source_format": {
+      "title": "{provider}: změnil se formát dat",
+      "description": "Výstrahy od {provider} nelze přečíst, protože zdroj změnil formát dat ({error}). Dokud se integrace neaktualizuje, výstrahy pro dotčené lokality nejsou dostupné. Zkontrolujte, zda je v HACS k dispozici aktualizace Weather Warnings."
+    }
+  }
+}

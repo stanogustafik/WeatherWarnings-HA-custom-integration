@@ -1,0 +1,105 @@
+#!/usr/bin/env python3
+"""Denná kontrola, že integrácia stále vie čítať živé dáta všetkých zdrojov.
+
+Spúšťa ju GitHub Actions (.github/workflows/live-check.yml). Ak niektorý zdroj
+zmení formát, kontrola zlyhá a GitHub o tom pošle e-mail – skôr, než si to
+všimnú používatelia.
+
+Nevyžaduje Home Assistant, len aiohttp:  python scripts/live_check.py
+"""
+
+from __future__ import annotations
+
+import asyncio
+import importlib
+import json
+import sys
+import types
+from pathlib import Path
+
+import aiohttp
+
+ROOT = Path(__file__).resolve().parent.parent / "custom_components" / "weather_warnings"
+
+# Načítanie zdrojov bez __init__.py integrácie (ten importuje Home Assistant)
+pkg = types.ModuleType("ww")
+pkg.__path__ = [str(ROOT)]
+sys.modules["ww"] = pkg
+providers = importlib.import_module("ww.providers")
+chmi = importlib.import_module("ww.providers.chmi")
+shmu = importlib.import_module("ww.providers.shmu")
+shmu_parser = importlib.import_module("ww.providers.shmu_parser")
+
+
+def known_codes(country: str) -> set[str]:
+    data = json.loads((ROOT / "data" / f"{country}.json").read_text(encoding="utf-8"))
+    return set(data["areas"])
+
+
+async def check_sk(session: aiohttp.ClientSession) -> list[str]:
+    problems = []
+    provider = shmu.ShmuProvider(session, "sk")
+    data = await provider.async_get_data()
+    codes = known_codes("sk")
+    if unknown := set(data.areas) - codes:
+        problems.append(f"SK: neznáme kódy okresov {sorted(unknown)}")
+    if data.updated is None:
+        problems.append("SK: chýba čas aktualizácie ('Aktualizované:')")
+    for code, area in data.areas.items():
+        for w in area.warnings:
+            if not w.phenomenon or w.level not in (1, 2, 3) or w.start is None or w.end is None:
+                problems.append(f"SK {code}: neúplná výstraha {w}")
+        if any(area.day_levels.values()) and not area.warnings:
+            problems.append(f"SK {code}: stupeň na mape bez zoznamu výstrah")
+    # detail okresu (plný text) – overí sa na prvom okrese s výstrahou
+    with_warnings = [c for c, a in data.areas.items() if a.warnings]
+    if with_warnings:
+        code = with_warnings[0]
+        text = await provider._get_text(shmu.POPUP_URL.format(code=code))
+        detail = shmu_parser.parse_popup(text)
+        if not detail or not all(d.description for d in detail):
+            problems.append(f"SK {code}: detail výstrahy bez textu")
+    print(f"SK: {len(data.areas)} okresov s výstrahou, aktualizované {data.updated}")
+    return problems
+
+
+async def check_cz(session: aiohttp.ClientSession) -> list[str]:
+    problems = []
+    provider = chmi.ChmiProvider(session, "cs")
+    text = await provider._get_text(chmi.CAP_URL)
+    data = chmi.parse_cap(text, "cs")
+    # CAP obsahuje aj záznamy "Žádná výstraha" pre všetky ORP – kontrola úplnosti
+    all_codes = set()
+    import xml.etree.ElementTree as ET
+
+    root = ET.fromstring(text)
+    for g in root.iter(f"{{{chmi.NS['cap']}}}geocode"):
+        if g.findtext(f"{{{chmi.NS['cap']}}}valueName") == "CISORP":
+            all_codes.add(g.findtext(f"{{{chmi.NS['cap']}}}value"))
+    codes = known_codes("cz")
+    if all_codes != codes:
+        problems.append(
+            f"CZ: kódy ORP v CAP nesedia so zoznamom (navyše {sorted(all_codes - codes)}, "
+            f"chýba {sorted(codes - all_codes)})"
+        )
+    if data.updated is None:
+        problems.append("CZ: chýba <sent>")
+    print(f"CZ: {len(data.areas)} ORP s výstrahou, odoslané {data.updated}")
+    return problems
+
+
+async def main() -> int:
+    async with aiohttp.ClientSession(trust_env=True) as session:
+        problems: list[str] = []
+        for check in (check_sk, check_cz):
+            try:
+                problems += await check(session)
+            except Exception as err:  # noqa: BLE001 – každá chyba je nález
+                problems.append(f"{check.__name__}: {type(err).__name__}: {err}")
+    for p in problems:
+        print("PROBLÉM:", p)
+    return 1 if problems else 0
+
+
+if __name__ == "__main__":
+    sys.exit(asyncio.run(main()))

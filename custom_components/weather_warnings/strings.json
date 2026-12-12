@@ -1,0 +1,142 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Add a watched location",
+        "description": "How should the location for weather warnings be determined?",
+        "menu_options": {
+          "home": "My home location (from Home Assistant settings)",
+          "coordinates": "Pick a place on the map",
+          "area": "Choose country and district from a list",
+          "entity": "Follow a person or device (location changes)"
+        }
+      },
+      "home": {
+        "title": "Home location",
+        "description": "Your home is in {area} ({region}). Warnings will follow the home location set in Home Assistant.",
+        "data": {
+          "name": "Name (optional)"
+        }
+      },
+      "coordinates": {
+        "title": "Place on the map",
+        "description": "Move the pin to the place you want to watch. The district is detected automatically.",
+        "data": {
+          "location": "Location",
+          "name": "Name (optional)"
+        }
+      },
+      "area": {
+        "title": "Country",
+        "data": {
+          "country": "Country"
+        }
+      },
+      "area_select": {
+        "title": "District",
+        "description": "Areas as used by {provider}.",
+        "data": {
+          "area": "District",
+          "name": "Name (optional)"
+        }
+      },
+      "entity": {
+        "title": "Person or device",
+        "description": "Warnings will follow the current position of the selected person or device (e.g. a phone with the Companion app).",
+        "data": {
+          "entity_id": "Person or device",
+          "name": "Name (optional)"
+        }
+      }
+    },
+    "error": {
+      "outside_supported": "This place is not in a supported country (currently Slovakia and Czechia)."
+    },
+    "abort": {
+      "already_configured": "This location is already being watched.",
+      "home_outside": "Your home location is not in a supported country (currently Slovakia and Czechia). Pick a place on the map or from the list instead."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Options",
+        "data": {
+          "scan_interval": "Update interval (min)",
+          "descriptions": "Download full warning text"
+        }
+      }
+    }
+  },
+  "selector": {
+    "country": {
+      "options": {
+        "sk": "Slovakia (SHMÚ)",
+        "cz": "Czechia (ČHMÚ)"
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "area": {
+        "name": "District"
+      },
+      "level_current": {
+        "name": "Current warning level"
+      },
+      "level_today": {
+        "name": "Warning level today"
+      },
+      "level_tomorrow": {
+        "name": "Warning level tomorrow"
+      },
+      "level_day_after": {
+        "name": "Warning level day after tomorrow"
+      },
+      "active_warnings": {
+        "name": "Active warnings"
+      },
+      "active_phenomena": {
+        "name": "Active phenomena"
+      },
+      "all_warnings": {
+        "name": "All warnings"
+      },
+      "last_update": {
+        "name": "Source last update"
+      },
+      "next_update": {
+        "name": "Source next update"
+      }
+    },
+    "binary_sensor": {
+      "warning_active": {
+        "name": "Warning active",
+        "state": {
+          "on": "Yes",
+          "off": "No"
+        }
+      },
+      "warning_today": {
+        "name": "Warning today",
+        "state": {
+          "on": "Yes",
+          "off": "No"
+        }
+      },
+      "warning_tomorrow": {
+        "name": "Warning tomorrow",
+        "state": {
+          "on": "Yes",
+          "off": "No"
+        }
+      }
+    }
+  },
+  "issues": {
+    "source_format": {
+      "title": "{provider}: data format changed",
+      "description": "Weather warnings from {provider} cannot be read because the source changed its format ({error}). Warnings for affected locations are unavailable until the integration is updated. Please check for an update of Weather Warnings in HACS."
+    }
+  }
+}

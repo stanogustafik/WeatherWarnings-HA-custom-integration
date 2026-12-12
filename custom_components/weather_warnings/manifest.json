@@ -1,7 +1,9 @@
 {
-  "domain": "shmu_vystrahy",
-  "name": "SHMÚ výstrahy",
-  "codeowners": ["@stanogustafik"],
+  "domain": "weather_warnings",
+  "name": "Weather Warnings",
+  "codeowners": [
+    "@stanogustafik"
+  ],
   "config_flow": true,
   "dependencies": [],
   "documentation": "https://github.com/stanogustafik/WeatherWarnings-HA-custom-integration",
@@ -9,5 +11,5 @@
   "iot_class": "cloud_polling",
   "issue_tracker": "https://github.com/stanogustafik/WeatherWarnings-HA-custom-integration/issues",
   "requirements": [],
-  "version": "0.1.0"
+  "version": "0.2.0"
 }

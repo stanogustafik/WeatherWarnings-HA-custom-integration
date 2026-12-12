@@ -1,0 +1,18 @@
+"""Zdroje výstrah podľa krajiny.
+
+Nová krajina = nový modul s triedou odvodenou od Provider, súbor
+data/<krajina>.json s územiami a záznam v PROVIDERS.
+"""
+
+from __future__ import annotations
+
+from .base import Provider, ProviderError, ProviderFormatError
+from .chmi import ChmiProvider
+from .shmu import ShmuProvider
+
+PROVIDERS: dict[str, type[Provider]] = {
+    ShmuProvider.country: ShmuProvider,
+    ChmiProvider.country: ChmiProvider,
+}
+
+__all__ = ["PROVIDERS", "Provider", "ProviderError", "ProviderFormatError"]

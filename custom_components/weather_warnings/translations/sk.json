@@ -1,0 +1,142 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Pridať sledovanú lokalitu",
+        "description": "Ako určiť lokalitu, pre ktorú sa majú sledovať výstrahy?",
+        "menu_options": {
+          "home": "Poloha domova (z nastavení Home Assistanta)",
+          "coordinates": "Vybrať miesto na mape",
+          "area": "Vybrať krajinu a okres zo zoznamu",
+          "entity": "Sledovať polohu osoby alebo zariadenia"
+        }
+      },
+      "home": {
+        "title": "Poloha domova",
+        "description": "Tvoj domov leží v území {area} ({region}). Výstrahy sa budú riadiť polohou domova nastavenou v Home Assistante.",
+        "data": {
+          "name": "Názov (nepovinné)"
+        }
+      },
+      "coordinates": {
+        "title": "Miesto na mape",
+        "description": "Posuň špendlík na miesto, ktoré chceš sledovať. Okres sa určí automaticky.",
+        "data": {
+          "location": "Poloha",
+          "name": "Názov (nepovinné)"
+        }
+      },
+      "area": {
+        "title": "Krajina",
+        "data": {
+          "country": "Krajina"
+        }
+      },
+      "area_select": {
+        "title": "Okres",
+        "description": "Územia podľa členenia, ktoré používa {provider}.",
+        "data": {
+          "area": "Okres",
+          "name": "Názov (nepovinné)"
+        }
+      },
+      "entity": {
+        "title": "Osoba alebo zariadenie",
+        "description": "Výstrahy sa budú riadiť aktuálnou polohou vybranej osoby alebo zariadenia (napr. telefónu s aplikáciou Home Assistant).",
+        "data": {
+          "entity_id": "Osoba alebo zariadenie",
+          "name": "Názov (nepovinné)"
+        }
+      }
+    },
+    "error": {
+      "outside_supported": "Toto miesto nie je v podporovanej krajine (zatiaľ Slovensko a Česko)."
+    },
+    "abort": {
+      "already_configured": "Táto lokalita sa už sleduje.",
+      "home_outside": "Poloha tvojho domova nie je v podporovanej krajine (zatiaľ Slovensko a Česko). Vyber miesto na mape alebo zo zoznamu."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Nastavenia",
+        "data": {
+          "scan_interval": "Interval aktualizácie (min)",
+          "descriptions": "Sťahovať plný text výstrahy"
+        }
+      }
+    }
+  },
+  "selector": {
+    "country": {
+      "options": {
+        "sk": "Slovensko (SHMÚ)",
+        "cz": "Česko (ČHMÚ)"
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "area": {
+        "name": "Územie"
+      },
+      "level_current": {
+        "name": "Aktuálny stupeň výstrahy"
+      },
+      "level_today": {
+        "name": "Stupeň výstrahy dnes"
+      },
+      "level_tomorrow": {
+        "name": "Stupeň výstrahy zajtra"
+      },
+      "level_day_after": {
+        "name": "Stupeň výstrahy pozajtra"
+      },
+      "active_warnings": {
+        "name": "Počet platných výstrah"
+      },
+      "active_phenomena": {
+        "name": "Platné javy"
+      },
+      "all_warnings": {
+        "name": "Všetky výstrahy"
+      },
+      "last_update": {
+        "name": "Aktualizácia zdroja"
+      },
+      "next_update": {
+        "name": "Najbližšia aktualizácia zdroja"
+      }
+    },
+    "binary_sensor": {
+      "warning_active": {
+        "name": "Výstraha platí",
+        "state": {
+          "on": "Áno",
+          "off": "Nie"
+        }
+      },
+      "warning_today": {
+        "name": "Výstraha dnes",
+        "state": {
+          "on": "Áno",
+          "off": "Nie"
+        }
+      },
+      "warning_tomorrow": {
+        "name": "Výstraha zajtra",
+        "state": {
+          "on": "Áno",
+          "off": "Nie"
+        }
+      }
+    }
+  },
+  "issues": {
+    "source_format": {
+      "title": "{provider}: zmenil sa formát dát",
+      "description": "Výstrahy od {provider} sa nedajú prečítať, pretože zdroj zmenil formát dát ({error}). Kým sa integrácia neaktualizuje, výstrahy pre dotknuté lokality nie sú dostupné. Skontroluj, či je v HACS k dispozícii aktualizácia Weather Warnings."
+    }
+  }
+}

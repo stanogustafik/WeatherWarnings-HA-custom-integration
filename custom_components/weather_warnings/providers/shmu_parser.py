@@ -26,7 +26,10 @@ from dataclasses import dataclass, field
 from datetime import datetime, tzinfo
 from zoneinfo import ZoneInfo
 
-from .const import BASE_URL, TIMEZONE
+from ..models import Warning
+
+BASE_URL = "https://www.shmu.sk"
+TIMEZONE = "Europe/Bratislava"
 
 TZ = ZoneInfo(TIMEZONE)
 
@@ -74,56 +77,6 @@ _RE_WS = re.compile(r"[ \t\r\f\v]+")
 
 class ShmuParseError(Exception):
     """Stránku sa nepodarilo rozparsovať (zmenil sa formát?)."""
-
-
-@dataclass(slots=True)
-class Warning:
-    """Jedna výstraha pre okres."""
-
-    phenomenon: str  # napr. "Sneženie"
-    phenomenon_id: str  # stabilný kľúč z názvu ikony, napr. "snezenie"
-    level: int
-    start: datetime | None
-    end: datetime | None
-    value_label: str | None = None  # napr. "Sneh"
-    value: str | None = None  # napr. "50 - 60 cm"
-    description: str | None = None
-    icon_url: str | None = None
-
-    @property
-    def key(self) -> tuple:
-        """Kľúč na odstránenie duplicít naprieč dňami."""
-        return (self.phenomenon_id, self.level, self.start, self.end)
-
-    def is_active(self, now: datetime) -> bool:
-        """Platí výstraha v danom čase?"""
-        if self.start is None or self.end is None:
-            return False
-        return self.start <= now < self.end
-
-    def overlaps_day(self, day_start: datetime, day_end: datetime) -> bool:
-        """Zasahuje výstraha do daného dňa?"""
-        if self.start is None or self.end is None:
-            return True
-        return self.start < day_end and self.end > day_start
-
-    def as_dict(self) -> dict:
-        """Reprezentácia pre atribúty entít."""
-        data = {
-            "phenomenon": self.phenomenon,
-            "phenomenon_id": self.phenomenon_id,
-            "level": self.level,
-            "start": self.start.isoformat() if self.start else None,
-            "end": self.end.isoformat() if self.end else None,
-        }
-        if self.value is not None:
-            data["value_label"] = self.value_label
-            data["value"] = self.value
-        if self.description:
-            data["description"] = self.description
-        if self.icon_url:
-            data["icon_url"] = self.icon_url
-        return data
 
 
 @dataclass(slots=True)

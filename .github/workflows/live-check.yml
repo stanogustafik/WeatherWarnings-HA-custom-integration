@@ -1,0 +1,19 @@
+name: Live check
+
+# Každý deň overí, že integrácia stále vie čítať živé dáta SHMÚ a ČHMÚ.
+# Pri zlyhaní pošle GitHub vlastníkovi repozitára e-mail.
+on:
+  schedule:
+    - cron: "17 6 * * *"
+  workflow_dispatch:
+
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install aiohttp
+      - run: python scripts/live_check.py
