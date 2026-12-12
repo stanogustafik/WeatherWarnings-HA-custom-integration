@@ -33,10 +33,10 @@
         }
       },
       "area_select": {
-        "title": "District",
+        "title": "District / ORP",
         "description": "Areas as used by {provider}.",
         "data": {
-          "area": "District",
+          "area": "District / ORP",
           "name": "Name (optional)"
         }
       },

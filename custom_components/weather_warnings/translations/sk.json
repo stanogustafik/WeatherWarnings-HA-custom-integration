@@ -33,10 +33,10 @@
         }
       },
       "area_select": {
-        "title": "Okres",
+        "title": "Okres / ORP",
         "description": "Územia podľa členenia, ktoré používa {provider}.",
         "data": {
-          "area": "Okres",
+          "area": "Okres / ORP",
           "name": "Názov (nepovinné)"
         }
       },
