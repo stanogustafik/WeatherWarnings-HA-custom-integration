@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import dataclasses
 import logging
 from datetime import datetime, timedelta
 
@@ -21,19 +22,24 @@ from .const import (
     CONF_COUNTRY,
     CONF_DESCRIPTIONS,
     CONF_ENTITY_ID,
+    CONF_LANGUAGE,
     CONF_LOCATION,
     CONF_MODE,
     CONF_SCAN_INTERVAL,
     DEFAULT_DESCRIPTIONS,
     DEFAULT_SCAN_INTERVAL,
     DOMAIN,
+    FALLBACK_LANGUAGE,
+    LANGUAGE_AUTO,
+    LANGUAGES,
     MODE_AREA,
     MODE_COORDINATES,
     MODE_ENTITY,
     MODE_HOME,
 )
 from .geo import Area, load_areas, locate
-from .models import LocationData
+from .models import LocationData, Warning
+from .phenomena import phenomenon_name
 from .providers import PROVIDERS, Provider, ProviderError, ProviderFormatError
 
 _LOGGER = logging.getLogger(__name__)
@@ -41,15 +47,31 @@ _LOGGER = logging.getLogger(__name__)
 type WarningsConfigEntry = ConfigEntry[WarningsCoordinator]
 
 
-def get_provider(hass: HomeAssistant, country: str) -> Provider:
-    """Zdieľaná inštancia zdroja (a jeho cache) pre všetky lokality."""
-    providers: dict[str, Provider] = hass.data.setdefault(DOMAIN, {}).setdefault(
-        "providers", {}
-    )
-    if country not in providers:
-        language = (hass.config.language or "en").split("-")[0]
-        providers[country] = PROVIDERS[country](async_get_clientsession(hass), language)
-    return providers[country]
+def system_language(hass: HomeAssistant) -> str:
+    language = (hass.config.language or FALLBACK_LANGUAGE).split("-")[0].lower()
+    return language if language in LANGUAGES else FALLBACK_LANGUAGE
+
+
+def get_provider(hass: HomeAssistant, country: str, language: str) -> Provider:
+    """Zdieľaná inštancia zdroja (a jeho cache) pre všetky lokality v danom jazyku."""
+    providers: dict[tuple[str, str], Provider] = hass.data.setdefault(
+        DOMAIN, {}
+    ).setdefault("providers", {})
+    source_language = PROVIDERS[country].source_language(language)
+    key = (country, source_language)
+    if key not in providers:
+        providers[key] = PROVIDERS[country](async_get_clientsession(hass), source_language)
+    return providers[key]
+
+
+def localize(warning: Warning, language: str, source_language: str) -> Warning:
+    """Názov javu v jazyku výstrah (ak ho zdroj v tom jazyku nepublikuje)."""
+    if language == source_language:
+        return warning
+    name = phenomenon_name(warning, language)
+    if name is None or name == warning.phenomenon:
+        return warning
+    return dataclasses.replace(warning, phenomenon=name)
 
 
 async def async_locate(hass: HomeAssistant, lat: float, lon: float) -> Area | None:
@@ -79,6 +101,12 @@ class WarningsCoordinator(DataUpdateCoordinator[LocationData]):
         self._unsub_boundary: CALLBACK_TYPE | None = None
         self._unsub_entity: CALLBACK_TYPE | None = None
         self._last_area: tuple[str, str] | None = None
+
+    @property
+    def language(self) -> str:
+        """Jazyk textov výstrah: z nastavení lokality, inak jazyk systému."""
+        language = self.config_entry.options.get(CONF_LANGUAGE, LANGUAGE_AUTO)
+        return language if language in LANGUAGES else system_language(self.hass)
 
     @property
     def tracked_entity(self) -> str | None:
@@ -142,7 +170,8 @@ class WarningsCoordinator(DataUpdateCoordinator[LocationData]):
             _LOGGER.info("%s: lokalita sa presunula do %s", self.config_entry.title, area.name)
         self._last_area = (area.country, area.code)
 
-        provider = get_provider(self.hass, area.country)
+        language = self.language
+        provider = get_provider(self.hass, area.country, language)
         issue_id = f"source_format_{area.country}"
         try:
             data = await provider.async_get_data()
@@ -179,7 +208,11 @@ class WarningsCoordinator(DataUpdateCoordinator[LocationData]):
         if area_warnings is not None:
             now = dt_util.utcnow()
             result.warnings = sorted(
-                (w for w in area_warnings.warnings if not w.is_expired(now)),
+                (
+                    localize(w, language, provider.language)
+                    for w in area_warnings.warnings
+                    if not w.is_expired(now)
+                ),
                 key=lambda w: (w.start or now, -w.level),
             )
             result.explicit_day_levels = area_warnings.day_levels

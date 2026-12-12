@@ -113,12 +113,19 @@ class ChmiProvider(Provider):
     attribution = "Data: Český hydrometeorologický ústav (ČHMÚ)"
     url = "https://vystrahy-cr.chmi.cz/"
     timezone = "Europe/Prague"
+    languages = ("cs", "en")
+
+    @classmethod
+    def source_language(cls, language: str) -> str:
+        # slovenčine je bližšia čeština, ostatným jazykom angličtina
+        if language in cls.languages:
+            return language
+        return "cs" if language == "sk" else "en"
 
     async def _async_fetch(self) -> ProviderData:
         text = await self._get_text(CAP_URL)
-        language = "cs" if self.language in ("cs", "sk") else "en"
         data = await asyncio.get_running_loop().run_in_executor(
-            None, parse_cap, text, language
+            None, parse_cap, text, self.language
         )
         data.tz = self.tz
         return data

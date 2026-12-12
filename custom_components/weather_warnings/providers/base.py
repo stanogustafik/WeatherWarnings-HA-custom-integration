@@ -35,6 +35,13 @@ class Provider(ABC):
     attribution: str
     url: str  # stránka s výstrahami pre ľudí
     timezone: str
+    # jazyky, v ktorých zdroj publikuje texty výstrah (prvý = hlavný)
+    languages: tuple[str, ...]
+
+    @classmethod
+    def source_language(cls, language: str) -> str:
+        """Jazyk zdroja, ktorý je najbližší požadovanému jazyku."""
+        return language if language in cls.languages else cls.languages[0]
 
     def __init__(self, session: aiohttp.ClientSession, language: str) -> None:
         self._session = session

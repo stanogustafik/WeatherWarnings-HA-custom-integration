@@ -62,8 +62,12 @@
       "init": {
         "title": "Nastavenia",
         "data": {
+          "language": "Jazyk výstrah",
           "scan_interval": "Interval aktualizácie (min)",
           "descriptions": "Sťahovať plný text výstrahy"
+        },
+        "data_description": {
+          "language": "Jazyk názvov javov, textov v stavoch senzorov a v kalendári. Názvy entít sa riadia jazykom Home Assistantu. Plné texty výstrah SHMÚ publikuje len po slovensky, ČHMÚ po česky alebo anglicky."
         }
       }
     }
@@ -73,6 +77,14 @@
       "options": {
         "sk": "Slovensko (SHMÚ)",
         "cz": "Česko (ČHMÚ)"
+      }
+    },
+    "language": {
+      "options": {
+        "auto": "Podľa Home Assistantu",
+        "sk": "Slovenčina",
+        "cs": "Čeština",
+        "en": "English"
       }
     }
   },
@@ -97,7 +109,7 @@
         "name": "Počet platných výstrah"
       },
       "active_phenomena": {
-        "name": "Platné javy"
+        "name": "Platí teraz"
       },
       "all_warnings": {
         "name": "Všetky výstrahy"
@@ -107,6 +119,18 @@
       },
       "next_update": {
         "name": "Najbližšia aktualizácia zdroja"
+      },
+      "warnings_today": {
+        "name": "Výstrahy dnes"
+      },
+      "warnings_tomorrow": {
+        "name": "Výstrahy zajtra"
+      },
+      "warnings_day_after": {
+        "name": "Výstrahy pozajtra"
+      },
+      "next_warning": {
+        "name": "Najbližšia výstraha"
       }
     },
     "binary_sensor": {
@@ -130,6 +154,11 @@
           "on": "Áno",
           "off": "Nie"
         }
+      }
+    },
+    "calendar": {
+      "calendar": {
+        "name": "Výstrahy"
       }
     }
   },

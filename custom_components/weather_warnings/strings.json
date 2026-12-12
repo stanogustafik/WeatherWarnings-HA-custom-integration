@@ -62,8 +62,12 @@
       "init": {
         "title": "Options",
         "data": {
+          "language": "Warning language",
           "scan_interval": "Update interval (min)",
           "descriptions": "Download full warning text"
+        },
+        "data_description": {
+          "language": "Language of phenomenon names, texts in sensor states and the calendar. Entity names follow the Home Assistant language. Full warning texts are published by SHMÚ only in Slovak; ČHMÚ texts are in Czech or English."
         }
       }
     }
@@ -73,6 +77,14 @@
       "options": {
         "sk": "Slovakia (SHMÚ)",
         "cz": "Czechia (ČHMÚ)"
+      }
+    },
+    "language": {
+      "options": {
+        "auto": "Same as Home Assistant",
+        "sk": "Slovenčina",
+        "cs": "Čeština",
+        "en": "English"
       }
     }
   },
@@ -97,7 +109,7 @@
         "name": "Active warnings"
       },
       "active_phenomena": {
-        "name": "Active phenomena"
+        "name": "Active now"
       },
       "all_warnings": {
         "name": "All warnings"
@@ -107,6 +119,18 @@
       },
       "next_update": {
         "name": "Source next update"
+      },
+      "warnings_today": {
+        "name": "Warnings today"
+      },
+      "warnings_tomorrow": {
+        "name": "Warnings tomorrow"
+      },
+      "warnings_day_after": {
+        "name": "Warnings day after tomorrow"
+      },
+      "next_warning": {
+        "name": "Next warning"
       }
     },
     "binary_sensor": {
@@ -130,6 +154,11 @@
           "on": "Yes",
           "off": "No"
         }
+      }
+    },
+    "calendar": {
+      "calendar": {
+        "name": "Warnings"
       }
     }
   },

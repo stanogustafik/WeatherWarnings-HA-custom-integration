@@ -26,6 +26,7 @@ class ShmuProvider(Provider):
     attribution = "Dáta: Slovenský hydrometeorologický ústav (SHMÚ)"
     url = "https://www.shmu.sk/sk/?page=987"
     timezone = "Europe/Bratislava"
+    languages = ("sk",)  # anglická verzia webu SHMÚ je preložená len čiastočne
 
     def __init__(self, *args, **kwargs) -> None:
         super().__init__(*args, **kwargs)

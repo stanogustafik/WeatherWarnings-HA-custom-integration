@@ -43,6 +43,7 @@ from .const import (
     CONF_COUNTRY,
     CONF_DESCRIPTIONS,
     CONF_ENTITY_ID,
+    CONF_LANGUAGE,
     CONF_LOCATION,
     CONF_MODE,
     CONF_NAME,
@@ -50,6 +51,8 @@ from .const import (
     DEFAULT_DESCRIPTIONS,
     DEFAULT_SCAN_INTERVAL,
     DOMAIN,
+    LANGUAGE_AUTO,
+    LANGUAGES,
     MIN_SCAN_INTERVAL,
     MODE_AREA,
     MODE_COORDINATES,
@@ -249,7 +252,7 @@ class WeatherWarningsConfigFlow(ConfigFlow, domain=DOMAIN):
 
 
 class WeatherWarningsOptionsFlow(OptionsFlow):
-    """Interval aktualizácie a sťahovanie plného textu výstrah."""
+    """Jazyk výstrah, interval aktualizácie a sťahovanie plného textu výstrah."""
 
     async def async_step_init(
         self, user_input: dict[str, Any] | None = None
@@ -260,6 +263,16 @@ class WeatherWarningsOptionsFlow(OptionsFlow):
         options = self.config_entry.options
         schema = vol.Schema(
             {
+                vol.Required(
+                    CONF_LANGUAGE,
+                    default=options.get(CONF_LANGUAGE, LANGUAGE_AUTO),
+                ): SelectSelector(
+                    SelectSelectorConfig(
+                        options=[LANGUAGE_AUTO, *LANGUAGES],
+                        translation_key=CONF_LANGUAGE,
+                        mode=SelectSelectorMode.DROPDOWN,
+                    )
+                ),
                 vol.Required(
                     CONF_SCAN_INTERVAL,
                     default=options.get(CONF_SCAN_INTERVAL, DEFAULT_SCAN_INTERVAL),

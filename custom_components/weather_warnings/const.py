@@ -26,12 +26,10 @@ DEFAULT_SCAN_INTERVAL: Final = 15  # minúty
 MIN_SCAN_INTERVAL: Final = 5
 DEFAULT_DESCRIPTIONS: Final = True
 
-LEVEL_COLORS: Final = {0: "green", 1: "yellow", 2: "orange", 3: "red"}
+# Jazyk textov výstrah: "auto" = jazyk systému Home Assistant
+CONF_LANGUAGE: Final = "language"
+LANGUAGE_AUTO: Final = "auto"
+LANGUAGES: Final = ["sk", "cs", "en"]
+FALLBACK_LANGUAGE: Final = "en"
 
-# Texty v stave senzorov (HA neprekladá ľubovoľné textové stavy)
-NO_WARNINGS_TEXT: Final = {"sk": "Žiadne", "cs": "Žádné", "en": "None"}
-OUTSIDE_TEXT: Final = {
-    "sk": "Mimo podporovaného územia",
-    "cs": "Mimo podporované území",
-    "en": "Outside supported area",
-}
+LEVEL_COLORS: Final = {0: "green", 1: "yellow", 2: "orange", 3: "red"}

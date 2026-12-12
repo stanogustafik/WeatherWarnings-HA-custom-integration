@@ -7,7 +7,7 @@ from homeassistant.core import HomeAssistant
 
 from .coordinator import WarningsConfigEntry, WarningsCoordinator
 
-PLATFORMS: list[Platform] = [Platform.BINARY_SENSOR, Platform.SENSOR]
+PLATFORMS: list[Platform] = [Platform.BINARY_SENSOR, Platform.CALENDAR, Platform.SENSOR]
 
 
 async def async_setup_entry(hass: HomeAssistant, entry: WarningsConfigEntry) -> bool:

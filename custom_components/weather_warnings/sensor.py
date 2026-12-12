@@ -18,7 +18,8 @@ from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 from homeassistant.util import dt as dt_util
 
-from .const import LEVEL_COLORS, NO_WARNINGS_TEXT, OUTSIDE_TEXT
+from . import texts
+from .const import LEVEL_COLORS
 from .coordinator import WarningsConfigEntry, WarningsCoordinator
 from .entity import WarningsEntity
 from .models import LocationData, Warning
@@ -49,14 +50,64 @@ class WarningsSensorDescription(SensorEntityDescription):
 def _phenomena_text(data: LocationData, now: datetime, lang: str) -> str:
     warnings = data.active_warnings(now)
     if not warnings:
-        return NO_WARNINGS_TEXT.get(lang, NO_WARNINGS_TEXT["en"])
-    return ", ".join(f"{w.phenomenon} ({w.level})" for w in warnings)[:255]
+        return texts.text("none", lang)
+    return texts.join([texts.label(w) for w in warnings])
 
 
 def _area_text(data: LocationData, _now: datetime, lang: str) -> str:
     if not data.supported:
-        return OUTSIDE_TEXT.get(lang, OUTSIDE_TEXT["en"])
+        return texts.text("outside", lang)
     return data.area_name or ""
+
+
+def _next_warning(data: LocationData, now: datetime) -> Warning | None:
+    return next(
+        (w for w in data.upcoming_warnings(now) if w.start is not None and w.start > now),
+        None,
+    )
+
+
+def _next_text(data: LocationData, now: datetime, lang: str) -> str:
+    if (warning := _next_warning(data, now)) is None:
+        return texts.text("none", lang)
+    when = texts.when(warning.start, now, data.tz, lang)
+    return texts.join([f"{texts.label(warning)} – {when}"])
+
+
+def _next_attrs(data: LocationData, now: datetime) -> dict[str, Any]:
+    if (warning := _next_warning(data, now)) is None:
+        return {}
+    return {"color": LEVEL_COLORS.get(warning.level), **warning.as_dict()}
+
+
+def _day_text(day: int, key: str) -> WarningsSensorDescription:
+    """Všetky výstrahy dňa aj s časom: „Sneženie (2) celý deň, Vietor na horách (1) od 13:00“."""
+
+    def value(data: LocationData, now: datetime, lang: str) -> str:
+        warnings = data.day_warnings(day, now)
+        if not warnings:
+            return texts.text("none", lang)
+        _date, start, end = data.day_bounds(day, now)
+        return texts.join(
+            [
+                f"{texts.label(w)} {texts.day_span(w, start, end, data.tz, lang)}"
+                for w in warnings
+            ]
+        )
+
+    def attrs(data: LocationData, now: datetime) -> dict[str, Any]:
+        day_date, _start, _end = data.day_bounds(day, now)
+        level = data.day_level(day, now)
+        return {
+            "date": day_date.isoformat(),
+            "level": level,
+            "color": LEVEL_COLORS.get(level),
+            **_warnings_attr(data.day_warnings(day, now)),
+        }
+
+    return WarningsSensorDescription(
+        key=key, icon="mdi:calendar-alert", value_fn=value, attrs_fn=attrs
+    )
 
 
 def _area_attrs(data: LocationData, _now: datetime) -> dict[str, Any]:
@@ -111,20 +162,32 @@ SENSORS: tuple[WarningsSensorDescription, ...] = (
     _day_level(1, "level_tomorrow"),
     _day_level(2, "level_day_after"),
     WarningsSensorDescription(
+        key="active_phenomena",
+        icon="mdi:weather-cloudy-alert",
+        value_fn=_phenomena_text,
+        attrs_fn=lambda data, now: _warnings_attr(data.active_warnings(now)),
+    ),
+    _day_text(0, "warnings_today"),
+    _day_text(1, "warnings_tomorrow"),
+    _day_text(2, "warnings_day_after"),
+    WarningsSensorDescription(
+        key="next_warning",
+        icon="mdi:clock-alert-outline",
+        value_fn=_next_text,
+        attrs_fn=_next_attrs,
+    ),
+    WarningsSensorDescription(
         key="active_warnings",
         icon="mdi:weather-cloudy-alert",
+        entity_category=EntityCategory.DIAGNOSTIC,
         state_class=SensorStateClass.MEASUREMENT,
         value_fn=lambda data, now, _lang: len(data.active_warnings(now)),
         attrs_fn=lambda data, now: _warnings_attr(data.active_warnings(now)),
     ),
     WarningsSensorDescription(
-        key="active_phenomena",
-        icon="mdi:weather-cloudy-alert",
-        value_fn=_phenomena_text,
-    ),
-    WarningsSensorDescription(
         key="all_warnings",
         icon="mdi:calendar-alert",
+        entity_category=EntityCategory.DIAGNOSTIC,
         state_class=SensorStateClass.MEASUREMENT,
         value_fn=lambda data, now, _lang: len(data.upcoming_warnings(now)),
         attrs_fn=lambda data, now: _warnings_attr(data.upcoming_warnings(now)),
@@ -166,7 +229,7 @@ class WarningsSensor(WarningsEntity, SensorEntity):
 
     @property
     def _lang(self) -> str:
-        return (self.hass.config.language or "en").split("-")[0]
+        return self.coordinator.language
 
     @property
     def native_value(self) -> Any:

@@ -35,8 +35,12 @@ def frozen(freezer):
     freezer.move_to(NOW)
 
 
-async def _setup(hass: HomeAssistant, data: dict, title: str, unique_id: str) -> MockConfigEntry:
-    entry = MockConfigEntry(domain=DOMAIN, data=data, title=title, unique_id=unique_id)
+async def _setup(
+    hass: HomeAssistant, data: dict, title: str, unique_id: str, options: dict | None = None
+) -> MockConfigEntry:
+    entry = MockConfigEntry(
+        domain=DOMAIN, data=data, title=title, unique_id=unique_id, options=options or {}
+    )
     entry.add_to_hass(hass)
     assert await hass.config_entries.async_setup(entry.entry_id)
     await hass.async_block_till_done()
@@ -115,12 +119,65 @@ async def test_slovak_district(hass: HomeAssistant, site) -> None:
     current = _state(hass, f"{p}_current_warning_level")
     assert current.state == "2"
     assert current.attributes["color"] == "orange"
-    assert current.attributes["phenomena"] == ["Sneženie", "Vietor na horách"]
+    # jazyk systému je angličtina -> názvy javov SHMÚ sa preložia, text ostane slovenský
+    assert current.attributes["phenomena"] == ["Snowfall", "Wind in the mountains"]
     assert current.attributes["warnings"][0]["description"].startswith("V okrese")
     assert _state(hass, f"{p}_warning_level_today").state == "2"
     assert _state(hass, f"{p}_warning_level_day_after_tomorrow").state == "2"
-    assert _state(hass, f"{p}_active_phenomena").state == "Sneženie (2), Vietor na horách (1)"
+    assert _state(hass, f"{p}_active_now").state == "Snowfall (2), Wind in the mountains (1)"
+    assert _state(hass, f"{p}_warnings_today").state == (
+        "Snowfall (2) all day, Wind in the mountains (1) from 13:00"
+    )
     assert _state(hass, "binary_sensor.banska_bystrica_warning_active").state == "on"
+
+
+async def test_day_texts_in_slovak(hass: HomeAssistant, site) -> None:
+    await _setup(
+        hass,
+        {"mode": "area", "country": "sk", "area": "BB"},
+        "Banská Bystrica",
+        "sk_BB",
+        options={"language": "sk"},
+    )
+    p = "sensor.banska_bystrica"
+    assert _state(hass, f"{p}_active_now").state == "Sneženie (2), Vietor na horách (1)"
+    assert _state(hass, f"{p}_warnings_today").state == (
+        "Sneženie (2) celý deň, Vietor na horách (1) od 13:00"
+    )
+    assert _state(hass, f"{p}_warnings_tomorrow").state == (
+        "Sneženie (2) celý deň, Vietor na horách (1) do 10:00"
+    )
+    assert _state(hass, f"{p}_warnings_day_after_tomorrow").state == "Sneženie (2) do 06:00"
+    assert _state(hass, f"{p}_next_warning").state == "Žiadne"
+
+
+async def test_next_warning_and_calendar(hass: HomeAssistant, site, freezer) -> None:
+    freezer.move_to(NOW.replace(hour=11, minute=30))
+    await _setup(
+        hass,
+        {"mode": "area", "country": "sk", "area": "BB"},
+        "Banská Bystrica",
+        "sk_BB",
+        options={"language": "sk"},
+    )
+    p = "sensor.banska_bystrica"
+    assert _state(hass, f"{p}_active_now").state == "Sneženie (2)"
+    nxt = _state(hass, f"{p}_next_warning")
+    assert nxt.state == "Vietor na horách (1) – dnes 13:00"
+    assert nxt.attributes["level"] == 1
+
+    calendar = _state(hass, "calendar.banska_bystrica_warnings")
+    assert calendar.state == "on"
+    assert calendar.attributes["message"] == "Sneženie (2. stupeň)"
+    events = await hass.services.async_call(
+        "calendar",
+        "get_events",
+        {"entity_id": calendar.entity_id, "duration": {"days": 3}},
+        blocking=True,
+        return_response=True,
+    )
+    summaries = [e["summary"] for e in events[calendar.entity_id]["events"]]
+    assert summaries == ["Sneženie (2. stupeň)", "Vietor na horách (1. stupeň)"]
 
 
 async def test_czech_orp(hass: HomeAssistant, site) -> None:
@@ -128,6 +185,7 @@ async def test_czech_orp(hass: HomeAssistant, site) -> None:
     p = "sensor.liberec"
     current = _state(hass, f"{p}_current_warning_level")
     assert current.state == "1"
+    # ČHMÚ publikuje aj anglický text – použije sa priamo
     assert current.attributes["warnings"][0]["phenomenon"] == "Moderate Snow Related Impact"
     assert current.attributes["warnings"][0]["instruction"]
     assert _state(hass, f"{p}_warning_level_tomorrow").state == "1"
@@ -135,10 +193,30 @@ async def test_czech_orp(hass: HomeAssistant, site) -> None:
     assert _state(hass, f"{p}_district").attributes["region"] == "Liberecký kraj"
 
 
+@pytest.mark.parametrize(
+    ("language", "phenomenon"),
+    [("cs", "Rizikové sněhové jevy"), ("sk", "Sneh a poľadovica")],
+)
+async def test_czech_orp_language(hass: HomeAssistant, site, language, phenomenon) -> None:
+    await _setup(
+        hass,
+        {"mode": "area", "country": "cz", "area": "5105"},
+        "Liberec",
+        "cz_5105",
+        options={"language": language},
+    )
+    warning = _state(hass, "sensor.liberec_current_warning_level").attributes["warnings"][0]
+    assert warning["phenomenon"] == phenomenon
+    # slovenčina dostane český text výstrahy (ČHMÚ slovenský nepublikuje)
+    assert "sněh" in warning["description"].lower() or "sníh" in warning["description"].lower()
+
+
 async def test_quiet_area(hass: HomeAssistant, site) -> None:
     await _setup(hass, {"mode": "area", "country": "cz", "area": "1100"}, "Praha", "cz_1100")
     assert _state(hass, "sensor.praha_current_warning_level").state == "0"
-    assert _state(hass, "sensor.praha_active_phenomena").state == "None"
+    assert _state(hass, "sensor.praha_active_now").state == "None"
+    assert _state(hass, "sensor.praha_warnings_today").state == "None"
+    assert _state(hass, "sensor.praha_next_warning").state == "None"
     assert _state(hass, "binary_sensor.praha_warning_active").state == "off"
 
 
