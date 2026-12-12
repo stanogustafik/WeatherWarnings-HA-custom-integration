@@ -1,4 +1,4 @@
-<p align="center"><img src="brand/logo@2x.png" alt="Weather Warnings" width="380"></p>
+<p align="center"><img src="custom_components/weather_warnings/brand/logo@2x.png" alt="Weather Warnings" width="380"></p>
 
 # Weather Warnings – výstrahy pred počasím pre Home Assistant
 
@@ -101,7 +101,7 @@ Ak služba publikuje CAP (väčšina európskych služieb kvôli MeteoAlarmu), s
 
 ## Logo
 
-Ikona a logo sú v priečinku [`brand/`](brand). Aby ich Home Assistant a HACS zobrazovali, treba ich poslať do repozitára [home-assistant/brands](https://github.com/home-assistant/brands) ako `custom_integrations/weather_warnings/`.
+Ikona a logo sú priamo v integrácii v priečinku [`custom_components/weather_warnings/brand/`](custom_components/weather_warnings/brand). Home Assistant 2026.3 a novší ich zobrazí sám po inštalácii, staršie verzie ukážu namiesto ikony sivý štvorec. Zdrojové SVG súbory sú v priečinku [`brand/`](brand).
 
 ## Vývoj
 
