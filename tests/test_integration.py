@@ -197,7 +197,7 @@ async def test_czech_orp(hass: HomeAssistant, site) -> None:
 
 @pytest.mark.parametrize(
     ("language", "phenomenon"),
-    [("cs", "Rizikové sněhové jevy"), ("sk", "Sneh a poľadovica")],
+    [("cs", "Rizikové sněhové jevy"), ("sk", "Rizikové snehové javy")],
 )
 async def test_czech_orp_language(hass: HomeAssistant, site, language, phenomenon) -> None:
     await _setup(

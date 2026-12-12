@@ -46,3 +46,29 @@ def test_parse_cap_expired_warning_dropped():
 def test_parse_cap_invalid():
     with pytest.raises(ProviderFormatError):
         parse_cap("<html>nie je CAP</html>", "cs", NOW)
+
+
+def test_parse_cap_other_warning_types():
+    """Povodňové, požiarne či smogové výstrahy ČHMÚ sú pre ORP rovnako ako meteorologické."""
+    xml = load_fixture("chmi_cap.xml").replace(
+        "Rizikové sněhové jevy", "Povodňová pohotovost"
+    ).replace("2; snow-ice", "12; flooding")
+    warning = parse_cap(xml, "cs", NOW).areas["5105"].warnings[0]
+    assert warning.phenomenon == "Povodňová pohotovost"
+    assert warning.phenomenon_id == "flooding"
+
+
+@pytest.mark.parametrize(
+    ("name", "language", "expected"),
+    [
+        ("Povodňová pohotovost", "sk", "Povodňová pohotovosť"),
+        ("Smogová situace - suspendované částice PM10", "pl", "Sytuacja smogowa – pył zawieszony PM10"),
+        ("Rizikové sněhové jevy", "sk", "Rizikové snehové javy"),
+        ("Vysoké nebezpečí požárů", "en", "High danger of fires"),
+    ],
+)
+def test_phenomenon_translation(name, language, expected):
+    from custom_components.weather_warnings.models import Warning
+    from custom_components.weather_warnings.phenomena import phenomenon_name
+
+    assert phenomenon_name(Warning(name, "x", 1, None, None), language) == expected
