@@ -11,7 +11,10 @@ from homeassistant.helpers import issue_registry as ir
 from pytest_homeassistant_custom_component.common import MockConfigEntry
 
 from custom_components.weather_warnings.const import DOMAIN
+from custom_components.weather_warnings.geo import load_areas, point_inside
 from custom_components.weather_warnings.providers.chmi import CAP_URL
+from custom_components.weather_warnings.providers.dwd import API_URL as DWD_URL
+from custom_components.weather_warnings.providers.geosphere import COORDS_URL, STATUS_URL
 from custom_components.weather_warnings.providers.imgw import API_URL as IMGW_URL
 from custom_components.weather_warnings.providers.shmu import PAGE_URL, POPUP_URL
 
@@ -20,6 +23,9 @@ from .conftest import load_fixture
 NOW = datetime(2026, 12, 12, 14, 0, tzinfo=ZoneInfo("Europe/Bratislava"))
 BANSKA_BYSTRICA = (48.7363, 19.1462)
 LIBEREC = (50.7671, 15.0562)
+BUDAPEST = (47.4979, 19.0402)  # mimo podporovaných krajín
+MUNICH = (48.1374, 11.5755)
+ALBERSCHWENDE = (47.4579, 9.8372)
 
 
 @pytest.fixture
@@ -29,6 +35,14 @@ def site(aioclient_mock):
     aioclient_mock.get(POPUP_URL.format(code="BB"), text=load_fixture("popup_bb.html"))
     aioclient_mock.get(CAP_URL, text=load_fixture("chmi_cap.xml"))
     aioclient_mock.get(IMGW_URL, text=load_fixture("imgw_warnings.json"))
+    aioclient_mock.get(DWD_URL, text=load_fixture("dwd_warnings.jsonp"))
+    aioclient_mock.get(STATUS_URL, text=load_fixture("geosphere_status.json"))
+    lon, lat = point_inside(load_areas("at")["80201"])
+    for lang in ("de", "en"):
+        aioclient_mock.get(
+            COORDS_URL.format(lon=round(lon, 5), lat=round(lat, 5), lang=lang),
+            text=load_fixture(f"geosphere_coords_{lang}.json"),
+        )
     return aioclient_mock
 
 
@@ -70,7 +84,7 @@ async def test_flow_home(hass: HomeAssistant, site) -> None:
 
 
 async def test_flow_home_outside(hass: HomeAssistant, site) -> None:
-    hass.config.latitude, hass.config.longitude = 48.2082, 16.3738  # Viedeň
+    hass.config.latitude, hass.config.longitude = BUDAPEST
     result = await hass.config_entries.flow.async_init(DOMAIN, context={"source": "user"})
     result = await hass.config_entries.flow.async_configure(result["flow_id"], {"next_step_id": "home"})
     assert result["type"] is FlowResultType.ABORT
@@ -81,7 +95,7 @@ async def test_flow_coordinates(hass: HomeAssistant, site) -> None:
     result = await hass.config_entries.flow.async_init(DOMAIN, context={"source": "user"})
     result = await hass.config_entries.flow.async_configure(result["flow_id"], {"next_step_id": "coordinates"})
     result = await hass.config_entries.flow.async_configure(
-        result["flow_id"], {"location": {"latitude": 52.52, "longitude": 13.405}}
+        result["flow_id"], {"location": {"latitude": BUDAPEST[0], "longitude": BUDAPEST[1]}}
     )
     assert result["errors"] == {"base": "outside_supported"}
     result = await hass.config_entries.flow.async_configure(
@@ -243,7 +257,7 @@ async def test_person_moves_between_countries(hass: HomeAssistant, site) -> None
 
     hass.states.async_set(
         "person.jana", "not_home",
-        {"friendly_name": "Jana", "latitude": 48.2082, "longitude": 16.3738},
+        {"friendly_name": "Jana", "latitude": BUDAPEST[0], "longitude": BUDAPEST[1]},
     )
     await hass.async_block_till_done()
     assert _state(hass, "sensor.jana_district").state == "Outside supported area"
@@ -304,3 +318,44 @@ async def test_situation_details_slovak(hass: HomeAssistant, site) -> None:
     assert text.startswith("**Sneženie – 2. stupeň**  \n11.12. 06:00 – 14.12. 06:00")
     assert "V okrese Banská Bystrica" in text
     assert "**Vietor na horách – 1. stupeň**" in text
+
+
+async def test_germany_four_levels(hass: HomeAssistant, site, freezer) -> None:
+    freezer.move_to(datetime(2026, 12, 13, 12, 0, tzinfo=ZoneInfo("Europe/Berlin")))
+    await _setup(
+        hass, {"mode": "area", "country": "de", "area": "108111000"}, "Stuttgart", "de_108111000",
+        {"language": "de"},
+    )
+    level = _state(hass, "sensor.stuttgart_current_warning_level")
+    assert level.state == "4"
+    assert level.attributes["color"] == "purple"
+    active = _state(hass, "sensor.stuttgart_active_now")
+    assert active.state == "Extremes Gewitter (4), Extreme Hitze (3)"
+    assert "Daten: Deutscher Wetterdienst" in active.attributes["attribution"]
+
+
+@pytest.mark.parametrize(
+    ("language", "phenomenon"),
+    [("de", "Windböen"), ("sk", "Nárazy vetra"), ("en", "Wind gusts")],
+)
+async def test_germany_munich(hass: HomeAssistant, site, freezer, language, phenomenon) -> None:
+    freezer.move_to(datetime(2026, 12, 13, 12, 0, tzinfo=ZoneInfo("Europe/Berlin")))
+    hass.config.latitude, hass.config.longitude = MUNICH
+    await _setup(hass, {"mode": "home"}, "Home", "home", {"language": language})
+    assert _state(hass, "sensor.home_district").state == "Kreis und Stadt München"
+    assert _state(hass, "sensor.home_current_warning_level").state == "1"
+    assert _state(hass, "sensor.home_active_now").state == f"{phenomenon} (1)"
+
+
+@pytest.mark.parametrize(
+    ("language", "phenomenon", "text"),
+    [("de", "Glatteis", "Warmfront"), ("en", "Black ice", "Caution"), ("sk", "Poľadovica", "Caution")],
+)
+async def test_austria(hass: HomeAssistant, site, freezer, language, phenomenon, text) -> None:
+    freezer.move_to(datetime(2026, 12, 13, 10, 0, tzinfo=ZoneInfo("Europe/Vienna")))
+    hass.config.latitude, hass.config.longitude = ALBERSCHWENDE
+    await _setup(hass, {"mode": "home"}, "Home", "home", {"language": language})
+    assert _state(hass, "sensor.home_district").state == "Alberschwende"
+    active = _state(hass, "sensor.home_active_now")
+    assert active.state == f"{phenomenon} (1)"
+    assert text in active.attributes["warnings"][0]["description"]

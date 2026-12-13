@@ -1,6 +1,6 @@
 <p align="center"><img src="custom_components/weather_warnings/brand/logo@2x.png" alt="Weather Warnings" width="380"></p>
 
-**English** | [Slovensky](docs/README.sk.md) | [Česky](docs/README.cs.md) | [Polski](docs/README.pl.md)
+**English** | [Slovensky](docs/README.sk.md) | [Česky](docs/README.cs.md) | [Polski](docs/README.pl.md) | [Deutsch](docs/README.de.md)
 
 # Weather Warnings for Home Assistant
 
@@ -13,6 +13,8 @@ The goal is to cover as many European countries as possible. Currently supported
 | 🇸🇰 Slovakia | [SHMÚ](https://www.shmu.sk/sk/?page=987) | 72 districts (okresy) | HTML warnings page |
 | 🇨🇿 Czechia | [ČHMÚ](https://vystrahy-cr.chmi.cz/) | 206 ORP (municipalities with extended powers) | CAP 1.2 (standard) |
 | 🇵🇱 Poland | [IMGW-PIB](https://meteo.imgw.pl/) | 380 counties (powiaty) | public JSON API |
+| 🇩🇪 Germany | [DWD](https://www.dwd.de/DE/wetter/warnungen_gemeinden/warnWetter_node.html) | 402 warning areas (Kreise, combined Kreis + city areas, coastal parts) | JSON of the DWD warning map |
+| 🇦🇹 Austria | [GeoSphere Austria](https://warnungen.zamg.at/) | 2117 municipalities (Gemeinden, Vienna by district) | public JSON API |
 
 ## Installation
 
@@ -37,10 +39,10 @@ You can add as many locations as you like (e.g. two districts) via **Weather War
 
 In the location options (**Weather Warnings → ⚙️**) you can set:
 
-* **Warning language**: *Same as Home Assistant* (default), Slovak, Czech, Polish or English. This applies to phenomenon names, the text in sensor states and the calendar. Entity names follow the Home Assistant language.
-  * The full warning text comes from the source: SHMÚ publishes it in Slovak only, ČHMÚ in Czech and English (Czech is used for Slovak), IMGW in Polish only. Phenomenon names are translated by the integration.
+* **Warning language**: *Same as Home Assistant* (default), Slovak, Czech, Polish, German or English. This applies to phenomenon names, the text in sensor states and the calendar. Entity names follow the Home Assistant language.
+  * The full warning text comes from the source: SHMÚ publishes it in Slovak only, ČHMÚ in Czech and English (Czech is used for Slovak), IMGW in Polish only, DWD in German only, GeoSphere in German and English (English is used for languages other than German). Phenomenon names are translated by the integration.
 * **Update interval**: 15 minutes by default.
-* **Download full warning text** (SHMÚ).
+* **Download full warning text** (SHMÚ, GeoSphere).
 
 ## Entities (per location)
 
@@ -51,13 +53,15 @@ In the location options (**Weather Warnings → ⚙️**) you can set:
 | **Next warning** | a warning that has not started yet, e.g. `Wind in the mountains (1) – today 13:00` | `phenomenon`, `level`, `start`, `end`, `description` … |
 | **Situation details** | current and upcoming warnings, e.g. `Snowfall (2), Wind in the mountains (1)` | `text` – full text of all warnings (Markdown), `warnings` |
 | **Warnings** (calendar) | every warning as an event with start, end, text and instructions | – |
-| Current warning level | 0–3, highest level of warnings in effect | `color`, `phenomena`, `warnings` |
-| Warning level today / tomorrow / day after tomorrow | 0–3 | `date`, `color`, `phenomena`, `warnings` |
+| Current warning level | 0–4, highest level of warnings in effect | `color`, `phenomena`, `warnings` |
+| Warning level today / tomorrow / day after tomorrow | 0–4 | `date`, `color`, `phenomena`, `warnings` |
 | District | name of the district / ORP / county | `country`, `area_code`, `region`, `source`, `latitude`, `longitude` |
 | Warning active / today / tomorrow (binary) | Yes / No | `level`, `phenomena` |
 | *Diagnostic:* Active warnings, All warnings, Source last update | | |
 
-Levels: **0** no warning, **1** yellow, **2** orange, **3** red (the same for all countries).
+Levels: **0** no warning, **1** yellow, **2** orange, **3** red, **4** purple (the same for all countries).
+
+Level 4 (extreme severe weather, violet on the DWD map) is currently used only by Germany, whose warning system has four stages; the other services have three. DWD heat warnings: strong heat stress = 2, extreme heat stress = 3. DWD preliminary information (Vorabinformation) is not shown.
 
 Each item of the `warnings` attribute:
 
@@ -120,7 +124,7 @@ Entity IDs depend on the location name and the Home Assistant language.
 
 * Warnings **change every day, and that is fine**: the integration always reads what the source currently publishes (every 15 minutes).
 * It can only break if **a source changes its data format**. Therefore:
-  * standard or official machine-readable formats are used wherever they exist (CAP for ČHMÚ, the public API for IMGW),
+  * standard or official machine-readable formats are used wherever they exist (CAP for ČHMÚ, public APIs for IMGW and GeoSphere, the JSON of the DWD warning map),
   * an [automatic check](.github/workflows/live-check.yml) runs on GitHub every day against the live data of all sources, so the maintainer gets an e-mail about a format change before users notice,
   * if a format does change, the entities of the affected country become *unavailable* (never wrong) and Home Assistant shows a **Repairs** issue explaining why.
 * Area boundaries are simplified (accuracy of a few hundred metres). Right at a border the neighbouring area may be chosen; when areas of two countries overlap, the one the point lies deeper in wins.
@@ -152,4 +156,7 @@ python scripts/live_check.py     # check against live data
 * © Czech Hydrometeorological Institute (ČHMÚ): warnings (CAP) and ORP map
 * ORP code list (CISORP): Czech Statistical Office
 * © Institute of Meteorology and Water Management – National Research Institute (IMGW-PIB): warnings
+* © Deutscher Wetterdienst (DWD): warnings and warning area boundaries (GeoBasis-DE / BKG)
+* © GeoSphere Austria: warnings
+* Municipality boundaries of Austria: Statistik Austria (CC BY 4.0), simplified by Flooh Perlot, [ginseng666/GeoJSON-TopoJSON-Austria](https://github.com/ginseng666/GeoJSON-TopoJSON-Austria) (CC BY 4.0)
 * County boundaries of Poland: Geoportal (GUGiK), via [waszkiewiczja/GeoJSON-Polska-Wojewodztwa-Powiaty-Gminy](https://github.com/waszkiewiczja/GeoJSON-Polska-Wojewodztwa-Powiaty-Gminy) (public domain)

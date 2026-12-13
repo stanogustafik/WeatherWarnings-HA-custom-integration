@@ -29,7 +29,8 @@ DEFAULT_DESCRIPTIONS: Final = True
 # Jazyk textov výstrah: "auto" = jazyk systému Home Assistant
 CONF_LANGUAGE: Final = "language"
 LANGUAGE_AUTO: Final = "auto"
-LANGUAGES: Final = ["sk", "cs", "pl", "en"]
+LANGUAGES: Final = ["sk", "cs", "pl", "de", "en"]
 FALLBACK_LANGUAGE: Final = "en"
 
-LEVEL_COLORS: Final = {0: "green", 1: "yellow", 2: "orange", 3: "red"}
+# 4 = fialová (extrémna výstraha) – zatiaľ iba DWD
+LEVEL_COLORS: Final = {0: "green", 1: "yellow", 2: "orange", 3: "red", 4: "purple"}

@@ -12,30 +12,39 @@ from .const import FALLBACK_LANGUAGE
 from .models import Warning
 
 _TEXTS: dict[str, dict[str, str]] = {
-    "none": {"sk": "Žiadne", "cs": "Žádné", "pl": "Brak", "en": "None"},
+    "none": {"sk": "Žiadne", "cs": "Žádné", "pl": "Brak", "en": "None", "de": "Keine"},
     "outside": {
         "sk": "Mimo podporovaného územia",
         "cs": "Mimo podporované území",
         "pl": "Poza obsługiwanym obszarem",
         "en": "Outside supported area",
+        "de": "Außerhalb des unterstützten Gebiets",
     },
-    "all_day": {"sk": "celý deň", "cs": "celý den", "pl": "cały dzień", "en": "all day"},
-    "from": {"sk": "od {t}", "cs": "od {t}", "pl": "od {t}", "en": "from {t}"},
-    "until": {"sk": "do {t}", "cs": "do {t}", "pl": "do {t}", "en": "until {t}"},
+    "all_day": {"sk": "celý deň", "cs": "celý den", "pl": "cały dzień", "en": "all day", "de": "ganztägig"},
+    "from": {"sk": "od {t}", "cs": "od {t}", "pl": "od {t}", "en": "from {t}", "de": "ab {t}"},
+    "until": {"sk": "do {t}", "cs": "do {t}", "pl": "do {t}", "en": "until {t}", "de": "bis {t}"},
     "until_notice": {
         "sk": "do odvolania",
         "cs": "do odvolání",
         "pl": "do odwołania",
         "en": "until further notice",
+        "de": "bis auf Weiteres",
     },
-    "today": {"sk": "dnes", "cs": "dnes", "pl": "dziś", "en": "today"},
-    "tomorrow": {"sk": "zajtra", "cs": "zítra", "pl": "jutro", "en": "tomorrow"},
-    "level": {"sk": "{n}. stupeň", "cs": "{n}. stupeň", "pl": "stopień {n}", "en": "level {n}"},
+    "today": {"sk": "dnes", "cs": "dnes", "pl": "dziś", "en": "today", "de": "heute"},
+    "tomorrow": {"sk": "zajtra", "cs": "zítra", "pl": "jutro", "en": "tomorrow", "de": "morgen"},
+    "level": {
+        "sk": "{n}. stupeň",
+        "cs": "{n}. stupeň",
+        "pl": "stopień {n}",
+        "en": "level {n}",
+        "de": "Stufe {n}",
+    },
     "probability": {
         "sk": "Pravdepodobnosť: {p} %",
         "cs": "Pravděpodobnost: {p} %",
         "pl": "Prawdopodobieństwo: {p}%",
         "en": "Probability: {p}%",
+        "de": "Wahrscheinlichkeit: {p} %",
     },
 }
 

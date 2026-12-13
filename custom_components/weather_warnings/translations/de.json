@@ -1,0 +1,179 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Überwachten Ort hinzufügen",
+        "description": "Wie soll der Ort für Wetterwarnungen bestimmt werden?",
+        "menu_options": {
+          "home": "Mein Zuhause (aus den Home-Assistant-Einstellungen)",
+          "coordinates": "Ort auf der Karte wählen",
+          "area": "Land und Kreis/Gemeinde aus einer Liste wählen",
+          "entity": "Einer Person oder einem Gerät folgen (Standort ändert sich)"
+        }
+      },
+      "home": {
+        "title": "Zuhause",
+        "description": "Dein Zuhause liegt in {area} ({region}). Die Warnungen folgen dem in Home Assistant eingestellten Standort des Zuhauses.",
+        "data": {
+          "name": "Name (optional)"
+        }
+      },
+      "coordinates": {
+        "title": "Ort auf der Karte",
+        "description": "Verschiebe die Markierung an den Ort, der überwacht werden soll. Das Gebiet wird automatisch erkannt.",
+        "data": {
+          "location": "Standort",
+          "name": "Name (optional)"
+        }
+      },
+      "area": {
+        "title": "Land",
+        "data": {
+          "country": "Land"
+        }
+      },
+      "area_select": {
+        "title": "Okres / ORP / powiat / Kreis / Gemeinde",
+        "description": "Gebiete, wie sie {provider} verwendet.",
+        "data": {
+          "area": "Okres / ORP / powiat / Kreis / Gemeinde",
+          "name": "Name (optional)"
+        }
+      },
+      "entity": {
+        "title": "Person oder Gerät",
+        "description": "Die Warnungen folgen der aktuellen Position der gewählten Person oder des Geräts (z. B. ein Handy mit der Companion-App).",
+        "data": {
+          "entity_id": "Person oder Gerät",
+          "name": "Name (optional)"
+        }
+      }
+    },
+    "error": {
+      "outside_supported": "Dieser Ort liegt in keinem unterstützten Land (derzeit Slowakei, Tschechien, Polen, Deutschland und Österreich)."
+    },
+    "abort": {
+      "already_configured": "Dieser Ort wird bereits überwacht.",
+      "home_outside": "Dein Zuhause liegt in keinem unterstützten Land (derzeit Slowakei, Tschechien, Polen, Deutschland und Österreich). Wähle stattdessen einen Ort auf der Karte oder aus der Liste."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Optionen",
+        "data": {
+          "language": "Sprache der Warnungen",
+          "scan_interval": "Aktualisierungsintervall (min)",
+          "descriptions": "Vollständigen Warntext herunterladen"
+        },
+        "data_description": {
+          "language": "Sprache der Ereignisnamen, der Texte in Sensorzuständen und im Kalender. Entitätsnamen folgen der Sprache von Home Assistant. Vollständige Warntexte stammen von der Quelle: SHMÚ veröffentlicht sie nur auf Slowakisch, ČHMÚ auf Tschechisch und Englisch, IMGW nur auf Polnisch, DWD nur auf Deutsch, GeoSphere auf Deutsch und Englisch."
+        }
+      }
+    }
+  },
+  "selector": {
+    "country": {
+      "options": {
+        "sk": "Slowakei (SHMÚ)",
+        "cz": "Tschechien (ČHMÚ)",
+        "pl": "Polen (IMGW-PIB)",
+        "de": "Deutschland (DWD)",
+        "at": "Österreich (GeoSphere)"
+      }
+    },
+    "language": {
+      "options": {
+        "auto": "Wie Home Assistant",
+        "sk": "Slovenčina",
+        "cs": "Čeština",
+        "pl": "Polski",
+        "de": "Deutsch",
+        "en": "English"
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "area": {
+        "name": "Gebiet"
+      },
+      "level_current": {
+        "name": "Aktuelle Warnstufe"
+      },
+      "level_today": {
+        "name": "Warnstufe heute"
+      },
+      "level_tomorrow": {
+        "name": "Warnstufe morgen"
+      },
+      "level_day_after": {
+        "name": "Warnstufe übermorgen"
+      },
+      "active_warnings": {
+        "name": "Aktive Warnungen"
+      },
+      "active_phenomena": {
+        "name": "Aktuell gültig"
+      },
+      "all_warnings": {
+        "name": "Alle Warnungen"
+      },
+      "last_update": {
+        "name": "Letzte Aktualisierung der Quelle"
+      },
+      "next_update": {
+        "name": "Nächste Aktualisierung der Quelle"
+      },
+      "warnings_today": {
+        "name": "Warnungen heute"
+      },
+      "warnings_tomorrow": {
+        "name": "Warnungen morgen"
+      },
+      "warnings_day_after": {
+        "name": "Warnungen übermorgen"
+      },
+      "next_warning": {
+        "name": "Nächste Warnung"
+      },
+      "situation": {
+        "name": "Lagebeschreibung"
+      }
+    },
+    "binary_sensor": {
+      "warning_active": {
+        "name": "Warnung aktiv",
+        "state": {
+          "on": "Ja",
+          "off": "Nein"
+        }
+      },
+      "warning_today": {
+        "name": "Warnung heute",
+        "state": {
+          "on": "Ja",
+          "off": "Nein"
+        }
+      },
+      "warning_tomorrow": {
+        "name": "Warnung morgen",
+        "state": {
+          "on": "Ja",
+          "off": "Nein"
+        }
+      }
+    },
+    "calendar": {
+      "calendar": {
+        "name": "Warnungen"
+      }
+    }
+  },
+  "issues": {
+    "source_format": {
+      "title": "{provider}: Datenformat geändert",
+      "description": "Die Wetterwarnungen von {provider} können nicht gelesen werden, weil die Quelle ihr Format geändert hat ({error}). Warnungen für betroffene Orte sind bis zu einem Update der Integration nicht verfügbar. Bitte prüfe in HACS, ob es ein Update für Weather Warnings gibt."
+    }
+  }
+}

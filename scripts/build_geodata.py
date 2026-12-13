@@ -16,10 +16,20 @@ Zdroje:
   PL – powiaty (kód TERYT) a województwa, GeoJSON WGS84 z Geoportalu (public domain):
        https://github.com/waszkiewiczja/GeoJSON-Polska-Wojewodztwa-Powiaty-Gminy
        (powiaty.json, wojewodztwa.json)
+  DE – výstražné oblasti DWD (WARNCELLID), WFS geoserver DWD, GeoJSON v EPSG:4326:
+       https://maps.dwd.de/geoserver/dwd/ows?service=WFS&version=2.0.0&request=GetFeature
+       &typeName=dwd:Warngebiete_Kreise&outputFormat=application/json&srsName=EPSG:4326
+  AT – obce (Gemeindekennziffer), CC BY 4.0 Statistik Austria, zjednodušené
+       https://github.com/ginseng666/GeoJSON-TopoJSON-Austria (Flooh Perlot, CC BY 4.0):
+       2021/simplified-99.5/gemeinden_995_geo.json, 2021/simplified-99.5/bezirke_995_geo.json
+       a 2017/special/gemeinden_wien_bezirke_geo.json (viedenské okresy majú v GeoSphere
+       vlastné kódy 9xx01)
 
 Použitie (každá krajina je voliteľná):
     python scripts/build_geodata.py --sk meteo_map.json --cz-svg map.svg --cz-names obce_orp.csv \
-        --pl-powiaty powiaty.json --pl-wojewodztwa wojewodztwa.json
+        --pl-powiaty powiaty.json --pl-wojewodztwa wojewodztwa.json \
+        --de kreise.json --at-gemeinden gemeinden_995_geo.json --at-bezirke bezirke_995_geo.json \
+        --at-wien gemeinden_wien_bezirke_geo.json
 """
 
 from __future__ import annotations
@@ -100,18 +110,25 @@ def _ring(points, tol: float, ndigits: int) -> list[list[float]]:
     return [[round(x, ndigits), round(y, ndigits)] for x, y in pts]
 
 
+def _all_rings(geom: dict, tol: float, ndigits: int) -> list[list[list[float]]]:
+    """Všetky kružnice (aj diery – geo.py používa pravidlo párnosti)."""
+    polys = geom["coordinates"] if geom["type"] == "MultiPolygon" else [geom["coordinates"]]
+    rings = [_ring(ring, tol, ndigits) for poly in polys for ring in poly]
+    rings = [r for r in rings if len(r) >= 4]
+    if not rings:  # malé územie (napr. Rattenberg) – bez zjednodušenia
+        rings = [_ring(ring, 0, 5) for poly in polys for ring in poly]
+    return rings
+
+
 def build_sk(path: Path) -> dict:
     data = json.loads(path.read_text(encoding="utf-8"))
     areas = {}
     for feature in data["features"]:
         props = feature["properties"]
-        geom = feature["geometry"]
-        polys = geom["coordinates"] if geom["type"] == "MultiPolygon" else [geom["coordinates"]]
-        rings = [_ring(poly[0], 0.002, 4) for poly in polys]
         areas[props["SKRATKA"]] = {
             "name": props["NAZOV_OKRE"],
             "region": SK_REGIONS[props["SKRATKA"]] + " kraj",
-            "polygons": rings,
+            "polygons": _all_rings(feature["geometry"], 0.002, 4),  # Košice-okolie má dieru
         }
     return {"areas": dict(sorted(areas.items()))}
 
@@ -167,12 +184,67 @@ def build_pl(powiaty_path: Path, wojewodztwa_path: Path) -> dict:
         # mestské okresy („powiat Kraków“) -> „Kraków“, ostatné ostanú „powiat krakowski“
         if name.startswith("powiat ") and name[7:8].isupper():
             name = name[7:]
-        polys = geom["coordinates"] if geom["type"] == "MultiPolygon" else [geom["coordinates"]]
-        rings = [_ring(poly[0], 0.005, 3) for poly in polys]
         areas[code] = {
             "name": name,
             "region": regions[code[:2]],
-            "polygons": [r for r in rings if len(r) >= 4],
+            # aj diery – okolitý okres (powiat toruński) nesmie pokryť mesto (Toruń)
+            "polygons": _all_rings(geom, 0.005, 3),
+        }
+    return {"areas": dict(sorted(areas.items()))}
+
+
+DE_STATES = {
+    "BW": "Baden-Württemberg", "BY": "Bayern", "BE": "Berlin", "BB": "Brandenburg",
+    "HB": "Bremen", "HH": "Hamburg", "HE": "Hessen", "MV": "Mecklenburg-Vorpommern",
+    "NI": "Niedersachsen", "NW": "Nordrhein-Westfalen", "RP": "Rheinland-Pfalz",
+    "SL": "Saarland", "SN": "Sachsen", "ST": "Sachsen-Anhalt", "SH": "Schleswig-Holstein",
+    "TH": "Thüringen",
+}
+
+AT_STATES = {
+    "1": "Burgenland", "2": "Kärnten", "3": "Niederösterreich", "4": "Oberösterreich",
+    "5": "Salzburg", "6": "Steiermark", "7": "Tirol", "8": "Vorarlberg", "9": "Wien",
+}
+
+
+def build_de(path: Path) -> dict:
+    areas = {}
+    for feature in json.loads(path.read_text(encoding="utf-8"))["features"]:
+        props = feature["properties"]
+        areas[str(props["WARNCELLID"])] = {
+            "name": props["NAME"],
+            "region": DE_STATES[props["BL"]],
+            "polygons": _all_rings(feature["geometry"], 0.003, 3),
+        }
+    return {"areas": dict(sorted(areas.items()))}
+
+
+def build_at(gemeinden: Path, bezirke: Path, wien: Path) -> dict:
+    districts = {
+        # „Graz(Stadt)“ -> „Graz (Stadt)“
+        str(f["properties"]["iso"]): re.sub(r"(?<=\S)\(", " (", f["properties"]["name"])
+        for f in json.loads(bezirke.read_text(encoding="utf-8"))["features"]
+    }
+    features = [
+        f for f in json.loads(gemeinden.read_text(encoding="utf-8"))["features"]
+        if str(f["properties"]["iso"]) != "90001"  # Viedeň po okresoch zvlášť
+    ] + [
+        f for f in json.loads(wien.read_text(encoding="utf-8"))["features"]
+        if str(f["properties"]["iso"]).startswith("9")
+    ]
+    areas = {}
+    for feature in features:
+        code, name = str(feature["properties"]["iso"]), feature["properties"]["name"]
+        state = AT_STATES[code[0]]
+        if code[0] == "9":
+            name = name.replace("Wien ", "Wien-", 1)
+            region = state
+        else:
+            region = f"Bezirk {districts[code[:3]]}, {state}"
+        areas[code] = {
+            "name": name,
+            "region": region,
+            "polygons": _all_rings(feature["geometry"], 0.002, 4),
         }
     return {"areas": dict(sorted(areas.items()))}
 
@@ -184,6 +256,10 @@ def main() -> None:
     ap.add_argument("--cz-names", type=Path)
     ap.add_argument("--pl-powiaty", type=Path)
     ap.add_argument("--pl-wojewodztwa", type=Path)
+    ap.add_argument("--de", type=Path)
+    ap.add_argument("--at-gemeinden", type=Path)
+    ap.add_argument("--at-bezirke", type=Path)
+    ap.add_argument("--at-wien", type=Path)
     args = ap.parse_args()
     OUT.mkdir(parents=True, exist_ok=True)
     builds = []
@@ -193,6 +269,10 @@ def main() -> None:
         builds.append(("cz", build_cz(args.cz_svg, args.cz_names)))
     if args.pl_powiaty and args.pl_wojewodztwa:
         builds.append(("pl", build_pl(args.pl_powiaty, args.pl_wojewodztwa)))
+    if args.de:
+        builds.append(("de", build_de(args.de)))
+    if args.at_gemeinden and args.at_bezirke and args.at_wien:
+        builds.append(("at", build_at(args.at_gemeinden, args.at_bezirke, args.at_wien)))
     if not builds:
         ap.error("zadaj aspoň jednu krajinu")
     for country, data in builds:

@@ -33,10 +33,10 @@
         }
       },
       "area_select": {
-        "title": "Okres / ORP / powiat",
+        "title": "Okres / ORP / powiat / Kreis / Gemeinde",
         "description": "Území podle členění, které používá {provider}.",
         "data": {
-          "area": "Okres / ORP / powiat",
+          "area": "Okres / ORP / powiat / Kreis / Gemeinde",
           "name": "Název (nepovinné)"
         }
       },
@@ -50,11 +50,11 @@
       }
     },
     "error": {
-      "outside_supported": "Toto místo není v podporované zemi (zatím Slovensko, Česko a Polsko)."
+      "outside_supported": "Toto místo není v podporované zemi (zatím Slovensko, Česko, Polsko, Německo a Rakousko)."
     },
     "abort": {
       "already_configured": "Tato lokalita se už sleduje.",
-      "home_outside": "Poloha vašeho domova není v podporované zemi (zatím Slovensko, Česko a Polsko). Vyberte místo na mapě nebo ze seznamu."
+      "home_outside": "Poloha vašeho domova není v podporované zemi (zatím Slovensko, Česko, Polsko, Německo a Rakousko). Vyberte místo na mapě nebo ze seznamu."
     }
   },
   "options": {
@@ -67,7 +67,7 @@
           "descriptions": "Stahovat plný text výstrahy"
         },
         "data_description": {
-          "language": "Jazyk názvů jevů, textů ve stavech senzorů a v kalendáři. Názvy entit se řídí jazykem Home Assistantu. Plné texty výstrah pocházejí ze zdroje: SHMÚ je publikuje jen slovensky, ČHMÚ česky a anglicky, IMGW jen polsky."
+          "language": "Jazyk názvů jevů, textů ve stavech senzorů a v kalendáři. Názvy entit se řídí jazykem Home Assistantu. Plné texty výstrah pocházejí ze zdroje: SHMÚ je publikuje jen slovensky, ČHMÚ česky a anglicky, IMGW jen polsky, DWD jen německy, GeoSphere německy a anglicky."
         }
       }
     }
@@ -77,7 +77,9 @@
       "options": {
         "sk": "Slovensko (SHMÚ)",
         "cz": "Česko (ČHMÚ)",
-        "pl": "Polsko (IMGW-PIB)"
+        "pl": "Polsko (IMGW-PIB)",
+        "de": "Německo (DWD)",
+        "at": "Rakousko (GeoSphere)"
       }
     },
     "language": {
@@ -86,6 +88,7 @@
         "sk": "Slovenčina",
         "cs": "Čeština",
         "pl": "Polski",
+        "de": "Deutsch",
         "en": "English"
       }
     }

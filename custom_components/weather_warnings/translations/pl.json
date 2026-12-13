@@ -33,10 +33,10 @@
         }
       },
       "area_select": {
-        "title": "Okres / ORP / powiat",
+        "title": "Okres / ORP / powiat / Kreis / Gemeinde",
         "description": "Obszary według podziału stosowanego przez {provider}.",
         "data": {
-          "area": "Okres / ORP / powiat",
+          "area": "Okres / ORP / powiat / Kreis / Gemeinde",
           "name": "Nazwa (opcjonalnie)"
         }
       },
@@ -50,11 +50,11 @@
       }
     },
     "error": {
-      "outside_supported": "To miejsce nie znajduje się w obsługiwanym kraju (obecnie Słowacja, Czechy i Polska)."
+      "outside_supported": "To miejsce nie znajduje się w obsługiwanym kraju (obecnie Słowacja, Czechy, Polska, Niemcy i Austria)."
     },
     "abort": {
       "already_configured": "Ta lokalizacja jest już obserwowana.",
-      "home_outside": "Lokalizacja Twojego domu nie znajduje się w obsługiwanym kraju (obecnie Słowacja, Czechy i Polska). Wybierz miejsce na mapie lub z listy."
+      "home_outside": "Lokalizacja Twojego domu nie znajduje się w obsługiwanym kraju (obecnie Słowacja, Czechy, Polska, Niemcy i Austria). Wybierz miejsce na mapie lub z listy."
     }
   },
   "options": {
@@ -67,7 +67,7 @@
           "descriptions": "Pobieraj pełną treść ostrzeżenia"
         },
         "data_description": {
-          "language": "Język nazw zjawisk, tekstów w stanach sensorów i w kalendarzu. Nazwy encji są zgodne z językiem Home Assistant. Pełne treści ostrzeżeń pochodzą ze źródła: SHMÚ publikuje je tylko po słowacku, ČHMÚ po czesku i angielsku, IMGW tylko po polsku."
+          "language": "Język nazw zjawisk, tekstów w stanach sensorów i w kalendarzu. Nazwy encji są zgodne z językiem Home Assistant. Pełne treści ostrzeżeń pochodzą ze źródła: SHMÚ publikuje je tylko po słowacku, ČHMÚ po czesku i angielsku, IMGW tylko po polsku, DWD tylko po niemiecku, GeoSphere po niemiecku i angielsku."
         }
       }
     }
@@ -77,7 +77,9 @@
       "options": {
         "sk": "Słowacja (SHMÚ)",
         "cz": "Czechy (ČHMÚ)",
-        "pl": "Polska (IMGW-PIB)"
+        "pl": "Polska (IMGW-PIB)",
+        "de": "Niemcy (DWD)",
+        "at": "Austria (GeoSphere)"
       }
     },
     "language": {
@@ -86,6 +88,7 @@
         "sk": "Slovenčina",
         "cs": "Čeština",
         "pl": "Polski",
+        "de": "Deutsch",
         "en": "English"
       }
     }

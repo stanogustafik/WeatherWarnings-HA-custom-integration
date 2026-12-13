@@ -33,10 +33,10 @@
         }
       },
       "area_select": {
-        "title": "Okres / ORP / powiat",
+        "title": "Okres / ORP / powiat / Kreis / Gemeinde",
         "description": "Územia podľa členenia, ktoré používa {provider}.",
         "data": {
-          "area": "Okres / ORP / powiat",
+          "area": "Okres / ORP / powiat / Kreis / Gemeinde",
           "name": "Názov (nepovinné)"
         }
       },
@@ -50,11 +50,11 @@
       }
     },
     "error": {
-      "outside_supported": "Toto miesto nie je v podporovanej krajine (zatiaľ Slovensko, Česko a Poľsko)."
+      "outside_supported": "Toto miesto nie je v podporovanej krajine (zatiaľ Slovensko, Česko, Poľsko, Nemecko a Rakúsko)."
     },
     "abort": {
       "already_configured": "Táto lokalita sa už sleduje.",
-      "home_outside": "Poloha tvojho domova nie je v podporovanej krajine (zatiaľ Slovensko, Česko a Poľsko). Vyber miesto na mape alebo zo zoznamu."
+      "home_outside": "Poloha tvojho domova nie je v podporovanej krajine (zatiaľ Slovensko, Česko, Poľsko, Nemecko a Rakúsko). Vyber miesto na mape alebo zo zoznamu."
     }
   },
   "options": {
@@ -67,7 +67,7 @@
           "descriptions": "Sťahovať plný text výstrahy"
         },
         "data_description": {
-          "language": "Jazyk názvov javov, textov v stavoch senzorov a v kalendári. Názvy entít sa riadia jazykom Home Assistantu. Plné texty výstrah pochádzajú zo zdroja: SHMÚ ich publikuje len po slovensky, ČHMÚ po česky a anglicky, IMGW len po poľsky."
+          "language": "Jazyk názvov javov, textov v stavoch senzorov a v kalendári. Názvy entít sa riadia jazykom Home Assistantu. Plné texty výstrah pochádzajú zo zdroja: SHMÚ ich publikuje len po slovensky, ČHMÚ po česky a anglicky, IMGW len po poľsky, DWD len po nemecky, GeoSphere po nemecky a anglicky."
         }
       }
     }
@@ -77,7 +77,9 @@
       "options": {
         "sk": "Slovensko (SHMÚ)",
         "cz": "Česko (ČHMÚ)",
-        "pl": "Poľsko (IMGW-PIB)"
+        "pl": "Poľsko (IMGW-PIB)",
+        "de": "Nemecko (DWD)",
+        "at": "Rakúsko (GeoSphere)"
       }
     },
     "language": {
@@ -86,6 +88,7 @@
         "sk": "Slovenčina",
         "cs": "Čeština",
         "pl": "Polski",
+        "de": "Deutsch",
         "en": "English"
       }
     }

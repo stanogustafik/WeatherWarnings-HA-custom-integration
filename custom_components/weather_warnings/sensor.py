@@ -29,6 +29,7 @@ LEVEL_ICONS = {
     1: "mdi:alert-outline",
     2: "mdi:alert",
     3: "mdi:alert-octagon",
+    4: "mdi:alert-octagram",
 }
 
 

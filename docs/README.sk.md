@@ -1,6 +1,6 @@
 <p align="center"><img src="../custom_components/weather_warnings/brand/logo@2x.png" alt="Weather Warnings" width="380"></p>
 
-[English](../README.md) | **Slovensky** | [Česky](README.cs.md) | [Polski](README.pl.md)
+[English](../README.md) | **Slovensky** | [Česky](README.cs.md) | [Polski](README.pl.md) | [Deutsch](README.de.md)
 
 # Weather Warnings – výstrahy pred počasím pre Home Assistant
 
@@ -13,6 +13,8 @@ Cieľom je postupne pokryť čo najviac európskych krajín. Zatiaľ podporovan�
 | 🇸🇰 Slovensko | [SHMÚ](https://www.shmu.sk/sk/?page=987) | 72 okresov | HTML stránka výstrah |
 | 🇨🇿 Česko | [ČHMÚ](https://vystrahy-cr.chmi.cz/) | 206 ORP (obcí s rozšírenou pôsobnosťou) | CAP 1.2 (štandard) |
 | 🇵🇱 Poľsko | [IMGW-PIB](https://meteo.imgw.pl/) | 380 okresov (powiatov) | verejné JSON API |
+| 🇩🇪 Nemecko | [DWD](https://www.dwd.de/DE/wetter/warnungen_gemeinden/warnWetter_node.html) | 402 výstražných oblastí (Kreise, spojené Kreis + mesto, pobrežné časti) | JSON výstražnej mapy DWD |
+| 🇦🇹 Rakúsko | [GeoSphere Austria](https://warnungen.zamg.at/) | 2117 obcí (Gemeinden, Viedeň po okresoch) | verejné JSON API |
 
 ## Inštalácia
 
@@ -37,10 +39,10 @@ Lokalít môžeš pridať ľubovoľne veľa (napr. dva okresy) – ďalšiu prid
 
 V možnostiach lokality (**Weather Warnings → ⚙️**) sa dá nastaviť:
 
-* **Jazyk výstrah** – *Podľa Home Assistantu* (predvolené), slovenčina, čeština, poľština alebo angličtina. Týka sa názvov javov, textov v stavoch senzorov a kalendára. Názvy samotných entít sa riadia jazykom Home Assistantu.
-  * Plný text výstrahy pochádza zo zdroja: SHMÚ ho publikuje len po slovensky, ČHMÚ po česky a anglicky (pre slovenčinu sa použije čeština), IMGW len po poľsky. Názvy javov integrácia prekladá sama.
+* **Jazyk výstrah** – *Podľa Home Assistantu* (predvolené), slovenčina, čeština, poľština, nemčina alebo angličtina. Týka sa názvov javov, textov v stavoch senzorov a kalendára. Názvy samotných entít sa riadia jazykom Home Assistantu.
+  * Plný text výstrahy pochádza zo zdroja: SHMÚ ho publikuje len po slovensky, ČHMÚ po česky a anglicky (pre slovenčinu sa použije čeština), IMGW len po poľsky, DWD len po nemecky, GeoSphere po nemecky a anglicky (pre iné jazyky než nemčinu sa použije angličtina). Názvy javov integrácia prekladá sama.
 * **Interval aktualizácie** – predvolene 15 min.
-* **Sťahovať plný text výstrahy** (SHMÚ).
+* **Sťahovať plný text výstrahy** (SHMÚ, GeoSphere).
 
 ## Entity (pre každú lokalitu)
 
@@ -51,13 +53,15 @@ V možnostiach lokality (**Weather Warnings → ⚙️**) sa dá nastaviť:
 | **Najbližšia výstraha** | výstraha, ktorá ešte nezačala, napr. `Vietor na horách (1) – dnes 13:00` | `phenomenon`, `level`, `start`, `end`, `description` … |
 | **Popis situácie** | platné a nadchádzajúce výstrahy, napr. `Sneženie (2), Vietor na horách (1)` | `text` – celý text všetkých výstrah (Markdown), `warnings` |
 | **Výstrahy** (kalendár) | každá výstraha je udalosť od–do s textom a odporúčaniami | – |
-| Aktuálny stupeň výstrahy | 0–3, najvyšší stupeň práve platných výstrah | `color`, `phenomena`, `warnings` |
-| Stupeň výstrahy dnes / zajtra / pozajtra | 0–3 | `date`, `color`, `phenomena`, `warnings` |
+| Aktuálny stupeň výstrahy | 0–4, najvyšší stupeň práve platných výstrah | `color`, `phenomena`, `warnings` |
+| Stupeň výstrahy dnes / zajtra / pozajtra | 0–4 | `date`, `color`, `phenomena`, `warnings` |
 | Územie | názov okresu / ORP / powiatu | `country`, `area_code`, `region`, `source`, `latitude`, `longitude` |
 | Výstraha platí / dnes / zajtra (binárne) | Áno / Nie | `level`, `phenomena` |
 | *Diagnostika:* Počet platných výstrah, Všetky výstrahy, Aktualizácia zdroja | | |
 
-Stupne: **0** bez výstrahy, **1** žltá, **2** oranžová, **3** červená (rovnako pre všetky krajiny).
+Stupne: **0** bez výstrahy, **1** žltá, **2** oranžová, **3** červená, **4** fialová (rovnako pre všetky krajiny).
+
+4. stupeň (extrémne nebezpečné počasie, na mape DWD fialový) zatiaľ používa len Nemecko – jeho výstražný systém má štyri stupne, ostatné služby tri. Horúčava DWD: silná tepelná záťaž = 2, extrémna = 3. Predbežné informácie DWD (Vorabinformation) sa nezobrazujú.
 
 Každá položka v atribúte `warnings`:
 
@@ -120,7 +124,7 @@ ID entít závisia od názvu lokality a jazyka Home Assistantu.
 
 * Výstrahy sa **každý deň menia – to je v poriadku**, integrácia vždy číta to, čo zdroj práve zverejňuje (každých 15 min).
 * Problém nastane len vtedy, keď **zdroj zmení formát** svojich dát. Preto:
-  * všade, kde existuje, sa používa štandardný alebo oficiálny strojový formát (CAP pri ČHMÚ, verejné API pri IMGW),
+  * všade, kde existuje, sa používa štandardný alebo oficiálny strojový formát (CAP pri ČHMÚ, verejné API pri IMGW a GeoSphere, JSON výstražnej mapy DWD),
   * každý deň beží na GitHube [automatická kontrola](../.github/workflows/live-check.yml) proti živým dátam všetkých zdrojov – pri zmene formátu príde správcovi e-mail ešte skôr, než si to všimnú používatelia,
   * ak by sa formát zmenil, entity dotknutej krajiny budú *nedostupné* (nie nesprávne) a v HA sa zobrazí **oprava (Repairs)** s vysvetlením.
 * Hranice území sú zjednodušené (presnosť na stovky metrov). Tesne pri hranici sa môže vybrať susedné územie; ak sa územia dvoch krajín prekrývajú, vyhrá to, v ktorom bod leží hlbšie.
@@ -153,3 +157,6 @@ python scripts/live_check.py     # kontrola proti živým dátam
 * Číselník ORP (kód CISORP) – Český statistický úřad
 * © Instytut Meteorologii i Gospodarki Wodnej – PIB (IMGW-PIB) – výstrahy
 * Hranice poľských okresov: Geoportal (GUGiK), cez [waszkiewiczja/GeoJSON-Polska-Wojewodztwa-Powiaty-Gminy](https://github.com/waszkiewiczja/GeoJSON-Polska-Wojewodztwa-Powiaty-Gminy) (public domain)
+* © Deutscher Wetterdienst (DWD) – výstrahy a hranice výstražných oblastí (GeoBasis-DE / BKG)
+* © GeoSphere Austria – výstrahy
+* Hranice rakúskych obcí: Statistik Austria (CC BY 4.0), zjednodušené Flooh Perlot, [ginseng666/GeoJSON-TopoJSON-Austria](https://github.com/ginseng666/GeoJSON-TopoJSON-Austria) (CC BY 4.0)

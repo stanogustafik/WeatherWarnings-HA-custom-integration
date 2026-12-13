@@ -2,9 +2,9 @@
 
 import pytest
 
-from custom_components.weather_warnings.geo import load_areas, locate
+from custom_components.weather_warnings.geo import load_areas, locate, point_inside
 
-COUNTRIES = ["sk", "cz", "pl"]
+COUNTRIES = ["sk", "cz", "pl", "de", "at"]
 
 
 @pytest.mark.parametrize(
@@ -39,6 +39,32 @@ COUNTRIES = ["sk", "cz", "pl"]
         (49.4404, 12.9298, "cz", "Domažlice"),
         (53.4285, 14.5528, "pl", "Szczecin"),
         (49.4306, 22.5853, "pl", "powiat bieszczadzki"),  # Ustrzyki Dolne, juhovýchod Poľska
+        (48.1374, 11.5755, "de", "Kreis und Stadt München"),
+        (52.5163, 13.3777, "de", "Berlin"),
+        (53.5511, 9.9937, "de", "Hansestadt Hamburg"),
+        (50.9375, 6.9603, "de", "Stadt Köln"),
+        (54.1800, 7.8850, "de", "Insel Helgoland"),
+        (48.2085, 16.3731, "at", "Wien-Innere Stadt"),
+        (48.1946, 16.3050, "at", "Wien-Penzing"),
+        (47.2692, 11.4041, "at", "Innsbruck"),
+        (47.0707, 15.4395, "at", "Graz"),
+        (47.4579, 9.8372, "at", "Alberschwende"),
+        # hranice DE/AT/CZ/PL/SK
+        (48.2563, 13.0347, "at", "Braunau am Inn"),
+        (48.2650, 13.0230, "de", "Kreis Rottal-Inn"),  # Simbach am Inn
+        (47.5830, 12.1700, "at", "Kufstein"),
+        (47.7240, 12.9070, "at", "Großgmain"),
+        (47.7120, 12.8800, "de", "Kreis Berchtesgadener Land"),  # Bayerisch Gmain
+        (48.1110, 17.1100, "sk", "Bratislava"),  # Petržalka
+        (48.0820, 17.0700, "at", "Kittsee"),
+        (48.7718, 14.9873, "at", "Gmünd"),
+        (50.1500, 12.3830, "cz", "Cheb"),
+        (49.9700, 12.3100, "de", "Kreis Tirschenreuth"),  # Waldsassen
+        (51.1520, 14.9870, "de", "Kreis Görlitz - Tiefland"),
+        (51.1490, 15.0080, "pl", "powiat zgorzelecki"),  # Zgorzelec
+        (52.3420, 14.5530, "de", "Stadt Frankfurt (Oder)"),
+        (52.3480, 14.5620, "pl", "powiat słubicki"),  # Słubice
+        (48.6060, 13.8400, "at", "Kollerschlag"),
     ],
 )
 def test_locate(lat, lon, country, name):
@@ -48,10 +74,11 @@ def test_locate(lat, lon, country, name):
 
 
 @pytest.mark.parametrize(
-    ("lat", "lon"), [(48.2082, 16.3738), (52.52, 13.405), (47.4979, 19.0402), (54.6872, 25.2797)]
+    ("lat", "lon"),
+    [(47.4979, 19.0402), (54.6872, 25.2797), (48.8566, 2.3522), (46.9480, 7.4474), (55.6761, 12.5683)],
 )
 def test_locate_outside(lat, lon):
-    """Viedeň, Berlín, Budapešť, Vilnius – mimo podporovaných krajín."""
+    """Budapešť, Vilnius, Paríž, Bern, Kodaň – mimo podporovaných krajín."""
     assert locate(COUNTRIES, lat, lon) is None
 
 
@@ -63,3 +90,16 @@ def test_area_lists():
     assert len(load_areas("pl")) == 380
     assert load_areas("pl")["1261"].name == "Kraków"
     assert load_areas("pl")["1206"].region == "województwo małopolskie"
+    assert len(load_areas("de")) == 402
+    assert load_areas("de")["909184999"].name == "Kreis und Stadt München"
+    assert load_areas("de")["909184999"].region == "Bayern"
+    assert len(load_areas("at")) == 2117
+    assert load_areas("at")["60101"].region == "Bezirk Graz (Stadt), Steiermark"
+    assert load_areas("at")["90101"].name == "Wien-Innere Stadt"
+
+
+def test_point_inside():
+    for country in COUNTRIES:
+        for area in load_areas(country).values():
+            lon, lat = point_inside(area)
+            assert locate([country], lat, lon) == area

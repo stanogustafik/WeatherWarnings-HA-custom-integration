@@ -27,6 +27,9 @@ pkg.__path__ = [str(ROOT)]
 sys.modules["ww"] = pkg
 providers = importlib.import_module("ww.providers")
 chmi = importlib.import_module("ww.providers.chmi")
+dwd = importlib.import_module("ww.providers.dwd")
+geosphere = importlib.import_module("ww.providers.geosphere")
+geo = importlib.import_module("ww.geo")
 imgw = importlib.import_module("ww.providers.imgw")
 shmu = importlib.import_module("ww.providers.shmu")
 shmu_parser = importlib.import_module("ww.providers.shmu_parser")
@@ -106,10 +109,54 @@ async def check_pl(session: aiohttp.ClientSession) -> list[str]:
     return problems
 
 
+async def check_de(session: aiohttp.ClientSession) -> list[str]:
+    problems = []
+    provider = dwd.DwdProvider(session, "de")
+    text = await provider._get_text(dwd.API_URL)
+    data = dwd.parse_warnings(text)
+    raw = json.loads(text[text.find("(") + 1 : text.rfind(")")])
+    codes = known_codes("de")
+    unknown = {
+        cell
+        for cell in raw["warnings"]
+        if not any(code in codes for code in dwd.area_codes(cell))
+        and not cell.startswith(("2", "5"))  # jazerá a more – na mape okresov nie sú
+    }
+    if unknown:
+        problems.append(f"DE: neznáme výstražné oblasti {sorted(unknown)}")
+    items = [w for ws in raw["warnings"].values() for w in ws]
+    if bad := {w["level"] for w in items} - set(dwd._LEVELS) - {1}:
+        problems.append(f"DE: neznáme stupne {sorted(bad)}")
+    if bad := {w["type"] for w in items} - set(dwd._TYPES):
+        problems.append(f"DE: neznáme typy javov {sorted(bad)}")
+    print(f"DE: {len(items)} výstrah, {len(raw['warnings'])} oblastí, publikované {data.updated}")
+    return problems
+
+
+async def check_at(session: aiohttp.ClientSession) -> list[str]:
+    problems = []
+    provider = geosphere.GeoSphereProvider(session, "de")
+    text = await provider._get_text(geosphere.STATUS_URL)
+    data = geosphere.parse_status(text)
+    raw = json.loads(text)["features"]
+    codes = known_codes("at")
+    if unknown := {str(c) for f in raw for c in f["properties"]["gemeinden"]} - codes:
+        problems.append(f"AT: neznáme kódy obcí {sorted(unknown)}")
+    if bad := {f["properties"]["wtype"] for f in raw} - set(geosphere._TYPES):
+        problems.append(f"AT: neznáme typy javov {sorted(bad)}")
+    if data.areas:
+        code, area = next(iter(data.areas.items()))
+        await provider.async_enrich(code, area)
+        if not any(w.description for w in area.warnings):
+            problems.append(f"AT: k výstrahe obce {code} sa nenašiel text")
+    print(f"AT: {len(raw)} výstrah, {len(data.areas)} obcí s výstrahou")
+    return problems
+
+
 async def main() -> int:
     async with aiohttp.ClientSession(trust_env=True) as session:
         problems: list[str] = []
-        for check in (check_sk, check_cz, check_pl):
+        for check in (check_sk, check_cz, check_pl, check_de, check_at):
             try:
                 problems += await check(session)
             except Exception as err:  # noqa: BLE001 – každá chyba je nález

@@ -109,3 +109,27 @@ def locate(countries: list[str], lat: float, lon: float) -> Area | None:
         if dist < best[0]:
             best = (dist, area)
     return best[1] if best[0] <= MAX_SNAP_KM else None
+
+
+def point_inside(area: Area) -> tuple[float, float]:
+    """Bod (lon, lat) určite vnútri územia – napr. na dopyt zdroja podľa súradníc."""
+    ring = max(area.polygons, key=len)
+    lons = [p[0] for p in ring]
+    lats = [p[1] for p in ring]
+    lon, lat = (min(lons) + max(lons)) / 2, (min(lats) + max(lats)) / 2
+    if _contains(area, lon, lat):
+        return lon, lat
+    # vodorovná čiara cez stred: najširší úsek vnútri územia
+    best: tuple[float, tuple[float, float]] = (-1.0, (lon, lat))
+    for frac in (0.5, 0.35, 0.65, 0.2, 0.8):
+        y = min(lats) + (max(lats) - min(lats)) * frac
+        xs = sorted(
+            x1 + (y - y1) * (x2 - x1) / (y2 - y1)
+            for poly in area.polygons
+            for (x1, y1), (x2, y2) in zip(poly, poly[1:] + poly[:1])
+            if (y1 > y) != (y2 > y)
+        )
+        for a, b in zip(xs[::2], xs[1::2]):
+            if b - a > best[0]:
+                best = (b - a, ((a + b) / 2, y))
+    return best[1]

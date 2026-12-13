@@ -1,6 +1,6 @@
 <p align="center"><img src="../custom_components/weather_warnings/brand/logo@2x.png" alt="Weather Warnings" width="380"></p>
 
-[English](../README.md) | [Slovensky](README.sk.md) | [Česky](README.cs.md) | **Polski**
+[English](../README.md) | [Slovensky](README.sk.md) | [Česky](README.cs.md) | **Polski** | [Deutsch](README.de.md)
 
 # Weather Warnings – ostrzeżenia meteorologiczne dla Home Assistant
 
@@ -13,6 +13,8 @@ Celem jest stopniowe objęcie jak największej liczby krajów europejskich. Obec
 | 🇸🇰 Słowacja | [SHMÚ](https://www.shmu.sk/sk/?page=987) | 72 okresy | strona HTML z ostrzeżeniami |
 | 🇨🇿 Czechy | [ČHMÚ](https://vystrahy-cr.chmi.cz/) | 206 ORP (gmin o rozszerzonych kompetencjach) | CAP 1.2 (standard) |
 | 🇵🇱 Polska | [IMGW-PIB](https://meteo.imgw.pl/) | 380 powiatów | publiczne API JSON |
+| 🇩🇪 Niemcy | [DWD](https://www.dwd.de/DE/wetter/warnungen_gemeinden/warnWetter_node.html) | 402 obszary ostrzeżeń (Kreise, połączone Kreis + miasto, części przybrzeżne) | JSON mapy ostrzeżeń DWD |
+| 🇦🇹 Austria | [GeoSphere Austria](https://warnungen.zamg.at/) | 2117 gmin (Gemeinden, Wiedeń według dzielnic) | publiczne API JSON |
 
 ## Instalacja
 
@@ -37,10 +39,10 @@ Możesz dodać dowolnie wiele lokalizacji (np. dwa powiaty) przez **Weather Warn
 
 W opcjach lokalizacji (**Weather Warnings → ⚙️**) można ustawić:
 
-* **Język ostrzeżeń** – *Jak w Home Assistant* (domyślnie), słowacki, czeski, polski lub angielski. Dotyczy nazw zjawisk, tekstów w stanach sensorów i kalendarza. Nazwy encji są zgodne z językiem Home Assistant.
-  * Pełna treść ostrzeżenia pochodzi ze źródła: SHMÚ publikuje ją tylko po słowacku, ČHMÚ po czesku i angielsku, IMGW tylko po polsku. Nazwy zjawisk integracja tłumaczy sama.
+* **Język ostrzeżeń** – *Jak w Home Assistant* (domyślnie), słowacki, czeski, polski, niemiecki lub angielski. Dotyczy nazw zjawisk, tekstów w stanach sensorów i kalendarza. Nazwy encji są zgodne z językiem Home Assistant.
+  * Pełna treść ostrzeżenia pochodzi ze źródła: SHMÚ publikuje ją tylko po słowacku, ČHMÚ po czesku i angielsku, IMGW tylko po polsku, DWD tylko po niemiecku, GeoSphere po niemiecku i angielsku (dla języków innych niż niemiecki używany jest angielski). Nazwy zjawisk integracja tłumaczy sama.
 * **Interwał aktualizacji** – domyślnie 15 min.
-* **Pobieraj pełną treść ostrzeżenia** (SHMÚ).
+* **Pobieraj pełną treść ostrzeżenia** (SHMÚ, GeoSphere).
 
 ## Encje (dla każdej lokalizacji)
 
@@ -51,13 +53,15 @@ W opcjach lokalizacji (**Weather Warnings → ⚙️**) można ustawić:
 | **Najbliższe ostrzeżenie** | ostrzeżenie, które jeszcze się nie zaczęło, np. `Oblodzenie (1) – dziś 17:00` | `phenomenon`, `level`, `start`, `end`, `description` … |
 | **Opis sytuacji** | obowiązujące i nadchodzące ostrzeżenia | `text` – pełna treść wszystkich ostrzeżeń (Markdown), `warnings` |
 | **Ostrzeżenia** (kalendarz) | każde ostrzeżenie jako wydarzenie od–do z treścią | – |
-| Aktualny stopień ostrzeżenia | 0–3, najwyższy stopień obowiązujących ostrzeżeń | `color`, `phenomena`, `warnings` |
-| Stopień ostrzeżenia dziś / jutro / pojutrze | 0–3 | `date`, `color`, `phenomena`, `warnings` |
+| Aktualny stopień ostrzeżenia | 0–4, najwyższy stopień obowiązujących ostrzeżeń | `color`, `phenomena`, `warnings` |
+| Stopień ostrzeżenia dziś / jutro / pojutrze | 0–4 | `date`, `color`, `phenomena`, `warnings` |
 | Obszar | nazwa powiatu / okresu / ORP | `country`, `area_code`, `region`, `source`, `latitude`, `longitude` |
 | Ostrzeżenie obowiązuje / dziś / jutro (binarne) | Tak / Nie | `level`, `phenomena` |
 | *Diagnostyka:* Liczba obowiązujących ostrzeżeń, Wszystkie ostrzeżenia, Aktualizacja źródła | | |
 
-Stopnie: **0** brak ostrzeżenia, **1** żółty, **2** pomarańczowy, **3** czerwony (tak samo dla wszystkich krajów).
+Stopnie: **0** brak ostrzeżenia, **1** żółty, **2** pomarańczowy, **3** czerwony, **4** fioletowy (tak samo dla wszystkich krajów).
+
+Stopień 4 (ekstremalnie niebezpieczna pogoda, fioletowy na mapie DWD) jest na razie używany tylko w Niemczech – system ostrzeżeń DWD ma cztery stopnie, pozostałe służby trzy. Upał DWD: silne obciążenie cieplne = 2, ekstremalne = 3. Wstępne informacje DWD (Vorabinformation) nie są pokazywane.
 
 Każdy element atrybutu `warnings`:
 
@@ -117,7 +121,7 @@ Identyfikatory encji zależą od nazwy lokalizacji i języka Home Assistant.
 
 * Ostrzeżenia **zmieniają się codziennie – to normalne**, integracja zawsze odczytuje to, co źródło aktualnie publikuje (co 15 min).
 * Problem może wystąpić tylko wtedy, gdy **źródło zmieni format** danych. Dlatego:
-  * wszędzie, gdzie to możliwe, używany jest standardowy lub oficjalny format maszynowy (CAP dla ČHMÚ, publiczne API dla IMGW),
+  * wszędzie, gdzie to możliwe, używany jest standardowy lub oficjalny format maszynowy (CAP dla ČHMÚ, publiczne API dla IMGW i GeoSphere, JSON mapy ostrzeżeń DWD),
   * codziennie na GitHubie działa [automatyczna kontrola](../.github/workflows/live-check.yml) na danych na żywo ze wszystkich źródeł – przy zmianie formatu opiekun dostaje e-mail, zanim zauważą to użytkownicy,
   * jeśli format się zmieni, encje danego kraju będą *niedostępne* (a nie błędne), a Home Assistant pokaże **naprawę (Repairs)** z wyjaśnieniem.
 * Granice obszarów są uproszczone (dokładność rzędu kilkuset metrów). Tuż przy granicy może zostać wybrany sąsiedni obszar; gdy obszary dwóch krajów się nakładają, wygrywa ten, w którym punkt leży głębiej.
@@ -150,3 +154,6 @@ python scripts/live_check.py     # kontrola na danych na żywo
 * Wykaz ORP (kod CISORP) – Český statistický úřad
 * © Instytut Meteorologii i Gospodarki Wodnej – Państwowy Instytut Badawczy (IMGW-PIB) – ostrzeżenia
 * Granice powiatów: Geoportal (GUGiK), przez [waszkiewiczja/GeoJSON-Polska-Wojewodztwa-Powiaty-Gminy](https://github.com/waszkiewiczja/GeoJSON-Polska-Wojewodztwa-Powiaty-Gminy) (domena publiczna)
+* © Deutscher Wetterdienst (DWD) – ostrzeżenia i granice obszarów ostrzeżeń (GeoBasis-DE / BKG)
+* © GeoSphere Austria – ostrzeżenia
+* Granice gmin Austrii: Statistik Austria (CC BY 4.0), uproszczone przez Flooh Perlot, [ginseng666/GeoJSON-TopoJSON-Austria](https://github.com/ginseng666/GeoJSON-TopoJSON-Austria) (CC BY 4.0)

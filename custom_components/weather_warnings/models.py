@@ -13,7 +13,7 @@ class Warning:
 
     phenomenon: str  # názov javu v jazyku zdroja, napr. "Sneženie"
     phenomenon_id: str  # stabilný kľúč javu, napr. "snezenie", "snow-ice"
-    level: int  # 1 = žltá, 2 = oranžová, 3 = červená
+    level: int  # 1 = žltá, 2 = oranžová, 3 = červená, 4 = fialová (extrémna, DWD)
     start: datetime | None
     end: datetime | None  # None = do odvolania
     value_label: str | None = None
