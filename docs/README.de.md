@@ -43,6 +43,11 @@ In den Optionen des Orts (**Weather Warnings → ⚙️**) lässt sich einstelle
   * Der vollständige Warntext stammt von der Quelle: SHMÚ veröffentlicht ihn nur auf Slowakisch, ČHMÚ auf Tschechisch und Englisch, IMGW nur auf Polnisch, DWD nur auf Deutsch, GeoSphere auf Deutsch und Englisch. Die Namen der Ereignisse übersetzt die Integration selbst.
 * **Aktualisierungsintervall**: standardmäßig 15 Minuten.
 * **Vollständigen Warntext herunterladen** (SHMÚ, GeoSphere).
+* **Warntexte mit KI übersetzen** (standardmäßig aus): Veröffentlicht die Quelle den vollständigen Text nicht in der Sprache der Warnungen, übersetzt die Integration Beschreibung, Handlungsempfehlungen und Wertbezeichnung mit der in Home Assistant eingerichteten KI ([KI-Aufgabe](https://www.home-assistant.io/integrations/ai_task/), Home Assistant 2025.8 oder neuer – OpenAI, Anthropic, Google, lokales Ollama …). Beispiel: Deutsch als Warnsprache für eine polnische Stadt liefert den IMGW-Text auf Deutsch.
+  * **KI-Aufgaben-Entität**: welche KI verwendet wird; leer = Standard aus *Einstellungen → KI-Aufgabe*.
+  * Jeder Text wird nur einmal übersetzt und gespeichert – an einem normalen Tag genügen wenige Anfragen. Bis die Übersetzung fertig ist (meist wenige Sekunden), wird das Original angezeigt.
+  * Übersetzter Text endet mit *(Maschinelle Übersetzung, Original: Polnisch)*; die Originaltexte bleiben im Attribut `original` der Warnung. Verbindlich ist der Wortlaut der amtlichen Warnung im Original.
+  * Karten und Automationen brauchen keine Änderung – die Übersetzung steht in den üblichen Feldern `description` und `instruction`.
 
 ## Entitäten (pro Ort)
 

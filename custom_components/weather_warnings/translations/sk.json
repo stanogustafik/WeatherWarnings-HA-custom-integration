@@ -64,10 +64,14 @@
         "data": {
           "language": "Jazyk výstrah",
           "scan_interval": "Interval aktualizácie (min)",
-          "descriptions": "Sťahovať plný text výstrahy"
+          "descriptions": "Sťahovať plný text výstrahy",
+          "translate": "Prekladať texty výstrah pomocou AI",
+          "ai_task_entity": "Entita AI úlohy (nepovinné)"
         },
         "data_description": {
-          "language": "Jazyk názvov javov, textov v stavoch senzorov a v kalendári. Názvy entít sa riadia jazykom Home Assistantu. Plné texty výstrah pochádzajú zo zdroja: SHMÚ ich publikuje len po slovensky, ČHMÚ po česky a anglicky, IMGW len po poľsky, DWD len po nemecky, GeoSphere po nemecky a anglicky."
+          "language": "Jazyk názvov javov, textov v stavoch senzorov a v kalendári. Názvy entít sa riadia jazykom Home Assistantu. Plné texty výstrah pochádzajú zo zdroja: SHMÚ ich publikuje len po slovensky, ČHMÚ po česky a anglicky, IMGW len po poľsky, DWD len po nemecky, GeoSphere po nemecky a anglicky.",
+          "translate": "Preloží plný text výstrahy do jazyka výstrah, ak ho zdroj v tomto jazyku nepublikuje (napr. SHMÚ iba po slovensky, IMGW iba po poľsky). Použije AI nastavenú v Home Assistante (Nastavenia → AI úloha). Každý text sa preloží iba raz a uloží sa; originál ostane v atribúte výstrahy 'original'.",
+          "ai_task_entity": "Ak necháte prázdne, použije sa predvolená entita AI úlohy z nastavení Home Assistanta."
         }
       }
     }

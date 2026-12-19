@@ -43,6 +43,11 @@ V možnostech lokality (**Weather Warnings → ⚙️**) lze nastavit:
   * Plný text výstrahy pochází ze zdroje: SHMÚ jej publikuje jen slovensky, ČHMÚ česky a anglicky, IMGW jen polsky, DWD jen německy, GeoSphere německy a anglicky (pro jiné jazyky než němčinu se použije angličtina). Názvy jevů integrace překládá sama.
 * **Interval aktualizace** – výchozí 15 min.
 * **Stahovat plný text výstrahy** (SHMÚ, GeoSphere).
+* **Překládat texty výstrah pomocí AI** (ve výchozím stavu vypnuto): pokud zdroj nepublikuje plný text v jazyce výstrah, integrace přeloží popis, doporučení a název hodnoty pomocí AI nastavené v Home Assistantu ([AI úloha](https://www.home-assistant.io/integrations/ai_task/), Home Assistant 2025.8 nebo novější – OpenAI, Anthropic, Google, lokální Ollama …). Příklad: čeština jako jazyk výstrah pro slovenské město dá text SHMÚ česky.
+  * **Entita AI úlohy**: kterou AI použít; prázdné = výchozí z *Nastavení → AI úloha*.
+  * Každý text se přeloží jen jednou a uloží se, takže za běžný den stačí pár požadavků. Než je překlad hotový (obvykle pár sekund), zobrazí se originál.
+  * Přeložený text končí poznámkou *(Strojový překlad, originál: slovenština)*; původní texty zůstanou v atributu výstrahy `original`. Závazné je znění úřední výstrahy v originále.
+  * Karty ani automatizace není třeba měnit – překlad je v běžných polích `description` a `instruction`.
 
 ## Entity (pro každou lokalitu)
 

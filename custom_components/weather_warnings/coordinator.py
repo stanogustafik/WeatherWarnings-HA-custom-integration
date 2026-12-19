@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import asyncio
 import dataclasses
 import logging
 from datetime import datetime, timedelta
@@ -25,8 +26,11 @@ from .const import (
     CONF_LANGUAGE,
     CONF_LOCATION,
     CONF_MODE,
+    CONF_AI_TASK_ENTITY,
     CONF_SCAN_INTERVAL,
+    CONF_TRANSLATE,
     DEFAULT_DESCRIPTIONS,
+    DEFAULT_TRANSLATE,
     DEFAULT_SCAN_INTERVAL,
     DOMAIN,
     FALLBACK_LANGUAGE,
@@ -41,6 +45,7 @@ from .geo import Area, get_area, locate
 from .models import LocationData, Warning
 from .phenomena import phenomenon_name
 from .providers import PROVIDERS, Provider, ProviderError, ProviderFormatError
+from .translator import Translator, async_get_translator
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -100,6 +105,8 @@ class WarningsCoordinator(DataUpdateCoordinator[LocationData]):
         self._unsub_boundary: CALLBACK_TYPE | None = None
         self._unsub_entity: CALLBACK_TYPE | None = None
         self._last_area: tuple[str, str] | None = None
+        self._translator: Translator | None = None
+        self._translating: asyncio.Task | None = None
 
     @property
     def language(self) -> str:
@@ -111,8 +118,14 @@ class WarningsCoordinator(DataUpdateCoordinator[LocationData]):
     def tracked_entity(self) -> str | None:
         return self.config_entry.data.get(CONF_ENTITY_ID) if self.mode == MODE_ENTITY else None
 
+    @property
+    def translate(self) -> bool:
+        return self.config_entry.options.get(CONF_TRANSLATE, DEFAULT_TRANSLATE)
+
     async def async_setup(self) -> None:
         """Pri sledovaní osoby/zariadenia reaguje na zmenu jeho polohy."""
+        if self.translate:
+            self._translator = await async_get_translator(self.hass)
         if entity_id := self.tracked_entity:
             self._unsub_entity = async_track_state_change_event(
                 self.hass, [entity_id], self._async_entity_moved
@@ -215,8 +228,34 @@ class WarningsCoordinator(DataUpdateCoordinator[LocationData]):
                 key=lambda w: (w.start or now, -w.level),
             )
             result.explicit_day_levels = area_warnings.day_levels
+        if self._translator is not None:
+            self._translate(result, provider.language, language)
         self._schedule_boundary(result)
         return result
+
+    @callback
+    def _translate(self, data: LocationData, source: str, target: str) -> None:
+        """Použije hotové preklady a chýbajúce dá preložiť na pozadí."""
+        translator = self._translator
+        assert translator is not None
+        data.warnings = [translator.apply(w, source, target) for w in data.warnings]
+        missing = translator.missing(data.warnings, source, target)
+        if not missing or (self._translating is not None and not self._translating.done()):
+            return
+        entity_id = self.config_entry.options.get(CONF_AI_TASK_ENTITY) or None
+
+        async def _run() -> None:
+            if not await translator.async_translate(missing, source, target, entity_id):
+                return
+            # tie isté dáta (objekt), ktoré koordinátor práve zobrazuje – aj pri prvom
+            # načítaní, keď self.data ešte nie je nastavené
+            data.warnings = [translator.apply(w, source, target) for w in data.warnings]
+            if self.data is data:
+                self.async_update_listeners()
+
+        self._translating = self.config_entry.async_create_background_task(
+            self.hass, _run(), f"{DOMAIN} translation {self.config_entry.title}"
+        )
 
     @callback
     def _schedule_boundary(self, data: LocationData) -> None:

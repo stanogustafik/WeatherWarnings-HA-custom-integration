@@ -64,10 +64,14 @@
         "data": {
           "language": "Sprache der Warnungen",
           "scan_interval": "Aktualisierungsintervall (min)",
-          "descriptions": "Vollständigen Warntext herunterladen"
+          "descriptions": "Vollständigen Warntext herunterladen",
+          "translate": "Warntexte mit KI übersetzen",
+          "ai_task_entity": "KI-Aufgaben-Entität (optional)"
         },
         "data_description": {
-          "language": "Sprache der Ereignisnamen, der Texte in Sensorzuständen und im Kalender. Entitätsnamen folgen der Sprache von Home Assistant. Vollständige Warntexte stammen von der Quelle: SHMÚ veröffentlicht sie nur auf Slowakisch, ČHMÚ auf Tschechisch und Englisch, IMGW nur auf Polnisch, DWD nur auf Deutsch, GeoSphere auf Deutsch und Englisch."
+          "language": "Sprache der Ereignisnamen, der Texte in Sensorzuständen und im Kalender. Entitätsnamen folgen der Sprache von Home Assistant. Vollständige Warntexte stammen von der Quelle: SHMÚ veröffentlicht sie nur auf Slowakisch, ČHMÚ auf Tschechisch und Englisch, IMGW nur auf Polnisch, DWD nur auf Deutsch, GeoSphere auf Deutsch und Englisch.",
+          "translate": "Übersetzt den vollständigen Warntext in die Sprache der Warnungen, wenn die Quelle ihn nicht in dieser Sprache veröffentlicht (z. B. SHMÚ nur Slowakisch, IMGW nur Polnisch). Verwendet die in Home Assistant eingerichtete KI (Einstellungen → KI-Aufgabe). Jeder Text wird nur einmal übersetzt und gespeichert; das Original bleibt im Attribut 'original' der Warnung.",
+          "ai_task_entity": "Leer lassen, um die Standard-Entität für KI-Aufgaben aus den Home-Assistant-Einstellungen zu verwenden."
         }
       }
     }

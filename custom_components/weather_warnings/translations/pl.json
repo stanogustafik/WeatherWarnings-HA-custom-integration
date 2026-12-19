@@ -64,10 +64,14 @@
         "data": {
           "language": "Język ostrzeżeń",
           "scan_interval": "Interwał aktualizacji (min)",
-          "descriptions": "Pobieraj pełną treść ostrzeżenia"
+          "descriptions": "Pobieraj pełną treść ostrzeżenia",
+          "translate": "Tłumacz treść ostrzeżeń za pomocą AI",
+          "ai_task_entity": "Encja zadania AI (opcjonalnie)"
         },
         "data_description": {
-          "language": "Język nazw zjawisk, tekstów w stanach sensorów i w kalendarzu. Nazwy encji są zgodne z językiem Home Assistant. Pełne treści ostrzeżeń pochodzą ze źródła: SHMÚ publikuje je tylko po słowacku, ČHMÚ po czesku i angielsku, IMGW tylko po polsku, DWD tylko po niemiecku, GeoSphere po niemiecku i angielsku."
+          "language": "Język nazw zjawisk, tekstów w stanach sensorów i w kalendarzu. Nazwy encji są zgodne z językiem Home Assistant. Pełne treści ostrzeżeń pochodzą ze źródła: SHMÚ publikuje je tylko po słowacku, ČHMÚ po czesku i angielsku, IMGW tylko po polsku, DWD tylko po niemiecku, GeoSphere po niemiecku i angielsku.",
+          "translate": "Tłumaczy pełną treść ostrzeżenia na język ostrzeżeń, jeśli źródło nie publikuje jej w tym języku (np. SHMÚ tylko po słowacku, IMGW tylko po polsku). Korzysta z AI skonfigurowanej w Home Assistant (Ustawienia → Zadanie AI). Każdy tekst jest tłumaczony tylko raz i zapisywany; oryginał pozostaje w atrybucie ostrzeżenia 'original'.",
+          "ai_task_entity": "Pozostaw puste, aby użyć domyślnej encji zadania AI z ustawień Home Assistant."
         }
       }
     }

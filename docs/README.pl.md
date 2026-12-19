@@ -43,6 +43,11 @@ W opcjach lokalizacji (**Weather Warnings → ⚙️**) można ustawić:
   * Pełna treść ostrzeżenia pochodzi ze źródła: SHMÚ publikuje ją tylko po słowacku, ČHMÚ po czesku i angielsku, IMGW tylko po polsku, DWD tylko po niemiecku, GeoSphere po niemiecku i angielsku (dla języków innych niż niemiecki używany jest angielski). Nazwy zjawisk integracja tłumaczy sama.
 * **Interwał aktualizacji** – domyślnie 15 min.
 * **Pobieraj pełną treść ostrzeżenia** (SHMÚ, GeoSphere).
+* **Tłumacz treść ostrzeżeń za pomocą AI** (domyślnie wyłączone): jeśli źródło nie publikuje pełnej treści w języku ostrzeżeń, integracja tłumaczy opis, zalecenia i nazwę wartości za pomocą AI skonfigurowanej w Home Assistant ([Zadanie AI](https://www.home-assistant.io/integrations/ai_task/), Home Assistant 2025.8 lub nowszy – OpenAI, Anthropic, Google, lokalna Ollama …). Przykład: polski jako język ostrzeżeń dla czeskiego miasta daje tekst ČHMÚ po polsku.
+  * **Encja zadania AI**: której AI użyć; puste = domyślna z *Ustawienia → Zadanie AI*.
+  * Każdy tekst jest tłumaczony tylko raz i zapisywany, więc w typowy dzień wystarczy kilka zapytań. Dopóki tłumaczenie nie jest gotowe (zwykle kilka sekund), wyświetlany jest oryginał.
+  * Przetłumaczony tekst kończy się dopiskiem *(Tłumaczenie maszynowe, oryginał: czeski)*; oryginalne teksty pozostają w atrybucie ostrzeżenia `original`. Wiążące jest brzmienie oficjalnego ostrzeżenia w oryginale.
+  * Karty ani automatyzacje nie wymagają zmian – tłumaczenie trafia do zwykłych pól `description` i `instruction`.
 
 ## Encje (dla każdej lokalizacji)
 

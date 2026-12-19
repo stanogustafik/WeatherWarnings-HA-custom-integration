@@ -32,5 +32,10 @@ LANGUAGE_AUTO: Final = "auto"
 LANGUAGES: Final = ["sk", "cs", "pl", "de", "en"]
 FALLBACK_LANGUAGE: Final = "en"
 
+# Strojový preklad textov výstrah cez AI úlohu Home Assistanta
+CONF_TRANSLATE: Final = "translate"
+CONF_AI_TASK_ENTITY: Final = "ai_task_entity"
+DEFAULT_TRANSLATE: Final = False
+
 # 4 = fialová (extrémna výstraha) – zatiaľ iba DWD
 LEVEL_COLORS: Final = {0: "green", 1: "yellow", 2: "orange", 3: "red", 4: "purple"}

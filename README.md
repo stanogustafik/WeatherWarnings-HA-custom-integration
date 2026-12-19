@@ -43,6 +43,11 @@ In the location options (**Weather Warnings → ⚙️**) you can set:
   * The full warning text comes from the source: SHMÚ publishes it in Slovak only, ČHMÚ in Czech and English (Czech is used for Slovak), IMGW in Polish only, DWD in German only, GeoSphere in German and English (English is used for languages other than German). Phenomenon names are translated by the integration.
 * **Update interval**: 15 minutes by default.
 * **Download full warning text** (SHMÚ, GeoSphere).
+* **Translate warning texts with AI** (off by default): when the source does not publish the full text in the warning language, the integration translates the description, the recommendations and the value name with the AI you have set up in Home Assistant ([AI Task](https://www.home-assistant.io/integrations/ai_task/), Home Assistant 2025.8 or newer – OpenAI, Anthropic, Google, a local Ollama …). Example: Slovak as the warning language for a Czech town gives the ČHMÚ text in Slovak.
+  * **AI Task entity**: which AI to use; leave empty for the default one from *Settings → AI Task*.
+  * Each text is translated only once and stored, so a typical day needs only a few requests. Until the translation is ready (usually a few seconds), the original is shown.
+  * Translated text ends with *(Machine translation, original: Czech)*; the original texts stay in the warning attribute `original`. Official warnings are binding in their original wording.
+  * Cards and automations need no change – the translation is in the usual `description` and `instruction` fields.
 
 ## Entities (per location)
 

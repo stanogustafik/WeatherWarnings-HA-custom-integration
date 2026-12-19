@@ -68,6 +68,30 @@ def _date(value: date, lang: str) -> str:
     return f"{value.day}.{value.month}."
 
 
+_LANGUAGE_NAMES: dict[str, dict[str, str]] = {
+    "sk": {"sk": "slovenčina", "cs": "čeština", "pl": "poľština", "de": "nemčina", "en": "angličtina"},
+    "cs": {"sk": "slovenština", "cs": "čeština", "pl": "polština", "de": "němčina", "en": "angličtina"},
+    "pl": {"sk": "słowacki", "cs": "czeski", "pl": "polski", "de": "niemiecki", "en": "angielski"},
+    "de": {"sk": "Slowakisch", "cs": "Tschechisch", "pl": "Polnisch", "de": "Deutsch", "en": "Englisch"},
+    "en": {"sk": "Slovak", "cs": "Czech", "pl": "Polish", "de": "German", "en": "English"},
+}
+
+_MACHINE_TRANSLATION = {
+    "sk": "(Strojový preklad, originál: {lang})",
+    "cs": "(Strojový překlad, originál: {lang})",
+    "pl": "(Tłumaczenie maszynowe, oryginał: {lang})",
+    "de": "(Maschinelle Übersetzung, Original: {lang})",
+    "en": "(Machine translation, original: {lang})",
+}
+
+
+def machine_translation(source: str, target: str) -> str:
+    """Poznámka pod strojovo preloženým textom: „(Strojový preklad, originál: čeština)“."""
+    target = target if target in _MACHINE_TRANSLATION else FALLBACK_LANGUAGE
+    name = _LANGUAGE_NAMES[target].get(source, source)
+    return _MACHINE_TRANSLATION[target].format(lang=name)
+
+
 def label(warning: Warning) -> str:
     """„Sneženie (2)“."""
     return f"{warning.phenomenon} ({warning.level})"

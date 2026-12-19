@@ -22,6 +22,8 @@ class Warning:
     instruction: str | None = None
     icon_url: str | None = None
     probability: int | None = None  # %, ak zdroj uvádza (IMGW)
+    # pôvodné texty, ak boli description / instruction / value_label strojovo preložené
+    original: dict[str, str] | None = None
 
     @property
     def key(self) -> tuple:
@@ -62,6 +64,8 @@ class Warning:
             data["icon_url"] = self.icon_url
         if self.probability is not None:
             data["probability"] = self.probability
+        if self.original is not None:
+            data["original"] = self.original
         return data
 
 

@@ -47,8 +47,11 @@ from .const import (
     CONF_LOCATION,
     CONF_MODE,
     CONF_NAME,
+    CONF_AI_TASK_ENTITY,
     CONF_SCAN_INTERVAL,
+    CONF_TRANSLATE,
     DEFAULT_DESCRIPTIONS,
+    DEFAULT_TRANSLATE,
     DEFAULT_SCAN_INTERVAL,
     DOMAIN,
     LANGUAGE_AUTO,
@@ -293,6 +296,14 @@ class WeatherWarningsOptionsFlow(OptionsFlow):
                     CONF_DESCRIPTIONS,
                     default=options.get(CONF_DESCRIPTIONS, DEFAULT_DESCRIPTIONS),
                 ): BooleanSelector(),
+                vol.Required(
+                    CONF_TRANSLATE,
+                    default=options.get(CONF_TRANSLATE, DEFAULT_TRANSLATE),
+                ): BooleanSelector(),
+                vol.Optional(
+                    CONF_AI_TASK_ENTITY,
+                    description={"suggested_value": options.get(CONF_AI_TASK_ENTITY)},
+                ): EntitySelector(EntitySelectorConfig(domain="ai_task")),
             }
         )
         return self.async_show_form(step_id="init", data_schema=schema)

@@ -64,10 +64,14 @@
         "data": {
           "language": "Warning language",
           "scan_interval": "Update interval (min)",
-          "descriptions": "Download full warning text"
+          "descriptions": "Download full warning text",
+          "translate": "Translate warning texts with AI",
+          "ai_task_entity": "AI Task entity (optional)"
         },
         "data_description": {
-          "language": "Language of phenomenon names, texts in sensor states and the calendar. Entity names follow the Home Assistant language. Full warning texts come from the source: SHMÚ publishes them in Slovak only, ČHMÚ in Czech and English, IMGW in Polish only, DWD in German only, GeoSphere in German and English."
+          "language": "Language of phenomenon names, texts in sensor states and the calendar. Entity names follow the Home Assistant language. Full warning texts come from the source: SHMÚ publishes them in Slovak only, ČHMÚ in Czech and English, IMGW in Polish only, DWD in German only, GeoSphere in German and English.",
+          "translate": "Translates the full warning text into the warning language when the source does not publish it in that language (for example SHMÚ only in Slovak, IMGW only in Polish). Uses the AI set up in Home Assistant (Settings → AI Task). Each text is translated only once and stored; the original stays in the warning attribute 'original'.",
+          "ai_task_entity": "Leave empty to use the default AI Task entity from Home Assistant settings."
         }
       }
     }
