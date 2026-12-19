@@ -45,6 +45,19 @@ def load_areas(country: str) -> dict[str, Area]:
     return areas
 
 
+@cache
+def load_aliases(country: str) -> dict[str, str]:
+    """Staré kódy území (napr. zlúčené obce) -> súčasný kód (blokujúce)."""
+    raw = json.loads((DATA_DIR / f"{country}.json").read_text(encoding="utf-8"))
+    return raw.get("aliases", {})
+
+
+def get_area(country: str, code: str) -> Area | None:
+    """Územie podľa kódu, aj podľa starého kódu (blokujúce – volať v executore)."""
+    areas = load_areas(country)
+    return areas.get(code) or areas.get(load_aliases(country).get(code, ""))
+
+
 def _in_ring(lon: float, lat: float, ring: tuple[tuple[float, float], ...]) -> bool:
     inside = False
     n = len(ring)

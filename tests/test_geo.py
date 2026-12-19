@@ -2,7 +2,7 @@
 
 import pytest
 
-from custom_components.weather_warnings.geo import load_areas, locate, point_inside
+from custom_components.weather_warnings.geo import get_area, load_areas, locate, point_inside
 
 COUNTRIES = ["sk", "cz", "pl", "de", "at"]
 
@@ -65,6 +65,8 @@ COUNTRIES = ["sk", "cz", "pl", "de", "at"]
         (52.3420, 14.5530, "de", "Stadt Frankfurt (Oder)"),
         (52.3480, 14.5620, "pl", "powiat słubicki"),  # Słubice
         (48.6060, 13.8400, "at", "Kollerschlag"),
+        (47.1300, 11.4500, "at", "Matrei am Brenner"),
+        (47.0490, 16.0800, "at", "Fürstenfeld"),
     ],
 )
 def test_locate(lat, lon, country, name):
@@ -93,7 +95,12 @@ def test_area_lists():
     assert len(load_areas("de")) == 402
     assert load_areas("de")["909184999"].name == "Kreis und Stadt München"
     assert load_areas("de")["909184999"].region == "Bayern"
-    assert len(load_areas("at")) == 2117
+    assert len(load_areas("at")) == 2114
+    # obce zlúčené po roku 2021 – nový kód, starý kód ostáva platný
+    assert load_areas("at")["70370"].name == "Matrei am Brenner"
+    assert get_area("at", "70330").code == "70370"  # bývalý Mühlbachl
+    assert get_area("at", "62252").code == "62280"  # bývalé Söchau
+    assert get_area("at", "99999") is None
     assert load_areas("at")["60101"].region == "Bezirk Graz (Stadt), Steiermark"
     assert load_areas("at")["90101"].name == "Wien-Innere Stadt"
 

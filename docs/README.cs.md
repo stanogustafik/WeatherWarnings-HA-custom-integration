@@ -14,7 +14,7 @@ Cílem je postupně pokrýt co nejvíce evropských zemí. Zatím podporované:
 | 🇨🇿 Česko | [ČHMÚ](https://vystrahy-cr.chmi.cz/) | 206 ORP (obcí s rozšířenou působností) | CAP 1.2 (standard) |
 | 🇵🇱 Polsko | [IMGW-PIB](https://meteo.imgw.pl/) | 380 okresů (powiatů) | veřejné JSON API |
 | 🇩🇪 Německo | [DWD](https://www.dwd.de/DE/wetter/warnungen_gemeinden/warnWetter_node.html) | 402 výstražných oblastí (Kreise, spojené Kreis + město, pobřežní části) | JSON výstražné mapy DWD |
-| 🇦🇹 Rakousko | [GeoSphere Austria](https://warnungen.zamg.at/) | 2117 obcí (Gemeinden, Vídeň po okresech) | veřejné JSON API |
+| 🇦🇹 Rakousko | [GeoSphere Austria](https://warnungen.zamg.at/) | 2114 obcí (Gemeinden, Vídeň po okresech) | veřejné JSON API |
 
 ## Instalace
 

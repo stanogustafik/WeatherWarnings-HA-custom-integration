@@ -14,7 +14,7 @@ The goal is to cover as many European countries as possible. Currently supported
 | 🇨🇿 Czechia | [ČHMÚ](https://vystrahy-cr.chmi.cz/) | 206 ORP (municipalities with extended powers) | CAP 1.2 (standard) |
 | 🇵🇱 Poland | [IMGW-PIB](https://meteo.imgw.pl/) | 380 counties (powiaty) | public JSON API |
 | 🇩🇪 Germany | [DWD](https://www.dwd.de/DE/wetter/warnungen_gemeinden/warnWetter_node.html) | 402 warning areas (Kreise, combined Kreis + city areas, coastal parts) | JSON of the DWD warning map |
-| 🇦🇹 Austria | [GeoSphere Austria](https://warnungen.zamg.at/) | 2117 municipalities (Gemeinden, Vienna by district) | public JSON API |
+| 🇦🇹 Austria | [GeoSphere Austria](https://warnungen.zamg.at/) | 2114 municipalities (Gemeinden, Vienna by district) | public JSON API |
 
 ## Installation
 

@@ -37,7 +37,7 @@ from .const import (
     MODE_ENTITY,
     MODE_HOME,
 )
-from .geo import Area, load_areas, locate
+from .geo import Area, get_area, locate
 from .models import LocationData, Warning
 from .phenomena import phenomenon_name
 from .providers import PROVIDERS, Provider, ProviderError, ProviderFormatError
@@ -79,8 +79,7 @@ async def async_locate(hass: HomeAssistant, lat: float, lon: float) -> Area | No
 
 
 async def async_get_area(hass: HomeAssistant, country: str, code: str) -> Area | None:
-    areas = await hass.async_add_executor_job(load_areas, country)
-    return areas.get(code)
+    return await hass.async_add_executor_job(get_area, country, code)
 
 
 class WarningsCoordinator(DataUpdateCoordinator[LocationData]):

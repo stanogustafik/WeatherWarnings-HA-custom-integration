@@ -14,7 +14,7 @@ Celem jest stopniowe objęcie jak największej liczby krajów europejskich. Obec
 | 🇨🇿 Czechy | [ČHMÚ](https://vystrahy-cr.chmi.cz/) | 206 ORP (gmin o rozszerzonych kompetencjach) | CAP 1.2 (standard) |
 | 🇵🇱 Polska | [IMGW-PIB](https://meteo.imgw.pl/) | 380 powiatów | publiczne API JSON |
 | 🇩🇪 Niemcy | [DWD](https://www.dwd.de/DE/wetter/warnungen_gemeinden/warnWetter_node.html) | 402 obszary ostrzeżeń (Kreise, połączone Kreis + miasto, części przybrzeżne) | JSON mapy ostrzeżeń DWD |
-| 🇦🇹 Austria | [GeoSphere Austria](https://warnungen.zamg.at/) | 2117 gmin (Gemeinden, Wiedeń według dzielnic) | publiczne API JSON |
+| 🇦🇹 Austria | [GeoSphere Austria](https://warnungen.zamg.at/) | 2114 gmin (Gemeinden, Wiedeń według dzielnic) | publiczne API JSON |
 
 ## Instalacja
 

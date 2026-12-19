@@ -23,7 +23,7 @@ Zdroje:
        https://github.com/ginseng666/GeoJSON-TopoJSON-Austria (Flooh Perlot, CC BY 4.0):
        2021/simplified-99.5/gemeinden_995_geo.json, 2021/simplified-99.5/bezirke_995_geo.json
        a 2017/special/gemeinden_wien_bezirke_geo.json (viedenské okresy majú v GeoSphere
-       vlastné kódy 9xx01)
+       vlastné kódy 9xx01); zlúčenia obcí po roku 2021 sú v AT_MERGES
 
 Použitie (každá krajina je voliteľná):
     python scripts/build_geodata.py --sk meteo_map.json --cz-svg map.svg --cz-names obce_orp.csv \
@@ -219,6 +219,13 @@ def build_de(path: Path) -> dict:
     return {"areas": dict(sorted(areas.items()))}
 
 
+# Zlúčenia obcí po roku 2021 (Statistik Austria, gemliste_knz.csv): nový kód -> staré kódy
+AT_MERGES = {
+    "70370": ("Matrei am Brenner", ("70327", "70330", "70341")),  # 2022: + Mühlbachl, Pfons
+    "62280": ("Fürstenfeld", ("62267", "62252")),  # 2025: + Söchau
+}
+
+
 def build_at(gemeinden: Path, bezirke: Path, wien: Path) -> dict:
     districts = {
         # „Graz(Stadt)“ -> „Graz (Stadt)“
@@ -246,7 +253,16 @@ def build_at(gemeinden: Path, bezirke: Path, wien: Path) -> dict:
             "region": region,
             "polygons": _all_rings(feature["geometry"], 0.002, 4),
         }
-    return {"areas": dict(sorted(areas.items()))}
+    for code, (name, old_codes) in AT_MERGES.items():
+        old = [areas.pop(c) for c in old_codes]
+        areas[code] = {
+            "name": name,
+            "region": old[0]["region"],
+            "polygons": [ring for area in old for ring in area["polygons"]],
+        }
+    # staré kódy ostanú platné pre už nastavené lokality
+    aliases = {old: code for code, (_name, olds) in AT_MERGES.items() for old in olds}
+    return {"areas": dict(sorted(areas.items())), "aliases": dict(sorted(aliases.items()))}
 
 
 def main() -> None:
