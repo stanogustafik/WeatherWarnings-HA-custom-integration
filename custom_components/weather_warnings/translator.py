@@ -52,6 +52,9 @@ LANGUAGE_NAMES = {
     "pl": "Polish",
     "de": "German",
     "en": "English",
+    "hr": "Croatian",
+    "sl": "Slovenian",
+    "uk": "Ukrainian",
 }
 
 INSTRUCTIONS = """You translate official weather warnings issued by a national \

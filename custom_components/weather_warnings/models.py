@@ -82,6 +82,14 @@ class AreaWarnings:
             self.warnings.append(warning)
 
 
+@dataclass(frozen=True, slots=True)
+class PolygonWarning:
+    """Výstraha pre územie bez kódu (napr. povodie rieky) – platí tam, kde leží polygón."""
+
+    polygons: tuple[tuple[tuple[float, float], ...], ...]  # (lon, lat)
+    warning: Warning
+
+
 @dataclass(slots=True)
 class ProviderData:
     """Všetky výstrahy jedného zdroja."""
@@ -90,6 +98,7 @@ class ProviderData:
     tz: tzinfo
     updated: datetime | None = None
     next_update: datetime | None = None
+    polygon_warnings: list[PolygonWarning] = field(default_factory=list)
 
 
 DAYS = 3

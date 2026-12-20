@@ -15,6 +15,9 @@ Celem jest stopniowe objęcie jak największej liczby krajów europejskich. Obec
 | 🇵🇱 Polska | [IMGW-PIB](https://meteo.imgw.pl/) | 380 powiatów | publiczne API JSON |
 | 🇩🇪 Niemcy | [DWD](https://www.dwd.de/DE/wetter/warnungen_gemeinden/warnWetter_node.html) | 402 obszary ostrzeżeń (Kreise, połączone Kreis + miasto, części przybrzeżne) | JSON mapy ostrzeżeń DWD |
 | 🇦🇹 Austria | [GeoSphere Austria](https://warnungen.zamg.at/) | 2114 gmin (Gemeinden, Wiedeń według dzielnic) | publiczne API JSON |
+| 🇭🇷 Chorwacja | [DHMZ](https://meteo.hr/naslovnica-upozorenja.php?tab=upozorenja) | 21 żupanii (županije, w tym miasto Zagrzeb) | CAP 1.2 przez [MeteoAlarm](https://meteoalarm.org/) |
+| 🇸🇮 Słowenia | [ARSO](https://meteo.arso.gov.si/met/sl/warning/) | 5 regionów ostrzeżeń + zlewnie rzek i morze (według położenia) | CAP 1.2 przez MeteoAlarm |
+| 🇺🇦 Ukraina | [UHMC](https://www.meteo.gov.ua/) | 27 obwodów (w tym miasto Kijów, Krym i Sewastopol) | CAP 1.2 przez MeteoAlarm |
 
 ## Instalacja
 
@@ -39,8 +42,8 @@ Możesz dodać dowolnie wiele lokalizacji (np. dwa powiaty) przez **Weather Warn
 
 W opcjach lokalizacji (**Weather Warnings → ⚙️**) można ustawić:
 
-* **Język ostrzeżeń** – *Jak w Home Assistant* (domyślnie), słowacki, czeski, polski, niemiecki lub angielski. Dotyczy nazw zjawisk, tekstów w stanach sensorów i kalendarza. Nazwy encji są zgodne z językiem Home Assistant.
-  * Pełna treść ostrzeżenia pochodzi ze źródła: SHMÚ publikuje ją tylko po słowacku, ČHMÚ po czesku i angielsku, IMGW tylko po polsku, DWD tylko po niemiecku, GeoSphere po niemiecku i angielsku (dla języków innych niż niemiecki używany jest angielski). Nazwy zjawisk integracja tłumaczy sama.
+* **Język ostrzeżeń** – *Jak w Home Assistant* (domyślnie), słowacki, czeski, polski, niemiecki, chorwacki, słoweński, ukraiński lub angielski. Dotyczy nazw zjawisk, tekstów w stanach sensorów i kalendarza. Nazwy encji są zgodne z językiem Home Assistant.
+  * Pełna treść ostrzeżenia pochodzi ze źródła: SHMÚ publikuje ją tylko po słowacku, ČHMÚ po czesku i angielsku, IMGW tylko po polsku, DWD tylko po niemiecku, GeoSphere po niemiecku i angielsku (dla języków innych niż niemiecki używany jest angielski), DHMZ, ARSO i UHMC w swoim języku i po angielsku (dla pozostałych języków używany jest angielski). Nazwy zjawisk integracja tłumaczy sama.
 * **Interwał aktualizacji** – domyślnie 15 min.
 * **Pobieraj pełną treść ostrzeżenia** (SHMÚ, GeoSphere).
 * **Tłumacz treść ostrzeżeń za pomocą AI** (domyślnie wyłączone): jeśli źródło nie publikuje pełnej treści w języku ostrzeżeń, integracja tłumaczy opis, zalecenia i nazwę wartości za pomocą AI skonfigurowanej w Home Assistant ([Zadanie AI](https://www.home-assistant.io/integrations/ai_task/), Home Assistant 2025.8 lub nowszy – OpenAI, Anthropic, Google, lokalna Ollama …). Przykład: polski jako język ostrzeżeń dla czeskiego miasta daje tekst ČHMÚ po polsku.
@@ -126,10 +129,11 @@ Identyfikatory encji zależą od nazwy lokalizacji i języka Home Assistant.
 
 * Ostrzeżenia **zmieniają się codziennie – to normalne**, integracja zawsze odczytuje to, co źródło aktualnie publikuje (co 15 min).
 * Problem może wystąpić tylko wtedy, gdy **źródło zmieni format** danych. Dlatego:
-  * wszędzie, gdzie to możliwe, używany jest standardowy lub oficjalny format maszynowy (CAP dla ČHMÚ, publiczne API dla IMGW i GeoSphere, JSON mapy ostrzeżeń DWD),
+  * wszędzie, gdzie to możliwe, używany jest standardowy lub oficjalny format maszynowy (CAP dla ČHMÚ i MeteoAlarmu, publiczne API dla IMGW i GeoSphere, JSON mapy ostrzeżeń DWD),
   * codziennie na GitHubie działa [automatyczna kontrola](../.github/workflows/live-check.yml) na danych na żywo ze wszystkich źródeł – przy zmianie formatu opiekun dostaje e-mail, zanim zauważą to użytkownicy,
   * jeśli format się zmieni, encje danego kraju będą *niedostępne* (a nie błędne), a Home Assistant pokaże **naprawę (Repairs)** z wyjaśnieniem.
-* Granice obszarów są uproszczone (dokładność rzędu kilkuset metrów). Tuż przy granicy może zostać wybrany sąsiedni obszar; gdy obszary dwóch krajów się nakładają, wygrywa ten, w którym punkt leży głębiej.
+* W Słowenii ostrzeżenia powodziowe (zlewnie rzek) i ostrzeżenia dla morza nie mają regionu; obowiązują tam, gdzie leży obserwowane miejsce (dla obszaru z listy – punkt wewnątrz niego).
+* Granice obszarów są uproszczone (dokładność rzędu kilkuset metrów; żupanie chorwackie i obwody ukraińskie są mniej dokładne, ok. 1 km). Tuż przy granicy może zostać wybrany sąsiedni obszar; gdy obszary dwóch krajów się nakładają, wygrywa ten, w którym punkt leży głębiej.
 
 ## Dodawanie kolejnego kraju
 
@@ -138,7 +142,7 @@ Identyfikatory encji zależą od nazwy lokalizacji i języka Home Assistant.
 3. Wpis w `providers/__init__.py`, nazwa kraju w tłumaczeniach (`selector.country`) i nazwy zjawisk w `phenomena.py`.
 4. Testy z zapisanymi danymi w `tests/fixtures/` i kontrola w `scripts/live_check.py`.
 
-Jeśli służba publikuje CAP (większość europejskich służb ze względu na MeteoAlarm), wystarczy dostosować parser ČHMÚ.
+Jeśli służba publikuje ostrzeżenia w MeteoAlarmie, można użyć `providers/meteoalarm.py`: podklasa potrzebuje tylko nazwy kanału i przypisania obszarów ostrzeżeń do kodów obszarów.
 
 ## Logo
 
@@ -162,3 +166,5 @@ python scripts/live_check.py     # kontrola na danych na żywo
 * © Deutscher Wetterdienst (DWD) – ostrzeżenia i granice obszarów ostrzeżeń (GeoBasis-DE / BKG)
 * © GeoSphere Austria – ostrzeżenia
 * Granice gmin Austrii: Statistik Austria (CC BY 4.0), uproszczone przez Flooh Perlot, [ginseng666/GeoJSON-TopoJSON-Austria](https://github.com/ginseng666/GeoJSON-TopoJSON-Austria) (CC BY 4.0)
+* Ostrzeżenia dla Chorwacji, Słowenii i Ukrainy: © DHMZ, © ARSO, © UHMC, przez [MeteoAlarm](https://feeds.meteoalarm.org/) (EUMETNET, CC BY 4.0)
+* Granice żupanii chorwackich i obwodów ukraińskich: [Natural Earth](https://www.naturalearthdata.com/) (domena publiczna); regiony ostrzeżeń Słowenii: ARSO przez MeteoAlarm

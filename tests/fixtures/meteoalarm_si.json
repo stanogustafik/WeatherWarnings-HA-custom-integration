@@ -1,0 +1,1689 @@
+{
+ "warnings": [
+  {
+   "alert": {
+    "identifier": "2.49.0.0.705.0.SI.261217092211.0060101",
+    "incidents": "Update",
+    "info": [
+     {
+      "area": [
+       {
+        "areaDesc": "Slovenija / severovzhod"
+       }
+      ],
+      "category": [
+       "Met"
+      ],
+      "certainty": "Likely",
+      "description": "Maksimalna hitrost vetra : od 50 do 70 km/h. Veter maje drevesa, lahko lomi manjše veje.",
+      "effective": "2026-12-17T09:05:00+01:00",
+      "event": "Veter - zmerna ogroženost",
+      "expires": "2026-12-17T18:59:00+01:00",
+      "headline": "Veter - zmerna ogroženost (Stopnja 2/4) - Slovenija / severovzhod",
+      "instruction": "Priporočamo dodatno previdnost v prometu. Ne zadržujte se na potencialno nevarnih mestih.",
+      "language": "sl",
+      "onset": "2026-12-17T09:00:00+01:00",
+      "parameter": [
+       {
+        "value": "2; yellow; Moderate",
+        "valueName": "awareness_level"
+       },
+       {
+        "value": "1; wind",
+        "valueName": "awareness_type"
+       }
+      ],
+      "responseType": [
+       "Shelter"
+      ],
+      "senderName": "Agencija Republike Slovenije za okolje (ARSO vreme)",
+      "severity": "Moderate",
+      "urgency": "Future",
+      "web": "https://meteo.arso.gov.si/met/sl/warning/"
+     },
+     {
+      "area": [
+       {
+        "areaDesc": "Slovenia / North-East"
+       }
+      ],
+      "category": [
+       "Met"
+      ],
+      "certainty": "Likely",
+      "description": "Maximum wind speed : from 50 to 70 km/h. Wind sways trees and may break smaller branches.",
+      "effective": "2026-12-17T09:05:00+01:00",
+      "event": "Moderate Wind Warning",
+      "expires": "2026-12-17T18:59:00+01:00",
+      "headline": "Moderate Wind Warning (Degree 2/4) - Slovenia / North-East",
+      "instruction": "Doors and windows should be kept closed. We recommend additional caution in traffic, especially in crosswinds and in exposed areas (e.g. bridges, cuttings). Do not linger in potentially dangerous areas.",
+      "language": "en-GB",
+      "onset": "2026-12-17T09:00:00+01:00",
+      "parameter": [
+       {
+        "value": "2; yellow; Moderate",
+        "valueName": "awareness_level"
+       },
+       {
+        "value": "1; wind",
+        "valueName": "awareness_type"
+       }
+      ],
+      "responseType": [
+       "Shelter"
+      ],
+      "senderName": "Slovenian Environment Agency (ARSO vreme)",
+      "severity": "Moderate",
+      "urgency": "Future",
+      "web": "https://meteo.arso.gov.si/met/sl/warning/"
+     }
+    ],
+    "msgType": "Update",
+    "references": "dezurni.prognostik@arso.gov.si,2.49.0.0.705.0.SI.261216085927.0060101,2026-12-16T08:59:27+01:00",
+    "scope": "Public",
+    "sender": "dezurni.prognostik@arso.gov.si",
+    "sent": "2026-12-17T09:22:11+01:00",
+    "status": "Actual"
+   },
+   "uuid": "dbb012f0-11b2-4bcb-a37f-ee3f4db4df75"
+  },
+  {
+   "alert": {
+    "identifier": "2.49.0.0.705.0.SI.261217092740.0081001",
+    "incidents": "Update",
+    "info": [
+     {
+      "area": [
+       {
+        "areaDesc": "Slovenija / jugozahod"
+       }
+      ],
+      "category": [
+       "Met"
+      ],
+      "certainty": "Likely",
+      "description": "Možne so izdatnejše padavine.  Količina padavin : od 25 do 50 mm/24h. Manjše reke in vodotoki lahko narastejo in se razlijejo v manjšem obsegu.",
+      "effective": "2026-12-17T09:05:00+01:00",
+      "event": "Dež - zmerna ogroženost",
+      "expires": "2026-12-18T23:59:00+01:00",
+      "headline": "Dež - zmerna ogroženost (Stopnja 2/4) - Slovenija / jugozahod",
+      "instruction": "Ljudje, ki živijo na ogroženih območjih, naj spremljajo trend vodostaja ter meteorološka in hidrološka obvestila.",
+      "language": "sl",
+      "onset": "2026-12-18T00:00:00+01:00",
+      "parameter": [
+       {
+        "value": "2; yellow; Moderate",
+        "valueName": "awareness_level"
+       },
+       {
+        "value": "10; rain",
+        "valueName": "awareness_type"
+       }
+      ],
+      "responseType": [
+       "Shelter"
+      ],
+      "senderName": "Agencija Republike Slovenije za okolje (ARSO vreme)",
+      "severity": "Moderate",
+      "urgency": "Future",
+      "web": "https://meteo.arso.gov.si/met/sl/warning/"
+     },
+     {
+      "area": [
+       {
+        "areaDesc": "Slovenia / South-West"
+       }
+      ],
+      "category": [
+       "Met"
+      ],
+      "certainty": "Likely",
+      "description": "Rainfall : from 25 to 50 mm/24h. Watercourses may overflow in areas usually prone to annual floods. Debris may clog certain river culverts.",
+      "effective": "2026-12-17T09:05:00+01:00",
+      "event": "Moderate Rain Warning",
+      "expires": "2026-12-18T23:59:00+01:00",
+      "headline": "Moderate Rain Warning (Degree 2/4) - Slovenia / South-West",
+      "instruction": "The population in the affected areas should follow the trend of water level and hydrological updates.",
+      "language": "en-GB",
+      "onset": "2026-12-18T00:00:00+01:00",
+      "parameter": [
+       {
+        "value": "2; yellow; Moderate",
+        "valueName": "awareness_level"
+       },
+       {
+        "value": "10; rain",
+        "valueName": "awareness_type"
+       }
+      ],
+      "responseType": [
+       "Shelter"
+      ],
+      "senderName": "Slovenian Environment Agency (ARSO vreme)",
+      "severity": "Moderate",
+      "urgency": "Future",
+      "web": "https://meteo.arso.gov.si/met/sl/warning/"
+     }
+    ],
+    "msgType": "Update",
+    "references": "dezurni.prognostik@arso.gov.si,2.49.0.0.705.0.SI.261217092211.0081001,2026-12-17T09:22:11+01:00",
+    "scope": "Public",
+    "sender": "dezurni.prognostik@arso.gov.si",
+    "sent": "2026-12-17T09:27:40+01:00",
+    "status": "Actual"
+   },
+   "uuid": "ae451c31-58e0-47b4-b349-1704d3d81a9a"
+  },
+  {
+   "alert": {
+    "identifier": "2.49.0.0.705.0.SI.261219100757.0061001",
+    "incidents": "Alert",
+    "info": [
+     {
+      "area": [
+       {
+        "areaDesc": "Slovenija / severovzhod"
+       }
+      ],
+      "category": [
+       "Met"
+      ],
+      "certainty": "Likely",
+      "description": "Možne so izdatnejše padavine.  Količina padavin : od 25 do 50 mm/24h. Manjše reke in vodotoki lahko narastejo in se razlijejo v manjšem obsegu.",
+      "effective": "2026-12-19T09:55:00+01:00",
+      "event": "Dež - zmerna ogroženost",
+      "expires": "2026-12-20T23:59:00+01:00",
+      "headline": "Dež - zmerna ogroženost (Stopnja 2/4) - Slovenija / severovzhod",
+      "instruction": "Ljudje, ki živijo na ogroženih območjih, naj spremljajo trend vodostaja ter meteorološka in hidrološka obvestila.",
+      "language": "sl",
+      "onset": "2026-12-20T11:00:00+01:00",
+      "parameter": [
+       {
+        "value": "2; yellow; Moderate",
+        "valueName": "awareness_level"
+       },
+       {
+        "value": "10; rain",
+        "valueName": "awareness_type"
+       }
+      ],
+      "responseType": [
+       "Shelter"
+      ],
+      "senderName": "Agencija Republike Slovenije za okolje (ARSO vreme)",
+      "severity": "Moderate",
+      "urgency": "Future",
+      "web": "https://meteo.arso.gov.si/met/sl/warning/"
+     },
+     {
+      "area": [
+       {
+        "areaDesc": "Slovenia / North-East"
+       }
+      ],
+      "category": [
+       "Met"
+      ],
+      "certainty": "Likely",
+      "description": "Rainfall : from 25 to 50 mm/24h. Watercourses may overflow in areas usually prone to annual floods. Debris may clog certain river culverts.",
+      "effective": "2026-12-19T09:55:00+01:00",
+      "event": "Moderate Rain Warning",
+      "expires": "2026-12-20T23:59:00+01:00",
+      "headline": "Moderate Rain Warning (Degree 2/4) - Slovenia / North-East",
+      "instruction": "The population in the affected areas should follow the trend of water level and hydrological updates.",
+      "language": "en-GB",
+      "onset": "2026-12-20T11:00:00+01:00",
+      "parameter": [
+       {
+        "value": "2; yellow; Moderate",
+        "valueName": "awareness_level"
+       },
+       {
+        "value": "10; rain",
+        "valueName": "awareness_type"
+       }
+      ],
+      "responseType": [
+       "Shelter"
+      ],
+      "senderName": "Slovenian Environment Agency (ARSO vreme)",
+      "severity": "Moderate",
+      "urgency": "Future",
+      "web": "https://meteo.arso.gov.si/met/sl/warning/"
+     }
+    ],
+    "msgType": "Alert",
+    "scope": "Public",
+    "sender": "dezurni.prognostik@arso.gov.si",
+    "sent": "2026-12-19T10:07:57+01:00",
+    "status": "Actual"
+   },
+   "uuid": "c8e87fca-58fb-45d0-880a-12c4b203cde3"
+  },
+  {
+   "alert": {
+    "identifier": "2.49.0.0.705.0.SI.261219101543.0071002",
+    "incidents": "Update",
+    "info": [
+     {
+      "area": [
+       {
+        "areaDesc": "Slovenija / severozahod"
+       }
+      ],
+      "category": [
+       "Met"
+      ],
+      "certainty": "Likely",
+      "description": "Možne so izdatnejše padavine.  Količina padavin : od 100 do 125 mm/24h. Vodotoki lahko poplavljajo ob strugah na območju pogostih poplav. Verjetne so motnje v prometu in pri oskrbi z električno energijo in pitno vodo. Možni so zemeljski plazovi.",
+      "effective": "2026-12-19T09:55:00+01:00",
+      "event": "Dež - velika ogroženost",
+      "expires": "2026-12-20T23:59:00+01:00",
+      "headline": "Dež - velika ogroženost (Stopnja 3/4) - Slovenija / severozahod",
+      "instruction": "Iz nižjih prostorov in kleti umaknite hrano, premičnine, dokumente, denar in druge dragocenosti. Izklopite elektriko, plin in vodovod. Ne skušajte prečkati vodnega toka. Bodite previdni pri uživanju hrane in vode. Spremljajte trend vodostaja in meteorološka ter hidrološka obvestila in opozorila ter informacije, ki jih posredujejo pristojne službe in organi.",
+      "language": "sl",
+      "onset": "2026-12-20T00:00:00+01:00",
+      "parameter": [
+       {
+        "value": "3; orange; Severe",
+        "valueName": "awareness_level"
+       },
+       {
+        "value": "10; rain",
+        "valueName": "awareness_type"
+       }
+      ],
+      "responseType": [
+       "Shelter"
+      ],
+      "senderName": "Agencija Republike Slovenije za okolje (ARSO vreme)",
+      "severity": "Severe",
+      "urgency": "Future",
+      "web": "https://meteo.arso.gov.si/met/sl/warning/"
+     },
+     {
+      "area": [
+       {
+        "areaDesc": "Slovenia / North-West"
+       }
+      ],
+      "category": [
+       "Met"
+      ],
+      "certainty": "Likely",
+      "description": "Rainfall : from 100 to 125 mm/24h. Watercourses may flood the exposed parts of agricultural areas, individual roads and parts of settlements. Debris may clog individual objects of water infrastructure and stem the water flow. Landslides are possible. Disturbances in traffic and electricity and drinking water supply are probable, as well.",
+      "effective": "2026-12-19T09:55:00+01:00",
+      "event": "Severe Rain Warning",
+      "expires": "2026-12-20T23:59:00+01:00",
+      "headline": "Severe Rain Warning (Degree 3/4) - Slovenia / North-West",
+      "instruction": "Before the event: \nIf you live in a flood zone, remove food, movable assets, documents, money and other valuables from lower floors and cellars.\nDuring and after the event: \nBefore leaving your home, turn off electricity and shut off gas and water pipes. Do not attempt to cross a watercourse where water reaches up to your knees. Do not attempt to cross flooded roads by car. Do not approach riverbanks. Do not consume fresh food that has been in contact with the floodwater. Do not drink water until notified that it is safe to do so, and especially do not drink well water. Do not use electric installations and appliances that have been flooded. Follow the information broadcast by competent services and bodies.",
+      "language": "en-GB",
+      "onset": "2026-12-20T00:00:00+01:00",
+      "parameter": [
+       {
+        "value": "3; orange; Severe",
+        "valueName": "awareness_level"
+       },
+       {
+        "value": "10; rain",
+        "valueName": "awareness_type"
+       }
+      ],
+      "responseType": [
+       "Shelter"
+      ],
+      "senderName": "Slovenian Environment Agency (ARSO vreme)",
+      "severity": "Severe",
+      "urgency": "Future",
+      "web": "https://meteo.arso.gov.si/met/sl/warning/"
+     }
+    ],
+    "msgType": "Update",
+    "references": "dezurni.prognostik@arso.gov.si,2.49.0.0.705.0.SI.261219100757.0071002,2026-12-19T10:07:57+01:00",
+    "scope": "Public",
+    "sender": "dezurni.prognostik@arso.gov.si",
+    "sent": "2026-12-19T10:15:43+01:00",
+    "status": "Actual"
+   },
+   "uuid": "48dd4d79-0d00-4fb6-b2a4-1189babe7cb8"
+  },
+  {
+   "alert": {
+    "identifier": "2.49.0.0.705.0.SI.261219101543.0081001",
+    "incidents": "Update",
+    "info": [
+     {
+      "area": [
+       {
+        "areaDesc": "Slovenija / jugozahod"
+       }
+      ],
+      "category": [
+       "Met"
+      ],
+      "certainty": "Likely",
+      "description": "Možne so izdatnejše padavine.  Količina padavin : od 50 do 85 mm/24h. Vodotoki lahko poplavljajo ob strugah na območju pogostih poplav. Verjetne so motnje v prometu in pri oskrbi z električno energijo in pitno vodo. Možni so zemeljski plazovi.",
+      "effective": "2026-12-19T09:55:00+01:00",
+      "event": "Dež - velika ogroženost",
+      "expires": "2026-12-20T23:59:00+01:00",
+      "headline": "Dež - velika ogroženost (Stopnja 3/4) - Slovenija / jugozahod",
+      "instruction": "Iz nižjih prostorov in kleti umaknite hrano, premičnine, dokumente, denar in druge dragocenosti. Izklopite elektriko, plin in vodovod. Ne skušajte prečkati vodnega toka. Bodite previdni pri uživanju hrane in vode. Spremljajte trend vodostaja in meteorološka ter hidrološka obvestila in opozorila ter informacije, ki jih posredujejo pristojne službe in organi.",
+      "language": "sl",
+      "onset": "2026-12-20T00:00:00+01:00",
+      "parameter": [
+       {
+        "value": "3; orange; Severe",
+        "valueName": "awareness_level"
+       },
+       {
+        "value": "10; rain",
+        "valueName": "awareness_type"
+       }
+      ],
+      "responseType": [
+       "Shelter"
+      ],
+      "senderName": "Agencija Republike Slovenije za okolje (ARSO vreme)",
+      "severity": "Severe",
+      "urgency": "Future",
+      "web": "https://meteo.arso.gov.si/met/sl/warning/"
+     },
+     {
+      "area": [
+       {
+        "areaDesc": "Slovenia / South-West"
+       }
+      ],
+      "category": [
+       "Met"
+      ],
+      "certainty": "Likely",
+      "description": "Rainfall : from 50 to 85 mm/24h. Watercourses may flood the exposed parts of agricultural areas, individual roads and parts of settlements. Debris may clog individual objects of water infrastructure and stem the water flow. Landslides are possible. Disturbances in traffic and electricity and drinking water supply are probable, as well.",
+      "effective": "2026-12-19T09:55:00+01:00",
+      "event": "Severe Rain Warning",
+      "expires": "2026-12-20T23:59:00+01:00",
+      "headline": "Severe Rain Warning (Degree 3/4) - Slovenia / South-West",
+      "instruction": "Before the event: \nIf you live in a flood zone, remove food, movable assets, documents, money and other valuables from lower floors and cellars.\nDuring and after the event: \nBefore leaving your home, turn off electricity and shut off gas and water pipes. Do not attempt to cross a watercourse where water reaches up to your knees. Do not attempt to cross flooded roads by car. Do not approach riverbanks. Do not consume fresh food that has been in contact with the floodwater. Do not drink water until notified that it is safe to do so, and especially do not drink well water. Do not use electric installations and appliances that have been flooded. Follow the information broadcast by competent services and bodies.",
+      "language": "en-GB",
+      "onset": "2026-12-20T00:00:00+01:00",
+      "parameter": [
+       {
+        "value": "3; orange; Severe",
+        "valueName": "awareness_level"
+       },
+       {
+        "value": "10; rain",
+        "valueName": "awareness_type"
+       }
+      ],
+      "responseType": [
+       "Shelter"
+      ],
+      "senderName": "Slovenian Environment Agency (ARSO vreme)",
+      "severity": "Severe",
+      "urgency": "Future",
+      "web": "https://meteo.arso.gov.si/met/sl/warning/"
+     }
+    ],
+    "msgType": "Update",
+    "references": "dezurni.prognostik@arso.gov.si,2.49.0.0.705.0.SI.261219100757.0081001,2026-12-19T10:07:57+01:00",
+    "scope": "Public",
+    "sender": "dezurni.prognostik@arso.gov.si",
+    "sent": "2026-12-19T10:15:43+01:00",
+    "status": "Actual"
+   },
+   "uuid": "2ce1a351-8057-4bbc-a77a-b44ca27cd936"
+  },
+  {
+   "alert": {
+    "identifier": "2.49.0.0.705.0.SI.261220090439.0091001",
+    "incidents": "Update",
+    "info": [
+     {
+      "area": [
+       {
+        "areaDesc": "Slovenija / osrednja"
+       }
+      ],
+      "category": [
+       "Met"
+      ],
+      "certainty": "Likely",
+      "description": "Možne so izdatnejše padavine.  Količina padavin : od 25 do 50 mm/24h. Manjše reke in vodotoki lahko narastejo in se razlijejo v manjšem obsegu.",
+      "effective": "2026-12-20T08:57:00+01:00",
+      "event": "Dež - zmerna ogroženost",
+      "expires": "2026-12-21T00:59:00+01:00",
+      "headline": "Dež - zmerna ogroženost (Stopnja 2/4) - Slovenija / osrednja",
+      "instruction": "Ljudje, ki živijo na ogroženih območjih, naj spremljajo trend vodostaja ter meteorološka in hidrološka obvestila.",
+      "language": "sl",
+      "onset": "2026-12-20T00:00:00+01:00",
+      "parameter": [
+       {
+        "value": "2; yellow; Moderate",
+        "valueName": "awareness_level"
+       },
+       {
+        "value": "10; rain",
+        "valueName": "awareness_type"
+       }
+      ],
+      "responseType": [
+       "Shelter"
+      ],
+      "senderName": "Agencija Republike Slovenije za okolje (ARSO vreme)",
+      "severity": "Moderate",
+      "urgency": "Future",
+      "web": "https://meteo.arso.gov.si/met/sl/warning/"
+     },
+     {
+      "area": [
+       {
+        "areaDesc": "Slovenia / Central"
+       }
+      ],
+      "category": [
+       "Met"
+      ],
+      "certainty": "Likely",
+      "description": "Rainfall : from 25 to 50 mm/24h. Watercourses may overflow in areas usually prone to annual floods. Debris may clog certain river culverts.",
+      "effective": "2026-12-20T08:57:00+01:00",
+      "event": "Moderate Rain Warning",
+      "expires": "2026-12-21T00:59:00+01:00",
+      "headline": "Moderate Rain Warning (Degree 2/4) - Slovenia / Central",
+      "instruction": "The population in the affected areas should follow the trend of water level and hydrological updates.",
+      "language": "en-GB",
+      "onset": "2026-12-20T00:00:00+01:00",
+      "parameter": [
+       {
+        "value": "2; yellow; Moderate",
+        "valueName": "awareness_level"
+       },
+       {
+        "value": "10; rain",
+        "valueName": "awareness_type"
+       }
+      ],
+      "responseType": [
+       "Shelter"
+      ],
+      "senderName": "Slovenian Environment Agency (ARSO vreme)",
+      "severity": "Moderate",
+      "urgency": "Future",
+      "web": "https://meteo.arso.gov.si/met/sl/warning/"
+     }
+    ],
+    "msgType": "Update",
+    "references": "dezurni.prognostik@arso.gov.si,2.49.0.0.705.0.SI.261217092211.0091001,2026-12-17T09:22:11+01:00",
+    "scope": "Public",
+    "sender": "dezurni.prognostik@arso.gov.si",
+    "sent": "2026-12-20T09:04:39+01:00",
+    "status": "Actual"
+   },
+   "uuid": "88f7dee6-5228-4863-a04c-978baedb8488"
+  },
+  {
+   "alert": {
+    "identifier": "2.49.0.0.705.0.SI.261220091117.0070901",
+    "incidents": "Update",
+    "info": [
+     {
+      "area": [
+       {
+        "areaDesc": "Slovenija / severozahod"
+       }
+      ],
+      "category": [
+       "Met"
+      ],
+      "certainty": "Likely",
+      "description": "Na posameznih, dovolj strmih pobočjih je snežna odeja samo zmerno stabilna, drugod sorazmerno stabilna. Splošna nevarnost snežnih plazov - ZNATNA  -  (po evropski 5-stopenjski lestvici nevarnosti proženja snežnih plazov) STOPNJA  :  3  °. Verjetnost proženja snežnih plazov je predvsem pri večjih dodatnih obremenitvah in  na pobočjih, ki so v Poročilu o snežnih razmerah posebej izpostavljena. Obsežnejši spontani plazovi so manj verjetni.",
+      "effective": "2026-12-20T08:57:00+01:00",
+      "event": "Snežni plazovi - zmerna ogroženost",
+      "expires": "2026-12-21T22:59:00+01:00",
+      "headline": "Snežni plazovi - zmerna ogroženost (Stopnja 2/4) - Slovenija / severozahod",
+      "instruction": "Ob upoštevanju previdnosti in poznavanju lokalno bolj izpostavljenih območij so razmere na splošno še dovolj varne. Opozorila upoštevajte predvsem na večjih strminah in na območjih, ki so v Poročilu o snežnih razmerah še posebej izpostavljena.",
+      "language": "sl",
+      "onset": "2026-12-20T19:00:00+01:00",
+      "parameter": [
+       {
+        "value": "2; yellow; Moderate",
+        "valueName": "awareness_level"
+       },
+       {
+        "value": "9; avalanches",
+        "valueName": "awareness_type"
+       }
+      ],
+      "responseType": [
+       "Shelter"
+      ],
+      "senderName": "Agencija Republike Slovenije za okolje (ARSO vreme)",
+      "severity": "Moderate",
+      "urgency": "Future",
+      "web": "https://meteo.arso.gov.si/met/sl/warning/"
+     },
+     {
+      "area": [
+       {
+        "areaDesc": "Slovenia / North-West"
+       }
+      ],
+      "category": [
+       "Met"
+      ],
+      "certainty": "Likely",
+      "description": "The snowpack is only moderately well bonded on some steep slopes, otherwise well bonded in general. Snow avalanche risk level - MEDIUM -  (according to 5 levels of the European avalanche risk table) LEVEL  :  3  °. Triggering is possible with high additional loads, particularly on the steep slopes indicated in the bulletin. Large natural avalanches not likely.",
+      "effective": "2026-12-20T08:57:00+01:00",
+      "event": "Moderate Snow Avalanches Warning",
+      "expires": "2026-12-21T22:59:00+01:00",
+      "headline": "Moderate Snow Avalanches Warning (Degree 2/4) - Slovenia / North-West",
+      "instruction": "Heightened avalanche conditions on specific terrain features. Evaluate snow and terrain carefully; identify features of concern.",
+      "language": "en-GB",
+      "onset": "2026-12-20T19:00:00+01:00",
+      "parameter": [
+       {
+        "value": "2; yellow; Moderate",
+        "valueName": "awareness_level"
+       },
+       {
+        "value": "9; avalanches",
+        "valueName": "awareness_type"
+       }
+      ],
+      "responseType": [
+       "Shelter"
+      ],
+      "senderName": "Slovenian Environment Agency (ARSO vreme)",
+      "severity": "Moderate",
+      "urgency": "Future",
+      "web": "https://meteo.arso.gov.si/met/sl/warning/"
+     }
+    ],
+    "msgType": "Update",
+    "references": "dezurni.prognostik@arso.gov.si,2.49.0.0.705.0.SI.261220090439.0070901,2026-12-20T09:04:39+01:00",
+    "scope": "Public",
+    "sender": "dezurni.prognostik@arso.gov.si",
+    "sent": "2026-12-20T09:11:17+01:00",
+    "status": "Actual"
+   },
+   "uuid": "e27dae13-dffe-42ed-966a-7b5ec4f19b0c"
+  },
+  {
+   "alert": {
+    "identifier": "2.49.0.0.705.0.SI.261220091117.0080101",
+    "incidents": "Update",
+    "info": [
+     {
+      "area": [
+       {
+        "areaDesc": "Slovenija / jugozahod"
+       }
+      ],
+      "category": [
+       "Met"
+      ],
+      "certainty": "Likely",
+      "description": "Maksimalna hitrost vetra : od 70 do 85 km/h. Veter maje drevesa in lahko že lomi veje. Ovira cestni promet določenih kategorij in lahko že nekoliko otežuje gibanje. Morje je zmerno vzvalovano (3).",
+      "effective": "2026-12-20T08:57:00+01:00",
+      "event": "Veter - zmerna ogroženost",
+      "expires": "2026-12-20T23:59:00+01:00",
+      "headline": "Veter - zmerna ogroženost (Stopnja 2/4) - Slovenija / jugozahod",
+      "instruction": "Vrata in okna naj bodo zaprta. Na prostem se ne zadržujte na potencialno nevarnih mestih. Priporočamo dodatno previdnost v prometu. Priporočamo previdnost na morju.",
+      "language": "sl",
+      "onset": "2026-12-20T21:00:00+01:00",
+      "parameter": [
+       {
+        "value": "2; yellow; Moderate",
+        "valueName": "awareness_level"
+       },
+       {
+        "value": "1; wind",
+        "valueName": "awareness_type"
+       }
+      ],
+      "responseType": [
+       "Shelter"
+      ],
+      "senderName": "Agencija Republike Slovenije za okolje (ARSO vreme)",
+      "severity": "Moderate",
+      "urgency": "Future",
+      "web": "https://meteo.arso.gov.si/met/sl/warning/"
+     },
+     {
+      "area": [
+       {
+        "areaDesc": "Slovenia / South-West"
+       }
+      ],
+      "category": [
+       "Met"
+      ],
+      "certainty": "Likely",
+      "description": "Maximum wind speed : from 70 to 85 km/h. Wind sways trees and may break branches. It impedes road traffic of certain categories and may hinder movement to some extent. The sea is fairly rough (3).",
+      "effective": "2026-12-20T08:57:00+01:00",
+      "event": "Moderate Wind Warning",
+      "expires": "2026-12-20T23:59:00+01:00",
+      "headline": "Moderate Wind Warning (Degree 2/4) - Slovenia / South-West",
+      "instruction": "Before the event:\nClose all windows and doors. Stow or fasten anything that could be carried away by the wind. Check the situation of vessels in berths.\n\nDuring the event:\nDoors and windows should be kept closed. When moving in the open, pay attention to possible falling objects. Stop all work at heights. Do not repair damage during the event. We recommend additional caution in traffic, especially in crosswinds and in exposed areas (e.g. bridges, cuttings). Caution is recommended in water sports. Less skilled sailors should not sail out. Swimmers should stay close to the shore.",
+      "language": "en-GB",
+      "onset": "2026-12-20T21:00:00+01:00",
+      "parameter": [
+       {
+        "value": "2; yellow; Moderate",
+        "valueName": "awareness_level"
+       },
+       {
+        "value": "1; wind",
+        "valueName": "awareness_type"
+       }
+      ],
+      "responseType": [
+       "Shelter"
+      ],
+      "senderName": "Slovenian Environment Agency (ARSO vreme)",
+      "severity": "Moderate",
+      "urgency": "Future",
+      "web": "https://meteo.arso.gov.si/met/sl/warning/"
+     }
+    ],
+    "msgType": "Update",
+    "references": "dezurni.prognostik@arso.gov.si,2.49.0.0.705.0.SI.261220090439.0080101,2026-12-20T09:04:39+01:00",
+    "scope": "Public",
+    "sender": "dezurni.prognostik@arso.gov.si",
+    "sent": "2026-12-20T09:11:17+01:00",
+    "status": "Actual"
+   },
+   "uuid": "4874f910-5dad-4e50-b0c0-657b5ac1772b"
+  },
+  {
+   "alert": {
+    "identifier": "2.49.0.0.705.0.SI.261220091117.8010101",
+    "incidents": "Update",
+    "info": [
+     {
+      "area": [
+       {
+        "areaDesc": "Slovenija / morje"
+       }
+      ],
+      "category": [
+       "Met"
+      ],
+      "certainty": "Likely",
+      "description": "Maksimalna hitrost vetra : od 70 do 85 km/h. Razburkano morje, veter občasno nosi peno. Pršenje se povečuje. Morje je zmerno vzvalovano (3).",
+      "effective": "2026-12-20T08:57:00+01:00",
+      "event": "Veter - zmerna ogroženost",
+      "expires": "2026-12-20T23:59:00+01:00",
+      "headline": "Veter - zmerna ogroženost (Stopnja 2/4) - Slovenija / morje",
+      "instruction": "Priporočamo previdnost na morju. Pripravite potrebne postopke in opremo za primer hitrega poslabšanja. Preverite stanje privezov plovil.",
+      "language": "sl",
+      "onset": "2026-12-20T21:00:00+01:00",
+      "parameter": [
+       {
+        "value": "2; yellow; Moderate",
+        "valueName": "awareness_level"
+       },
+       {
+        "value": "1; wind",
+        "valueName": "awareness_type"
+       }
+      ],
+      "responseType": [
+       "Shelter"
+      ],
+      "senderName": "Agencija Republike Slovenije za okolje (ARSO vreme)",
+      "severity": "Moderate",
+      "urgency": "Future",
+      "web": "https://meteo.arso.gov.si/met/sl/warning/"
+     },
+     {
+      "area": [
+       {
+        "areaDesc": "Slovenia / Sea",
+        "polygon": [
+         "45.595,13.719 45.599,13.712 45.631,13.629 45.566,13.385 45.539,13.452 45.512,13.524 45.512,13.524 45.478,13.586 45.499,13.584 45.506,13.597 45.514,13.574 45.529,13.565 45.526,13.595 45.539,13.616 45.532,13.643 45.546,13.679 45.544,13.719 45.595,13.719"
+        ]
+       }
+      ],
+      "category": [
+       "Met"
+      ],
+      "certainty": "Likely",
+      "description": "Maximum wind speed : from 70 to 85 km/h. Sea heaps up and white foam from breaking waves begins to be blown in streaks along the direction of the wind. The sea is fairly rough (3).",
+      "effective": "2026-12-20T08:57:00+01:00",
+      "event": "Moderate Wind Warning",
+      "expires": "2026-12-20T23:59:00+01:00",
+      "headline": "Moderate Wind Warning (Degree 2/4) - Slovenia / Sea",
+      "instruction": "Before the event:\nCaution at sea is recommended. Prepare necessary procedures and equipment in case of rapid deterioration of weather. Check the situation of vessels in berths.\n\nDuring the event:\nLess skilled sailors should not go out to sea. Swimmers should stay close to the shore. We recommend caution when practicing water sports.",
+      "language": "en-GB",
+      "onset": "2026-12-20T21:00:00+01:00",
+      "parameter": [
+       {
+        "value": "2; yellow; Moderate",
+        "valueName": "awareness_level"
+       },
+       {
+        "value": "1; wind",
+        "valueName": "awareness_type"
+       }
+      ],
+      "responseType": [
+       "Shelter"
+      ],
+      "senderName": "Slovenian Environment Agency (ARSO vreme)",
+      "severity": "Moderate",
+      "urgency": "Future",
+      "web": "https://meteo.arso.gov.si/met/sl/warning/"
+     }
+    ],
+    "msgType": "Update",
+    "references": "dezurni.prognostik@arso.gov.si,2.49.0.0.705.0.SI.261220090439.8010101,2026-12-20T09:04:39+01:00",
+    "scope": "Public",
+    "sender": "dezurni.prognostik@arso.gov.si",
+    "sent": "2026-12-20T09:11:17+01:00",
+    "status": "Actual"
+   },
+   "uuid": "2254bd19-1b50-4693-b8ca-fda60596823d"
+  },
+  {
+   "alert": {
+    "identifier": "2.49.0.0.705.0.SI.261220091117.0101001",
+    "incidents": "Update",
+    "info": [
+     {
+      "area": [
+       {
+        "areaDesc": "Slovenija / jugovzhod"
+       }
+      ],
+      "category": [
+       "Met"
+      ],
+      "certainty": "Likely",
+      "description": "Možne so izdatnejše padavine.  Količina padavin : od 25 do 50 mm/24h. Manjše reke in vodotoki lahko narastejo in se razlijejo v manjšem obsegu.",
+      "effective": "2026-12-20T08:57:00+01:00",
+      "event": "Dež - zmerna ogroženost",
+      "expires": "2026-12-21T01:59:00+01:00",
+      "headline": "Dež - zmerna ogroženost (Stopnja 2/4) - Slovenija / jugovzhod",
+      "instruction": "Ljudje, ki živijo na ogroženih območjih, naj spremljajo trend vodostaja ter meteorološka in hidrološka obvestila.",
+      "language": "sl",
+      "onset": "2026-12-20T11:00:00+01:00",
+      "parameter": [
+       {
+        "value": "2; yellow; Moderate",
+        "valueName": "awareness_level"
+       },
+       {
+        "value": "10; rain",
+        "valueName": "awareness_type"
+       }
+      ],
+      "responseType": [
+       "Shelter"
+      ],
+      "senderName": "Agencija Republike Slovenije za okolje (ARSO vreme)",
+      "severity": "Moderate",
+      "urgency": "Future",
+      "web": "https://meteo.arso.gov.si/met/sl/warning/"
+     },
+     {
+      "area": [
+       {
+        "areaDesc": "Slovenia / South-East"
+       }
+      ],
+      "category": [
+       "Met"
+      ],
+      "certainty": "Likely",
+      "description": "Rainfall : from 25 to 50 mm/24h. Watercourses may overflow in areas usually prone to annual floods. Debris may clog certain river culverts.",
+      "effective": "2026-12-20T08:57:00+01:00",
+      "event": "Moderate Rain Warning",
+      "expires": "2026-12-21T01:59:00+01:00",
+      "headline": "Moderate Rain Warning (Degree 2/4) - Slovenia / South-East",
+      "instruction": "The population in the affected areas should follow the trend of water level and hydrological updates.",
+      "language": "en-GB",
+      "onset": "2026-12-20T11:00:00+01:00",
+      "parameter": [
+       {
+        "value": "2; yellow; Moderate",
+        "valueName": "awareness_level"
+       },
+       {
+        "value": "10; rain",
+        "valueName": "awareness_type"
+       }
+      ],
+      "responseType": [
+       "Shelter"
+      ],
+      "senderName": "Slovenian Environment Agency (ARSO vreme)",
+      "severity": "Moderate",
+      "urgency": "Future",
+      "web": "https://meteo.arso.gov.si/met/sl/warning/"
+     }
+    ],
+    "msgType": "Update",
+    "references": "dezurni.prognostik@arso.gov.si,2.49.0.0.705.0.SI.261220090439.0101001,2026-12-20T09:04:39+01:00",
+    "scope": "Public",
+    "sender": "dezurni.prognostik@arso.gov.si",
+    "sent": "2026-12-20T09:11:17+01:00",
+    "status": "Actual"
+   },
+   "uuid": "c50749b7-3bc7-402c-a8f6-749fd3135aed"
+  },
+  {
+   "alert": {
+    "code": [
+     "MCP:v2.0"
+    ],
+    "identifier": "2.49.0.0.705.2.SI.20261220182045.flood_4_20261220180001",
+    "incidents": "Alert",
+    "info": [
+     {
+      "area": [
+       {
+        "areaDesc": "Zgornja Drava",
+        "polygon": [
+         "46.623,15.515 46.62,15.488 46.612,15.475 46.642,15.45 46.64,15.439 46.655,15.42 46.651,15.341 46.652,15.293 46.644,15.277 46.639,15.236 46.646,15.197 46.656,15.183 46.66,15.145 46.654,15.125 46.66,15.11 46.645,15.082 46.652,15.044 46.641,15.016 46.601,14.98 46.628,14.967 46.633,14.956 46.615,14.931 46.603,14.923 46.613,14.887 46.603,14.866 46.563,14.835 46.543,14.823 46.509,14.819 46.499,14.784 46.504,14.759 46.468,14.683 46.451,14.675 46.45,14.721 46.442,14.737 46.419,14.753 46.431,14.767 46.421,14.811 46.424,14.828 46.418,14.845 46.42,14.895 46.433,14.912 46.427,14.938 46.44,14.963 46.458,14.953 46.46,14.983 46.45,14.999 46.453,15.022 46.446,15.054 46.427,15.115 46.43,15.138 46.422,15.159 46.427,15.175 46.441,15.182 46.438,15.231 46.449,15.257 46.444,15.274 46.448,15.316 46.456,15.342 46.473,15.344 46.493,15.378 46.478,15.397 46.461,15.395 46.456,15.421 46.442,15.424 46.442,15.442 46.463,15.452 46.478,15.467 46.498,15.498 46.495,15.53 46.507,15.555 46.512,15.565 46.546,15.574 46.571,15.611 46.604,15.605 46.613,15.589 46.626,15.585 46.62,15.545 46.623,15.515"
+        ]
+       }
+      ],
+      "category": [
+       "Met"
+      ],
+      "certainty": "Likely",
+      "effective": "2026-12-20T18:20:45+01:00",
+      "event": "Moderate flood",
+      "expires": "2026-12-21T06:00:00+01:00",
+      "headline": "Moderate flood (Stopnja 2/4) - Slovenia / Zgornja Drava",
+      "language": "en-GB",
+      "onset": "2026-12-20T18:00:01+01:00",
+      "parameter": [
+       {
+        "value": "2; yellow; Moderate",
+        "valueName": "awareness_level"
+       },
+       {
+        "value": "12; flooding",
+        "valueName": "awareness_type"
+       }
+      ],
+      "responseType": [
+       "Monitor"
+      ],
+      "senderName": "Agencija Republike Slovenije za okolje (ARSO vode)",
+      "severity": "Moderate",
+      "urgency": "Immediate",
+      "web": "http://www.arso.gov.si/vode/napovedi/"
+     }
+    ],
+    "msgType": "Alert",
+    "scope": "Public",
+    "sender": "hidroprognoza.arso@gov.si",
+    "sent": "2026-12-20T18:20:45+01:00",
+    "status": "Actual"
+   },
+   "uuid": "b3cecbac-234c-4bb9-bf1f-313623b930e9"
+  },
+  {
+   "alert": {
+    "code": [
+     "MCP:v2.0"
+    ],
+    "identifier": "2.49.0.0.705.2.SI.20261220182045.flood_7_20261220180001",
+    "incidents": "Update",
+    "info": [
+     {
+      "area": [
+       {
+        "areaDesc": "Zgornja Sava",
+        "polygon": [
+         "46.372,14.565 46.412,14.54 46.425,14.509 46.413,14.492 46.422,14.465 46.423,14.443 46.443,14.435 46.445,14.402 46.439,14.382 46.437,14.344 46.431,14.308 46.443,14.283 46.433,14.243 46.442,14.222 46.442,14.192 46.434,14.159 46.451,14.135 46.472,14.124 46.485,14.094 46.493,14.041 46.481,14.006 46.511,13.943 46.521,13.912 46.523,13.882 46.514,13.858 46.517,13.829 46.507,13.815 46.506,13.794 46.518,13.754 46.522,13.714 46.506,13.716 46.501,13.704 46.484,13.703 46.468,13.694 46.457,13.699 46.437,13.684 46.42,13.684 46.43,13.719 46.439,13.734 46.424,13.758 46.425,13.77 46.41,13.811 46.388,13.815 46.381,13.827 46.364,13.823 46.36,13.795 46.347,13.777 46.332,13.741 46.314,13.747 46.296,13.725 46.284,13.731 46.261,13.766 46.238,13.813 46.239,13.834 46.229,13.857 46.225,13.892 46.23,13.902 46.233,13.966 46.237,13.993 46.252,14.015 46.253,14.032 46.242,14.054 46.238,14.093 46.271,14.097 46.272,14.099 46.284,14.119 46.275,14.155 46.28,14.166 46.27,14.188 46.256,14.184 46.24,14.226 46.242,14.252 46.234,14.284 46.243,14.303 46.233,14.356 46.204,14.394 46.186,14.386 46.171,14.393 46.162,14.407 46.147,14.405 46.139,14.417 46.149,14.417 46.162,14.441 46.175,14.43 46.191,14.431 46.22,14.467 46.267,14.454 46.283,14.465 46.293,14.511 46.295,14.518 46.3,14.537 46.319,14.554 46.331,14.537 46.341,14.547 46.362,14.541 46.368,14.565 46.372,14.565"
+        ]
+       }
+      ],
+      "category": [
+       "Met"
+      ],
+      "certainty": "Likely",
+      "effective": "2026-12-20T18:20:45+01:00",
+      "event": "Severe flood",
+      "expires": "2026-12-21T00:00:00+01:00",
+      "headline": "Severe flood (Stopnja 3/4) - Slovenia / Zgornja Sava",
+      "language": "en-GB",
+      "onset": "2026-12-20T18:00:01+01:00",
+      "parameter": [
+       {
+        "value": "3; orange; Severe",
+        "valueName": "awareness_level"
+       },
+       {
+        "value": "12; flooding",
+        "valueName": "awareness_type"
+       }
+      ],
+      "responseType": [
+       "Prepare"
+      ],
+      "senderName": "Agencija Republike Slovenije za okolje (ARSO vode)",
+      "severity": "Severe",
+      "urgency": "Immediate",
+      "web": "http://www.arso.gov.si/vode/napovedi/"
+     }
+    ],
+    "msgType": "Update",
+    "references": "hidroprognoza.arso@gov.si,2.49.0.0.705.2.SI.20261220090327.flood_7_20261221000001,2026-12-20T09:03:27+01:00",
+    "scope": "Public",
+    "sender": "hidroprognoza.arso@gov.si",
+    "sent": "2026-12-20T18:20:45+01:00",
+    "status": "Actual"
+   },
+   "uuid": "a9c6c9e4-db9e-44d2-a7e3-feb5be16ede6"
+  },
+  {
+   "alert": {
+    "code": [
+     "MCP:v2.0"
+    ],
+    "identifier": "2.49.0.0.705.2.SI.20261220182045.flood_8_20261220180001",
+    "incidents": "Update",
+    "info": [
+     {
+      "area": [
+       {
+        "areaDesc": "Srednja Sava",
+        "polygon": [
+         "46.084,15.172 46.11,15.167 46.115,15.153 46.136,15.139 46.149,15.143 46.163,15.11 46.188,15.107 46.184,15.074 46.193,15.039 46.183,15.016 46.191,15.002 46.194,14.975 46.186,14.944 46.188,14.874 46.178,14.871 46.17,14.846 46.171,14.807 46.164,14.795 46.156,14.835 46.149,14.845 46.121,14.83 46.119,14.799 46.123,14.783 46.109,14.737 46.113,14.689 46.12,14.672 46.117,14.654 46.103,14.652 46.106,14.615 46.093,14.62 46.095,14.594 46.103,14.572 46.113,14.565 46.116,14.54 46.128,14.521 46.144,14.514 46.139,14.475 46.156,14.464 46.192,14.458 46.191,14.431 46.175,14.43 46.162,14.441 46.149,14.417 46.139,14.417 46.116,14.365 46.098,14.373 46.089,14.39 46.085,14.42 46.102,14.432 46.118,14.426 46.112,14.495 46.1,14.516 46.085,14.525 46.077,14.555 46.081,14.568 46.075,14.64 46.054,14.642 46.043,14.662 46.05,14.707 46.035,14.726 46.013,14.741 46.005,14.735 45.998,14.761 46.006,14.787 45.997,14.806 45.997,14.837 46.008,14.844 46.015,14.872 46.007,14.928 46.017,14.953 46.041,14.964 46.049,14.955 46.075,14.978 46.071,14.993 46.07,15.044 46.09,15.085 46.078,15.13 46.084,15.172"
+        ]
+       }
+      ],
+      "category": [
+       "Met"
+      ],
+      "certainty": "Likely",
+      "effective": "2026-12-20T18:20:45+01:00",
+      "event": "Moderate flood",
+      "expires": "2026-12-21T06:00:00+01:00",
+      "headline": "Moderate flood (Stopnja 2/4) - Slovenia / Srednja Sava",
+      "language": "en-GB",
+      "onset": "2026-12-20T18:00:01+01:00",
+      "parameter": [
+       {
+        "value": "2; yellow; Moderate",
+        "valueName": "awareness_level"
+       },
+       {
+        "value": "12; flooding",
+        "valueName": "awareness_type"
+       }
+      ],
+      "responseType": [
+       "Monitor"
+      ],
+      "senderName": "Agencija Republike Slovenije za okolje (ARSO vode)",
+      "severity": "Moderate",
+      "urgency": "Immediate",
+      "web": "http://www.arso.gov.si/vode/napovedi/"
+     }
+    ],
+    "msgType": "Update",
+    "references": "hidroprognoza.arso@gov.si,2.49.0.0.705.2.SI.20261220090327.flood_8_20261221000001,2026-12-20T09:03:27+01:00",
+    "scope": "Public",
+    "sender": "hidroprognoza.arso@gov.si",
+    "sent": "2026-12-20T18:20:45+01:00",
+    "status": "Actual"
+   },
+   "uuid": "eb18cd55-376e-4499-ae48-78f890b4d91d"
+  },
+  {
+   "alert": {
+    "code": [
+     "MCP:v2.0"
+    ],
+    "identifier": "2.49.0.0.705.2.SI.20261220182045.flood_19_20261220180001",
+    "incidents": "Alert",
+    "info": [
+     {
+      "area": [
+       {
+        "areaDesc": "Zgornja Soča",
+        "polygon": [
+         "46.437,13.684 46.439,13.655 46.446,13.646 46.436,13.592 46.425,13.579 46.398,13.566 46.388,13.527 46.371,13.498 46.361,13.468 46.363,13.448 46.354,13.437 46.335,13.449 46.322,13.439 46.315,13.416 46.3,13.403 46.298,13.376 46.283,13.392 46.253,13.398 46.235,13.423 46.212,13.411 46.213,13.446 46.225,13.444 46.224,13.484 46.216,13.503 46.212,13.545 46.204,13.562 46.186,13.565 46.185,13.578 46.192,13.633 46.186,13.659 46.172,13.673 46.167,13.698 46.172,13.712 46.152,13.74 46.156,13.761 46.195,13.793 46.201,13.779 46.214,13.784 46.238,13.813 46.261,13.766 46.284,13.731 46.296,13.725 46.314,13.747 46.332,13.741 46.347,13.777 46.36,13.795 46.364,13.823 46.381,13.827 46.388,13.815 46.41,13.811 46.425,13.77 46.424,13.758 46.439,13.734 46.43,13.719 46.42,13.684 46.437,13.684"
+        ]
+       }
+      ],
+      "category": [
+       "Met"
+      ],
+      "certainty": "Likely",
+      "effective": "2026-12-20T18:20:45+01:00",
+      "event": "Severe flood",
+      "expires": "2026-12-21T00:00:00+01:00",
+      "headline": "Severe flood (Stopnja 3/4) - Slovenia / Zgornja Soča",
+      "language": "en-GB",
+      "onset": "2026-12-20T18:00:01+01:00",
+      "parameter": [
+       {
+        "value": "3; orange; Severe",
+        "valueName": "awareness_level"
+       },
+       {
+        "value": "12; flooding",
+        "valueName": "awareness_type"
+       }
+      ],
+      "responseType": [
+       "Prepare"
+      ],
+      "senderName": "Agencija Republike Slovenije za okolje (ARSO vode)",
+      "severity": "Severe",
+      "urgency": "Immediate",
+      "web": "http://www.arso.gov.si/vode/napovedi/"
+     }
+    ],
+    "msgType": "Alert",
+    "scope": "Public",
+    "sender": "hidroprognoza.arso@gov.si",
+    "sent": "2026-12-20T18:20:45+01:00",
+    "status": "Actual"
+   },
+   "uuid": "a2da48ce-cb3b-408f-b806-681d5c28be52"
+  },
+  {
+   "alert": {
+    "code": [
+     "MCP:v2.0"
+    ],
+    "identifier": "2.49.0.0.705.2.SI.20261220182045.flood_21_20261220180001",
+    "incidents": "Alert",
+    "info": [
+     {
+      "area": [
+       {
+        "areaDesc": "Srednja Soča",
+        "polygon": [
+         "46.152,13.74 46.172,13.712 46.167,13.698 46.172,13.673 46.161,13.654 46.14,13.646 46.124,13.624 46.062,13.515 46.048,13.496 46.034,13.508 46.015,13.495 46.011,13.48 45.98,13.502 45.967,13.528 45.969,13.569 45.983,13.577 45.99,13.593 45.983,13.643 45.95,13.633 45.943,13.661 45.949,13.674 45.976,13.678 45.954,13.77 45.935,13.794 45.925,13.854 45.942,13.867 45.964,13.912 45.973,13.893 45.978,13.865 45.995,13.851 46.003,13.825 46.027,13.8 46.043,13.803 46.03,13.771 46.042,13.748 46.058,13.745 46.077,13.77 46.113,13.783 46.136,13.752 46.152,13.74"
+        ]
+       }
+      ],
+      "category": [
+       "Met"
+      ],
+      "certainty": "Likely",
+      "effective": "2026-12-20T18:20:45+01:00",
+      "event": "Moderate flood",
+      "expires": "2026-12-21T00:00:00+01:00",
+      "headline": "Moderate flood (Stopnja 2/4) - Slovenia / Srednja Soča",
+      "language": "en-GB",
+      "onset": "2026-12-20T18:00:01+01:00",
+      "parameter": [
+       {
+        "value": "2; yellow; Moderate",
+        "valueName": "awareness_level"
+       },
+       {
+        "value": "12; flooding",
+        "valueName": "awareness_type"
+       }
+      ],
+      "responseType": [
+       "Monitor"
+      ],
+      "senderName": "Agencija Republike Slovenije za okolje (ARSO vode)",
+      "severity": "Moderate",
+      "urgency": "Immediate",
+      "web": "http://www.arso.gov.si/vode/napovedi/"
+     }
+    ],
+    "msgType": "Alert",
+    "scope": "Public",
+    "sender": "hidroprognoza.arso@gov.si",
+    "sent": "2026-12-20T18:20:45+01:00",
+    "status": "Actual"
+   },
+   "uuid": "d5237345-655f-4a22-9998-d7870d22aa27"
+  },
+  {
+   "alert": {
+    "code": [
+     "MCP:v2.0"
+    ],
+    "identifier": "2.49.0.0.705.2.SI.20261220182045.flood_23_20261220180001",
+    "incidents": "Alert",
+    "info": [
+     {
+      "area": [
+       {
+        "areaDesc": "Reka",
+        "polygon": [
+         "45.567,14.499 45.585,14.463 45.603,14.385 45.595,14.342 45.61,14.322 45.635,14.301 45.635,14.272 45.62,14.241 45.625,14.221 45.649,14.207 45.673,14.186 45.698,14.15 45.727,14.137 45.737,14.141 45.749,14.119 45.748,14.104 45.731,14.093 45.749,14.057 45.727,14.059 45.715,14.048 45.715,14.045 45.713,14.013 45.718,14.001 45.743,14.0 45.744,13.985 45.735,13.966 45.703,13.972 45.679,13.951 45.66,13.958 45.636,13.946 45.624,14.002 45.613,14.027 45.584,14.046 45.589,14.082 45.595,14.088 45.578,14.133 45.547,14.136 45.526,14.157 45.536,14.181 45.531,14.193 45.516,14.197 45.517,14.211 45.505,14.231 45.505,14.245 45.483,14.265 45.49,14.286 45.473,14.32 45.485,14.35 45.484,14.363 45.494,14.394 45.51,14.416 45.509,14.436 45.549,14.5 45.567,14.499"
+        ]
+       }
+      ],
+      "category": [
+       "Met"
+      ],
+      "certainty": "Likely",
+      "effective": "2026-12-20T18:20:45+01:00",
+      "event": "Moderate flood",
+      "expires": "2026-12-21T00:00:00+01:00",
+      "headline": "Moderate flood (Stopnja 2/4) - Slovenia / Reka",
+      "language": "en-GB",
+      "onset": "2026-12-20T18:00:01+01:00",
+      "parameter": [
+       {
+        "value": "2; yellow; Moderate",
+        "valueName": "awareness_level"
+       },
+       {
+        "value": "12; flooding",
+        "valueName": "awareness_type"
+       }
+      ],
+      "responseType": [
+       "Monitor"
+      ],
+      "senderName": "Agencija Republike Slovenije za okolje (ARSO vode)",
+      "severity": "Moderate",
+      "urgency": "Immediate",
+      "web": "http://www.arso.gov.si/vode/napovedi/"
+     }
+    ],
+    "msgType": "Alert",
+    "scope": "Public",
+    "sender": "hidroprognoza.arso@gov.si",
+    "sent": "2026-12-20T18:20:45+01:00",
+    "status": "Actual"
+   },
+   "uuid": "316ee557-6364-4cee-8159-32521196975e"
+  },
+  {
+   "alert": {
+    "code": [
+     "MCP:v2.0"
+    ],
+    "identifier": "2.49.0.0.705.2.SI.20261220225218.flood_4_20261220210001",
+    "incidents": "Alert",
+    "info": [
+     {
+      "area": [
+       {
+        "areaDesc": "Zgornja Drava",
+        "polygon": [
+         "46.623,15.515 46.62,15.488 46.612,15.475 46.642,15.45 46.64,15.439 46.655,15.42 46.651,15.341 46.652,15.293 46.644,15.277 46.639,15.236 46.646,15.197 46.656,15.183 46.66,15.145 46.654,15.125 46.66,15.11 46.645,15.082 46.652,15.044 46.641,15.016 46.601,14.98 46.628,14.967 46.633,14.956 46.615,14.931 46.603,14.923 46.613,14.887 46.603,14.866 46.563,14.835 46.543,14.823 46.509,14.819 46.499,14.784 46.504,14.759 46.468,14.683 46.451,14.675 46.45,14.721 46.442,14.737 46.419,14.753 46.431,14.767 46.421,14.811 46.424,14.828 46.418,14.845 46.42,14.895 46.433,14.912 46.427,14.938 46.44,14.963 46.458,14.953 46.46,14.983 46.45,14.999 46.453,15.022 46.446,15.054 46.427,15.115 46.43,15.138 46.422,15.159 46.427,15.175 46.441,15.182 46.438,15.231 46.449,15.257 46.444,15.274 46.448,15.316 46.456,15.342 46.473,15.344 46.493,15.378 46.478,15.397 46.461,15.395 46.456,15.421 46.442,15.424 46.442,15.442 46.463,15.452 46.478,15.467 46.498,15.498 46.495,15.53 46.507,15.555 46.512,15.565 46.546,15.574 46.571,15.611 46.604,15.605 46.613,15.589 46.626,15.585 46.62,15.545 46.623,15.515"
+        ]
+       }
+      ],
+      "category": [
+       "Met"
+      ],
+      "certainty": "Likely",
+      "effective": "2026-12-20T22:52:18+01:00",
+      "event": "Moderate flood",
+      "expires": "2026-12-21T06:00:00+01:00",
+      "headline": "Moderate flood (Stopnja 2/4) - Slovenia / Zgornja Drava",
+      "language": "en-GB",
+      "onset": "2026-12-20T21:00:01+01:00",
+      "parameter": [
+       {
+        "value": "2; yellow; Moderate",
+        "valueName": "awareness_level"
+       },
+       {
+        "value": "12; flooding",
+        "valueName": "awareness_type"
+       }
+      ],
+      "responseType": [
+       "Monitor"
+      ],
+      "senderName": "Agencija Republike Slovenije za okolje (ARSO vode)",
+      "severity": "Moderate",
+      "urgency": "Immediate",
+      "web": "http://www.arso.gov.si/vode/napovedi/"
+     }
+    ],
+    "msgType": "Alert",
+    "scope": "Public",
+    "sender": "hidroprognoza.arso@gov.si",
+    "sent": "2026-12-20T22:52:18+01:00",
+    "status": "Actual"
+   },
+   "uuid": "20a4e59f-4798-49c3-9219-10f5795ef1d2"
+  },
+  {
+   "alert": {
+    "code": [
+     "MCP:v2.0"
+    ],
+    "identifier": "2.49.0.0.705.2.SI.20261220225218.flood_7_20261220210001",
+    "incidents": "Update",
+    "info": [
+     {
+      "area": [
+       {
+        "areaDesc": "Zgornja Sava",
+        "polygon": [
+         "46.372,14.565 46.412,14.54 46.425,14.509 46.413,14.492 46.422,14.465 46.423,14.443 46.443,14.435 46.445,14.402 46.439,14.382 46.437,14.344 46.431,14.308 46.443,14.283 46.433,14.243 46.442,14.222 46.442,14.192 46.434,14.159 46.451,14.135 46.472,14.124 46.485,14.094 46.493,14.041 46.481,14.006 46.511,13.943 46.521,13.912 46.523,13.882 46.514,13.858 46.517,13.829 46.507,13.815 46.506,13.794 46.518,13.754 46.522,13.714 46.506,13.716 46.501,13.704 46.484,13.703 46.468,13.694 46.457,13.699 46.437,13.684 46.42,13.684 46.43,13.719 46.439,13.734 46.424,13.758 46.425,13.77 46.41,13.811 46.388,13.815 46.381,13.827 46.364,13.823 46.36,13.795 46.347,13.777 46.332,13.741 46.314,13.747 46.296,13.725 46.284,13.731 46.261,13.766 46.238,13.813 46.239,13.834 46.229,13.857 46.225,13.892 46.23,13.902 46.233,13.966 46.237,13.993 46.252,14.015 46.253,14.032 46.242,14.054 46.238,14.093 46.271,14.097 46.272,14.099 46.284,14.119 46.275,14.155 46.28,14.166 46.27,14.188 46.256,14.184 46.24,14.226 46.242,14.252 46.234,14.284 46.243,14.303 46.233,14.356 46.204,14.394 46.186,14.386 46.171,14.393 46.162,14.407 46.147,14.405 46.139,14.417 46.149,14.417 46.162,14.441 46.175,14.43 46.191,14.431 46.22,14.467 46.267,14.454 46.283,14.465 46.293,14.511 46.295,14.518 46.3,14.537 46.319,14.554 46.331,14.537 46.341,14.547 46.362,14.541 46.368,14.565 46.372,14.565"
+        ]
+       }
+      ],
+      "category": [
+       "Met"
+      ],
+      "certainty": "Likely",
+      "effective": "2026-12-20T22:52:18+01:00",
+      "event": "Severe flood",
+      "expires": "2026-12-21T06:00:00+01:00",
+      "headline": "Severe flood (Stopnja 3/4) - Slovenia / Zgornja Sava",
+      "language": "en-GB",
+      "onset": "2026-12-20T21:00:01+01:00",
+      "parameter": [
+       {
+        "value": "3; orange; Severe",
+        "valueName": "awareness_level"
+       },
+       {
+        "value": "12; flooding",
+        "valueName": "awareness_type"
+       }
+      ],
+      "responseType": [
+       "Prepare"
+      ],
+      "senderName": "Agencija Republike Slovenije za okolje (ARSO vode)",
+      "severity": "Severe",
+      "urgency": "Immediate",
+      "web": "http://www.arso.gov.si/vode/napovedi/"
+     }
+    ],
+    "msgType": "Update",
+    "references": "hidroprognoza.arso@gov.si,2.49.0.0.705.2.SI.20261220182045.flood_7_20261221000001,2026-12-20T18:20:45+01:00",
+    "scope": "Public",
+    "sender": "hidroprognoza.arso@gov.si",
+    "sent": "2026-12-20T22:52:18+01:00",
+    "status": "Actual"
+   },
+   "uuid": "b28dc8a3-66cb-4a9d-8044-feaee3947214"
+  },
+  {
+   "alert": {
+    "code": [
+     "MCP:v2.0"
+    ],
+    "identifier": "2.49.0.0.705.2.SI.20261220225218.flood_5_20261221000001",
+    "incidents": "Alert",
+    "info": [
+     {
+      "area": [
+       {
+        "areaDesc": "Spodnja Drava",
+        "polygon": [
+         "46.404,16.135 46.396,16.107 46.396,16.077 46.423,15.974 46.445,15.936 46.437,15.911 46.472,15.891 46.492,15.889 46.514,15.826 46.53,15.815 46.522,15.785 46.548,15.748 46.56,15.722 46.584,15.694 46.581,15.687 46.605,15.615 46.604,15.605 46.571,15.611 46.546,15.574 46.512,15.565 46.507,15.555 46.475,15.591 46.474,15.604 46.458,15.639 46.46,15.667 46.453,15.683 46.41,15.7 46.402,15.748 46.405,15.788 46.42,15.845 46.416,15.866 46.396,15.895 46.375,15.92 46.369,15.943 46.356,15.886 46.344,15.88 46.316,15.898 46.31,15.884 46.294,15.883 46.288,15.899 46.286,15.915 46.297,15.964 46.312,15.977 46.307,16.002 46.314,16.022 46.337,16.036 46.335,16.053 46.347,16.078 46.365,16.072 46.38,16.052 46.394,16.058 46.389,16.089 46.404,16.135"
+        ]
+       }
+      ],
+      "category": [
+       "Met"
+      ],
+      "certainty": "Likely",
+      "effective": "2026-12-20T22:52:18+01:00",
+      "event": "Moderate flood",
+      "expires": "2026-12-21T06:00:00+01:00",
+      "headline": "Moderate flood (Stopnja 2/4) - Slovenia / Spodnja Drava",
+      "language": "en-GB",
+      "onset": "2026-12-21T00:00:01+01:00",
+      "parameter": [
+       {
+        "value": "2; yellow; Moderate",
+        "valueName": "awareness_level"
+       },
+       {
+        "value": "12; flooding",
+        "valueName": "awareness_type"
+       }
+      ],
+      "responseType": [
+       "Monitor"
+      ],
+      "senderName": "Agencija Republike Slovenije za okolje (ARSO vode)",
+      "severity": "Moderate",
+      "urgency": "Immediate",
+      "web": "http://www.arso.gov.si/vode/napovedi/"
+     }
+    ],
+    "msgType": "Alert",
+    "scope": "Public",
+    "sender": "hidroprognoza.arso@gov.si",
+    "sent": "2026-12-20T22:52:18+01:00",
+    "status": "Actual"
+   },
+   "uuid": "c84214c6-3f24-4fc0-bdfc-c74a73392253"
+  },
+  {
+   "alert": {
+    "code": [
+     "MCP:v2.0"
+    ],
+    "identifier": "2.49.0.0.705.2.SI.20261220225218.flood_19_20261220210001",
+    "incidents": "Alert",
+    "info": [
+     {
+      "area": [
+       {
+        "areaDesc": "Zgornja Soča",
+        "polygon": [
+         "46.437,13.684 46.439,13.655 46.446,13.646 46.436,13.592 46.425,13.579 46.398,13.566 46.388,13.527 46.371,13.498 46.361,13.468 46.363,13.448 46.354,13.437 46.335,13.449 46.322,13.439 46.315,13.416 46.3,13.403 46.298,13.376 46.283,13.392 46.253,13.398 46.235,13.423 46.212,13.411 46.213,13.446 46.225,13.444 46.224,13.484 46.216,13.503 46.212,13.545 46.204,13.562 46.186,13.565 46.185,13.578 46.192,13.633 46.186,13.659 46.172,13.673 46.167,13.698 46.172,13.712 46.152,13.74 46.156,13.761 46.195,13.793 46.201,13.779 46.214,13.784 46.238,13.813 46.261,13.766 46.284,13.731 46.296,13.725 46.314,13.747 46.332,13.741 46.347,13.777 46.36,13.795 46.364,13.823 46.381,13.827 46.388,13.815 46.41,13.811 46.425,13.77 46.424,13.758 46.439,13.734 46.43,13.719 46.42,13.684 46.437,13.684"
+        ]
+       }
+      ],
+      "category": [
+       "Met"
+      ],
+      "certainty": "Likely",
+      "effective": "2026-12-20T22:52:18+01:00",
+      "event": "Severe flood",
+      "expires": "2026-12-21T00:00:00+01:00",
+      "headline": "Severe flood (Stopnja 3/4) - Slovenia / Zgornja Soča",
+      "language": "en-GB",
+      "onset": "2026-12-20T21:00:01+01:00",
+      "parameter": [
+       {
+        "value": "3; orange; Severe",
+        "valueName": "awareness_level"
+       },
+       {
+        "value": "12; flooding",
+        "valueName": "awareness_type"
+       }
+      ],
+      "responseType": [
+       "Prepare"
+      ],
+      "senderName": "Agencija Republike Slovenije za okolje (ARSO vode)",
+      "severity": "Severe",
+      "urgency": "Immediate",
+      "web": "http://www.arso.gov.si/vode/napovedi/"
+     }
+    ],
+    "msgType": "Alert",
+    "scope": "Public",
+    "sender": "hidroprognoza.arso@gov.si",
+    "sent": "2026-12-20T22:52:18+01:00",
+    "status": "Actual"
+   },
+   "uuid": "e16ddd5a-0651-4eda-a57b-a5f1932d65ac"
+  },
+  {
+   "alert": {
+    "code": [
+     "MCP:v2.0"
+    ],
+    "identifier": "2.49.0.0.705.2.SI.20261220225218.flood_21_20261220210001",
+    "incidents": "Alert",
+    "info": [
+     {
+      "area": [
+       {
+        "areaDesc": "Srednja Soča",
+        "polygon": [
+         "46.152,13.74 46.172,13.712 46.167,13.698 46.172,13.673 46.161,13.654 46.14,13.646 46.124,13.624 46.062,13.515 46.048,13.496 46.034,13.508 46.015,13.495 46.011,13.48 45.98,13.502 45.967,13.528 45.969,13.569 45.983,13.577 45.99,13.593 45.983,13.643 45.95,13.633 45.943,13.661 45.949,13.674 45.976,13.678 45.954,13.77 45.935,13.794 45.925,13.854 45.942,13.867 45.964,13.912 45.973,13.893 45.978,13.865 45.995,13.851 46.003,13.825 46.027,13.8 46.043,13.803 46.03,13.771 46.042,13.748 46.058,13.745 46.077,13.77 46.113,13.783 46.136,13.752 46.152,13.74"
+        ]
+       }
+      ],
+      "category": [
+       "Met"
+      ],
+      "certainty": "Likely",
+      "effective": "2026-12-20T22:52:18+01:00",
+      "event": "Moderate flood",
+      "expires": "2026-12-21T09:00:00+01:00",
+      "headline": "Moderate flood (Stopnja 2/4) - Slovenia / Srednja Soča",
+      "language": "en-GB",
+      "onset": "2026-12-20T21:00:01+01:00",
+      "parameter": [
+       {
+        "value": "2; yellow; Moderate",
+        "valueName": "awareness_level"
+       },
+       {
+        "value": "12; flooding",
+        "valueName": "awareness_type"
+       }
+      ],
+      "responseType": [
+       "Monitor"
+      ],
+      "senderName": "Agencija Republike Slovenije za okolje (ARSO vode)",
+      "severity": "Moderate",
+      "urgency": "Immediate",
+      "web": "http://www.arso.gov.si/vode/napovedi/"
+     }
+    ],
+    "msgType": "Alert",
+    "scope": "Public",
+    "sender": "hidroprognoza.arso@gov.si",
+    "sent": "2026-12-20T22:52:18+01:00",
+    "status": "Actual"
+   },
+   "uuid": "9314a27f-1963-4e04-ac08-a3dc05b6727e"
+  },
+  {
+   "alert": {
+    "code": [
+     "MCP:v2.0"
+    ],
+    "identifier": "2.49.0.0.705.2.SI.20261220225218.flood_8_20261220210001",
+    "incidents": "Alert",
+    "info": [
+     {
+      "area": [
+       {
+        "areaDesc": "Srednja Sava",
+        "polygon": [
+         "46.084,15.172 46.11,15.167 46.115,15.153 46.136,15.139 46.149,15.143 46.163,15.11 46.188,15.107 46.184,15.074 46.193,15.039 46.183,15.016 46.191,15.002 46.194,14.975 46.186,14.944 46.188,14.874 46.178,14.871 46.17,14.846 46.171,14.807 46.164,14.795 46.156,14.835 46.149,14.845 46.121,14.83 46.119,14.799 46.123,14.783 46.109,14.737 46.113,14.689 46.12,14.672 46.117,14.654 46.103,14.652 46.106,14.615 46.093,14.62 46.095,14.594 46.103,14.572 46.113,14.565 46.116,14.54 46.128,14.521 46.144,14.514 46.139,14.475 46.156,14.464 46.192,14.458 46.191,14.431 46.175,14.43 46.162,14.441 46.149,14.417 46.139,14.417 46.116,14.365 46.098,14.373 46.089,14.39 46.085,14.42 46.102,14.432 46.118,14.426 46.112,14.495 46.1,14.516 46.085,14.525 46.077,14.555 46.081,14.568 46.075,14.64 46.054,14.642 46.043,14.662 46.05,14.707 46.035,14.726 46.013,14.741 46.005,14.735 45.998,14.761 46.006,14.787 45.997,14.806 45.997,14.837 46.008,14.844 46.015,14.872 46.007,14.928 46.017,14.953 46.041,14.964 46.049,14.955 46.075,14.978 46.071,14.993 46.07,15.044 46.09,15.085 46.078,15.13 46.084,15.172"
+        ]
+       }
+      ],
+      "category": [
+       "Met"
+      ],
+      "certainty": "Likely",
+      "effective": "2026-12-20T22:52:18+01:00",
+      "event": "Moderate flood",
+      "expires": "2026-12-21T06:00:00+01:00",
+      "headline": "Moderate flood (Stopnja 2/4) - Slovenia / Srednja Sava",
+      "language": "en-GB",
+      "onset": "2026-12-20T21:00:01+01:00",
+      "parameter": [
+       {
+        "value": "2; yellow; Moderate",
+        "valueName": "awareness_level"
+       },
+       {
+        "value": "12; flooding",
+        "valueName": "awareness_type"
+       }
+      ],
+      "responseType": [
+       "Monitor"
+      ],
+      "senderName": "Agencija Republike Slovenije za okolje (ARSO vode)",
+      "severity": "Moderate",
+      "urgency": "Immediate",
+      "web": "http://www.arso.gov.si/vode/napovedi/"
+     }
+    ],
+    "msgType": "Alert",
+    "scope": "Public",
+    "sender": "hidroprognoza.arso@gov.si",
+    "sent": "2026-12-20T22:52:18+01:00",
+    "status": "Actual"
+   },
+   "uuid": "705a2026-2f7f-4c32-ab50-ead1d2ff87ae"
+  },
+  {
+   "alert": {
+    "code": [
+     "MCP:v2.0"
+    ],
+    "identifier": "2.49.0.0.705.2.SI.20261220225218.flood_25_20261221000001",
+    "incidents": "Alert",
+    "info": [
+     {
+      "area": [
+       {
+        "areaDesc": "Morje",
+        "polygon": [
+         "45.459,13.627 45.463,13.647 45.477,13.648 45.498,13.622 45.524,13.63 45.523,13.647 45.537,13.707 45.515,13.732 45.513,13.752 45.526,13.768 45.546,13.773 45.576,13.767 45.588,13.737 45.597,13.74 45.593,13.712 45.585,13.711 45.57,13.746 45.564,13.735 45.542,13.719 45.548,13.691 45.532,13.644 45.54,13.617 45.538,13.603 45.498,13.584 45.489,13.592 45.474,13.587 45.459,13.627"
+        ]
+       }
+      ],
+      "category": [
+       "Met"
+      ],
+      "certainty": "Likely",
+      "effective": "2026-12-20T22:52:18+01:00",
+      "event": "Moderate flood",
+      "expires": "2026-12-21T09:00:00+01:00",
+      "headline": "Moderate flood (Stopnja 2/4) - Slovenia / Morje",
+      "language": "en-GB",
+      "onset": "2026-12-21T00:00:01+01:00",
+      "parameter": [
+       {
+        "value": "2; yellow; Moderate",
+        "valueName": "awareness_level"
+       },
+       {
+        "value": "12; flooding",
+        "valueName": "awareness_type"
+       }
+      ],
+      "responseType": [
+       "Monitor"
+      ],
+      "senderName": "Agencija Republike Slovenije za okolje (ARSO vode)",
+      "severity": "Moderate",
+      "urgency": "Immediate",
+      "web": "http://www.arso.gov.si/vode/napovedi/"
+     }
+    ],
+    "msgType": "Alert",
+    "scope": "Public",
+    "sender": "hidroprognoza.arso@gov.si",
+    "sent": "2026-12-20T22:52:18+01:00",
+    "status": "Actual"
+   },
+   "uuid": "d3e30013-e7c9-4c1a-9e1c-3f09b0e63943"
+  },
+  {
+   "alert": {
+    "code": [
+     "MCP:v2.0"
+    ],
+    "identifier": "2.49.0.0.705.2.SI.20261220225218.flood_19_20261221000001",
+    "incidents": "Alert",
+    "info": [
+     {
+      "area": [
+       {
+        "areaDesc": "Zgornja Soča",
+        "polygon": [
+         "46.437,13.684 46.439,13.655 46.446,13.646 46.436,13.592 46.425,13.579 46.398,13.566 46.388,13.527 46.371,13.498 46.361,13.468 46.363,13.448 46.354,13.437 46.335,13.449 46.322,13.439 46.315,13.416 46.3,13.403 46.298,13.376 46.283,13.392 46.253,13.398 46.235,13.423 46.212,13.411 46.213,13.446 46.225,13.444 46.224,13.484 46.216,13.503 46.212,13.545 46.204,13.562 46.186,13.565 46.185,13.578 46.192,13.633 46.186,13.659 46.172,13.673 46.167,13.698 46.172,13.712 46.152,13.74 46.156,13.761 46.195,13.793 46.201,13.779 46.214,13.784 46.238,13.813 46.261,13.766 46.284,13.731 46.296,13.725 46.314,13.747 46.332,13.741 46.347,13.777 46.36,13.795 46.364,13.823 46.381,13.827 46.388,13.815 46.41,13.811 46.425,13.77 46.424,13.758 46.439,13.734 46.43,13.719 46.42,13.684 46.437,13.684"
+        ]
+       }
+      ],
+      "category": [
+       "Met"
+      ],
+      "certainty": "Likely",
+      "effective": "2026-12-20T22:52:18+01:00",
+      "event": "Moderate flood",
+      "expires": "2026-12-21T09:00:00+01:00",
+      "headline": "Moderate flood (Stopnja 2/4) - Slovenia / Zgornja Soča",
+      "language": "en-GB",
+      "onset": "2026-12-21T00:00:01+01:00",
+      "parameter": [
+       {
+        "value": "2; yellow; Moderate",
+        "valueName": "awareness_level"
+       },
+       {
+        "value": "12; flooding",
+        "valueName": "awareness_type"
+       }
+      ],
+      "responseType": [
+       "Monitor"
+      ],
+      "senderName": "Agencija Republike Slovenije za okolje (ARSO vode)",
+      "severity": "Moderate",
+      "urgency": "Immediate",
+      "web": "http://www.arso.gov.si/vode/napovedi/"
+     }
+    ],
+    "msgType": "Alert",
+    "scope": "Public",
+    "sender": "hidroprognoza.arso@gov.si",
+    "sent": "2026-12-20T22:52:18+01:00",
+    "status": "Actual"
+   },
+   "uuid": "ec816812-de3a-4deb-aa6a-018cad438d15"
+  },
+  {
+   "alert": {
+    "code": [
+     "MCP:v2.0"
+    ],
+    "identifier": "2.49.0.0.705.2.SI.20261220225218.flood_23_20261220210001",
+    "incidents": "Alert",
+    "info": [
+     {
+      "area": [
+       {
+        "areaDesc": "Reka",
+        "polygon": [
+         "45.567,14.499 45.585,14.463 45.603,14.385 45.595,14.342 45.61,14.322 45.635,14.301 45.635,14.272 45.62,14.241 45.625,14.221 45.649,14.207 45.673,14.186 45.698,14.15 45.727,14.137 45.737,14.141 45.749,14.119 45.748,14.104 45.731,14.093 45.749,14.057 45.727,14.059 45.715,14.048 45.715,14.045 45.713,14.013 45.718,14.001 45.743,14.0 45.744,13.985 45.735,13.966 45.703,13.972 45.679,13.951 45.66,13.958 45.636,13.946 45.624,14.002 45.613,14.027 45.584,14.046 45.589,14.082 45.595,14.088 45.578,14.133 45.547,14.136 45.526,14.157 45.536,14.181 45.531,14.193 45.516,14.197 45.517,14.211 45.505,14.231 45.505,14.245 45.483,14.265 45.49,14.286 45.473,14.32 45.485,14.35 45.484,14.363 45.494,14.394 45.51,14.416 45.509,14.436 45.549,14.5 45.567,14.499"
+        ]
+       }
+      ],
+      "category": [
+       "Met"
+      ],
+      "certainty": "Likely",
+      "effective": "2026-12-20T22:52:18+01:00",
+      "event": "Moderate flood",
+      "expires": "2026-12-21T09:00:00+01:00",
+      "headline": "Moderate flood (Stopnja 2/4) - Slovenia / Reka",
+      "language": "en-GB",
+      "onset": "2026-12-20T21:00:01+01:00",
+      "parameter": [
+       {
+        "value": "2; yellow; Moderate",
+        "valueName": "awareness_level"
+       },
+       {
+        "value": "12; flooding",
+        "valueName": "awareness_type"
+       }
+      ],
+      "responseType": [
+       "Monitor"
+      ],
+      "senderName": "Agencija Republike Slovenije za okolje (ARSO vode)",
+      "severity": "Moderate",
+      "urgency": "Immediate",
+      "web": "http://www.arso.gov.si/vode/napovedi/"
+     }
+    ],
+    "msgType": "Alert",
+    "scope": "Public",
+    "sender": "hidroprognoza.arso@gov.si",
+    "sent": "2026-12-20T22:52:18+01:00",
+    "status": "Actual"
+   },
+   "uuid": "bf1bbd50-8930-4375-97ec-e1c5c2e45300"
+  }
+ ]
+}

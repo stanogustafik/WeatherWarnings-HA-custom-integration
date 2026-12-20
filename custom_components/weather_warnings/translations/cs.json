@@ -33,10 +33,10 @@
         }
       },
       "area_select": {
-        "title": "Okres / ORP / powiat / Kreis / Gemeinde",
+        "title": "Okres / ORP / powiat / Kreis / Gemeinde / županija / regija / oblast",
         "description": "Území podle členění, které používá {provider}.",
         "data": {
-          "area": "Okres / ORP / powiat / Kreis / Gemeinde",
+          "area": "Okres / ORP / powiat / Kreis / Gemeinde / županija / regija / oblast",
           "name": "Název (nepovinné)"
         }
       },
@@ -50,11 +50,11 @@
       }
     },
     "error": {
-      "outside_supported": "Toto místo není v podporované zemi (zatím Slovensko, Česko, Polsko, Německo a Rakousko)."
+      "outside_supported": "Toto místo není v podporované zemi (zatím Slovensko, Česko, Polsko, Německo, Rakousko, Chorvatsko, Slovinsko a Ukrajina)."
     },
     "abort": {
       "already_configured": "Tato lokalita se už sleduje.",
-      "home_outside": "Poloha vašeho domova není v podporované zemi (zatím Slovensko, Česko, Polsko, Německo a Rakousko). Vyberte místo na mapě nebo ze seznamu."
+      "home_outside": "Poloha vašeho domova není v podporované zemi (zatím Slovensko, Česko, Polsko, Německo, Rakousko, Chorvatsko, Slovinsko a Ukrajina). Vyberte místo na mapě nebo ze seznamu."
     }
   },
   "options": {
@@ -69,7 +69,7 @@
           "ai_task_entity": "Entita AI úlohy (nepovinné)"
         },
         "data_description": {
-          "language": "Jazyk názvů jevů, textů ve stavech senzorů a v kalendáři. Názvy entit se řídí jazykem Home Assistantu. Plné texty výstrah pocházejí ze zdroje: SHMÚ je publikuje jen slovensky, ČHMÚ česky a anglicky, IMGW jen polsky, DWD jen německy, GeoSphere německy a anglicky.",
+          "language": "Jazyk názvů jevů, textů ve stavech senzorů a v kalendáři. Názvy entit se řídí jazykem Home Assistantu. Plné texty výstrah pocházejí ze zdroje: SHMÚ je publikuje jen slovensky, ČHMÚ česky a anglicky, IMGW jen polsky, DWD jen německy, GeoSphere německy a anglicky. DHMZ (Chorvatsko), ARSO (Slovinsko) a UHMC (Ukrajina) je publikují přes MeteoAlarm ve svém jazyce a anglicky.",
           "translate": "Přeloží plný text výstrahy do jazyka výstrah, pokud ho zdroj v tomto jazyce nepublikuje (např. SHMÚ jen slovensky, IMGW jen polsky). Použije AI nastavenou v Home Assistantu (Nastavení → AI úloha). Každý text se přeloží jen jednou a uloží se; originál zůstane v atributu výstrahy 'original'.",
           "ai_task_entity": "Když necháte prázdné, použije se výchozí entita AI úlohy z nastavení Home Assistantu."
         }
@@ -83,7 +83,10 @@
         "cz": "Česko (ČHMÚ)",
         "pl": "Polsko (IMGW-PIB)",
         "de": "Německo (DWD)",
-        "at": "Rakousko (GeoSphere)"
+        "at": "Rakousko (GeoSphere)",
+        "hr": "Chorvatsko (DHMZ)",
+        "si": "Slovinsko (ARSO)",
+        "ua": "Ukrajina (UHMC)"
       }
     },
     "language": {
@@ -93,6 +96,9 @@
         "cs": "Čeština",
         "pl": "Polski",
         "de": "Deutsch",
+        "hr": "Hrvatski",
+        "sl": "Slovenščina",
+        "uk": "Українська",
         "en": "English"
       }
     }

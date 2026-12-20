@@ -29,7 +29,7 @@ DEFAULT_DESCRIPTIONS: Final = True
 # Jazyk textov výstrah: "auto" = jazyk systému Home Assistant
 CONF_LANGUAGE: Final = "language"
 LANGUAGE_AUTO: Final = "auto"
-LANGUAGES: Final = ["sk", "cs", "pl", "de", "en"]
+LANGUAGES: Final = ["sk", "cs", "pl", "de", "hr", "sl", "uk", "en"]
 FALLBACK_LANGUAGE: Final = "en"
 
 # Strojový preklad textov výstrah cez AI úlohu Home Assistanta

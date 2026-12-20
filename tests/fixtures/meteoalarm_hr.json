@@ -1,0 +1,2374 @@
+{
+ "warnings": [
+  {
+   "alert": {
+    "identifier": "2.49.0.0.191.0.HR.261215095655_4_001_yellow_HR013",
+    "incidents": "Alert",
+    "info": [
+     {
+      "area": [
+       {
+        "areaDesc": "Sisačko-moslavačka",
+        "geocode": [
+         {
+          "value": "HR013",
+          "valueName": "EMMA_ID"
+         },
+         {
+          "value": "HR028",
+          "valueName": "NUTS3"
+         }
+        ]
+       }
+      ],
+      "category": [
+       "Met"
+      ],
+      "certainty": "Likely",
+      "description": "Vidljivost mjestimice značajno smanjena zbog guste magle.",
+      "effective": "2026-12-15T09:56:55+01:00",
+      "event": "Žuto upozorenje za maglu",
+      "expires": "2026-12-16T10:59:59+01:00",
+      "instruction": "BUDITE NA OPREZU zbog rasprostranjene, lokalno guste magle. Moguć je izraženiji utjecaj na svakodnevne vanjske aktivnosti. Moguć je prekid rada zračnih luka te kašnjenja kao i otežano prometovanje uslijed izrazito smanjenje vidljivosti zbog čega putovanja mogu potrajati dulje od uobičajenog.",
+      "language": "hr-HR",
+      "onset": "2026-12-15T20:00:00+01:00",
+      "parameter": [
+       {
+        "value": "4; Fog",
+        "valueName": "awareness_type"
+       },
+       {
+        "value": "2; yellow; Moderate",
+        "valueName": "awareness_level"
+       }
+      ],
+      "responseType": [
+       "Monitor"
+      ],
+      "senderName": "DHMZ - Državni hidrometeorološki zavod",
+      "severity": "Moderate",
+      "urgency": "Future"
+     },
+     {
+      "area": [
+       {
+        "areaDesc": "Sisačko-moslavačka",
+        "geocode": [
+         {
+          "value": "HR013",
+          "valueName": "EMMA_ID"
+         },
+         {
+          "value": "HR028",
+          "valueName": "NUTS3"
+         }
+        ]
+       }
+      ],
+      "category": [
+       "Met"
+      ],
+      "certainty": "Likely",
+      "description": "Significantly reduced visibility in places caused by dense fog.",
+      "effective": "2026-12-15T09:56:55+01:00",
+      "event": "Yellow fog warning",
+      "expires": "2026-12-16T10:59:59+01:00",
+      "instruction": "STAY ALERT for widespread and locally thick fog. Major impact on daily outdoor activities is possible. Airport disruptions, delays and traffic difficulties are possible due to extremely reduced visibility, which might result in travel taking longer than usual.",
+      "language": "en-GB",
+      "onset": "2026-12-15T20:00:00+01:00",
+      "parameter": [
+       {
+        "value": "4; Fog",
+        "valueName": "awareness_type"
+       },
+       {
+        "value": "2; yellow; Moderate",
+        "valueName": "awareness_level"
+       }
+      ],
+      "responseType": [
+       "Monitor"
+      ],
+      "senderName": "DHMZ - Croatian Meteorological and Hydrological Service",
+      "severity": "Moderate",
+      "urgency": "Future"
+     }
+    ],
+    "msgType": "Alert",
+    "scope": "Public",
+    "sender": "https://meteo.hr",
+    "sent": "2026-12-15T09:56:55+01:00",
+    "status": "Actual"
+   },
+   "uuid": "6e6e0660-9de8-4040-bf1c-67a6b1275344"
+  },
+  {
+   "alert": {
+    "identifier": "2.49.0.0.191.0.HR.261215095655_4_000_yellow_HR011",
+    "incidents": "Alert",
+    "info": [
+     {
+      "area": [
+       {
+        "areaDesc": "Zagrebačka",
+        "geocode": [
+         {
+          "value": "HR011",
+          "valueName": "EMMA_ID"
+         },
+         {
+          "value": "HR065",
+          "valueName": "NUTS3"
+         }
+        ]
+       }
+      ],
+      "category": [
+       "Met"
+      ],
+      "certainty": "Likely",
+      "description": "Vidljivost mjestimice značajno smanjena zbog guste magle.",
+      "effective": "2026-12-15T09:56:55+01:00",
+      "event": "Žuto upozorenje za maglu",
+      "expires": "2026-12-16T10:59:59+01:00",
+      "instruction": "BUDITE NA OPREZU zbog rasprostranjene, lokalno guste magle. Moguć je izraženiji utjecaj na svakodnevne vanjske aktivnosti. Moguć je prekid rada zračnih luka te kašnjenja kao i otežano prometovanje uslijed izrazito smanjenje vidljivosti zbog čega putovanja mogu potrajati dulje od uobičajenog.",
+      "language": "hr-HR",
+      "onset": "2026-12-15T20:00:00+01:00",
+      "parameter": [
+       {
+        "value": "4; Fog",
+        "valueName": "awareness_type"
+       },
+       {
+        "value": "2; yellow; Moderate",
+        "valueName": "awareness_level"
+       }
+      ],
+      "responseType": [
+       "Monitor"
+      ],
+      "senderName": "DHMZ - Državni hidrometeorološki zavod",
+      "severity": "Moderate",
+      "urgency": "Future"
+     },
+     {
+      "area": [
+       {
+        "areaDesc": "Zagrebačka",
+        "geocode": [
+         {
+          "value": "HR011",
+          "valueName": "EMMA_ID"
+         },
+         {
+          "value": "HR065",
+          "valueName": "NUTS3"
+         }
+        ]
+       }
+      ],
+      "category": [
+       "Met"
+      ],
+      "certainty": "Likely",
+      "description": "Significantly reduced visibility in places caused by dense fog.",
+      "effective": "2026-12-15T09:56:55+01:00",
+      "event": "Yellow fog warning",
+      "expires": "2026-12-16T10:59:59+01:00",
+      "instruction": "STAY ALERT for widespread and locally thick fog. Major impact on daily outdoor activities is possible. Airport disruptions, delays and traffic difficulties are possible due to extremely reduced visibility, which might result in travel taking longer than usual.",
+      "language": "en-GB",
+      "onset": "2026-12-15T20:00:00+01:00",
+      "parameter": [
+       {
+        "value": "4; Fog",
+        "valueName": "awareness_type"
+       },
+       {
+        "value": "2; yellow; Moderate",
+        "valueName": "awareness_level"
+       }
+      ],
+      "responseType": [
+       "Monitor"
+      ],
+      "senderName": "DHMZ - Croatian Meteorological and Hydrological Service",
+      "severity": "Moderate",
+      "urgency": "Future"
+     }
+    ],
+    "msgType": "Alert",
+    "scope": "Public",
+    "sender": "https://meteo.hr",
+    "sent": "2026-12-15T09:56:55+01:00",
+    "status": "Actual"
+   },
+   "uuid": "284d14f8-bf22-485d-9c63-7a81bf75c5b2"
+  },
+  {
+   "alert": {
+    "identifier": "2.49.0.0.191.0.HR.261220080920_0_orange_HR804",
+    "incidents": "Alert",
+    "info": [
+     {
+      "area": [
+       {
+        "areaDesc": "North Dalmatia region",
+        "geocode": [
+         {
+          "value": "HR804",
+          "valueName": "EMMA_ID"
+         }
+        ]
+       }
+      ],
+      "category": [
+       "Met"
+      ],
+      "certainty": "Likely",
+      "description": "Jako, mjestimice vrlo jako, od sredine dana i olujno jugo te južni vjetar. Najjači udari vjetra 35-50 čvorova  (65-95 km/h)",
+      "effective": "2026-12-20T08:09:20+01:00",
+      "event": "Narančasto upozorenje za vjetar",
+      "expires": "2026-12-20T23:59:59+01:00",
+      "instruction": "UTJECAJ: Očekujte i budite pripravni za olujne brzine vjetra u kombinaciji s lokalno visokim valovima koji su se već ili će se tek generirati. Upravljanje plovilom u tim uvjetima zahtijeva veliko iskustvo te adekvatno opremljena plovila.\nPreporučljivo je da pomorci bez odgovarajućeg iskustva potraže  sigurnu luku prije početka potencijalno opasnog vjetra i valova. Vjerojatno je da mnogi katamarani i trajekti neće ploviti pa ako putujete, pratite informacije o prometu.",
+      "language": "hr-HR",
+      "onset": "2026-12-20T00:01:01+01:00",
+      "parameter": [
+       {
+        "value": "3; orange; Severe",
+        "valueName": "awareness_level"
+       },
+       {
+        "value": "1; Wind",
+        "valueName": "awareness_type"
+       }
+      ],
+      "responseType": [
+       "Monitor"
+      ],
+      "senderName": "DHMZ Državni hidrometeorološki zavod",
+      "severity": "Severe",
+      "urgency": "Future"
+     },
+     {
+      "area": [
+       {
+        "areaDesc": "North Dalmatia region",
+        "geocode": [
+         {
+          "value": "HR804",
+          "valueName": "EMMA_ID"
+         }
+        ]
+       }
+      ],
+      "category": [
+       "Met"
+      ],
+      "certainty": "Likely",
+      "description": "Strong, locally near gale and from the middle of day gale SE and S wind. Maximum wind gusts 35-50 knots  (65-95 km/h)",
+      "effective": "2026-12-20T08:09:20+01:00",
+      "event": "Orange wind warning",
+      "expires": "2026-12-20T23:59:59+01:00",
+      "instruction": "IMPACT: Be prepared for gale and strong gale wind speeds combined with locally high waves that are imminent or occurring. Operating a vessel in these conditions requires experience and properly equipped vessels.\nIt is highly recommended that mariners without the proper experience seek safe harbor prior to onset of potentially dangerous wind and wave conditions. It is likely that many ferries will not operate so follow traffic information if travelling.",
+      "language": "en-GB",
+      "onset": "2026-12-20T00:01:01+01:00",
+      "parameter": [
+       {
+        "value": "3; orange; Severe",
+        "valueName": "awareness_level"
+       },
+       {
+        "value": "1; Wind",
+        "valueName": "awareness_type"
+       }
+      ],
+      "responseType": [
+       "Monitor"
+      ],
+      "senderName": "DHMZ Državni hidrometeorološki zavod",
+      "severity": "Severe",
+      "urgency": "Future"
+     }
+    ],
+    "msgType": "Alert",
+    "scope": "Public",
+    "sender": "https://meteo.hr",
+    "sent": "2026-12-20T08:09:20+01:00",
+    "status": "Actual"
+   },
+   "uuid": "005f2514-770c-4caa-8117-af145736cbbe"
+  },
+  {
+   "alert": {
+    "identifier": "2.49.0.0.191.0.HR.261220091442_3_000_yellow_HR019",
+    "incidents": "Alert",
+    "info": [
+     {
+      "area": [
+       {
+        "areaDesc": "Ličko-senjska",
+        "geocode": [
+         {
+          "value": "HR019",
+          "valueName": "EMMA_ID"
+         },
+         {
+          "value": "HR032",
+          "valueName": "NUTS3"
+         }
+        ]
+       }
+      ],
+      "category": [
+       "Met"
+      ],
+      "certainty": "Likely",
+      "description": "Lokalno obilniji pljuskovi, moguće s grmljavinom.",
+      "effective": "2026-12-20T09:14:42+01:00",
+      "event": "Žuto upozorenje za grmljavinsko nevrijeme",
+      "expires": "2026-12-21T11:59:59+01:00",
+      "instruction": "BUDITE NA OPREZU zbog mogućih jačih grmljavinskih nevremena. Posebno pripazite u izloženim područjima kao što su planine, šume i livade odnosno otvoreni tereni. Mogući su prekidi u aktivnostima na otvorenom.",
+      "language": "hr-HR",
+      "onset": "2026-12-20T21:00:00+01:00",
+      "parameter": [
+       {
+        "value": "3; Thunderstorm",
+        "valueName": "awareness_type"
+       },
+       {
+        "value": "2; yellow; Moderate",
+        "valueName": "awareness_level"
+       }
+      ],
+      "responseType": [
+       "Monitor"
+      ],
+      "senderName": "DHMZ - Državni hidrometeorološki zavod",
+      "severity": "Moderate",
+      "urgency": "Future"
+     },
+     {
+      "area": [
+       {
+        "areaDesc": "Ličko-senjska",
+        "geocode": [
+         {
+          "value": "HR019",
+          "valueName": "EMMA_ID"
+         },
+         {
+          "value": "HR032",
+          "valueName": "NUTS3"
+         }
+        ]
+       }
+      ],
+      "category": [
+       "Met"
+      ],
+      "certainty": "Likely",
+      "description": "Locally possible heavy thundershowers.",
+      "effective": "2026-12-20T09:14:42+01:00",
+      "event": "Yellow thunderstorm warning",
+      "expires": "2026-12-21T11:59:59+01:00",
+      "instruction": "STAY ALERT for possible heavy thunderstorms. Be especially careful in high-exposure areas such as mountains, forests, meadows and open grounds. Interruptions in outdoor activities are possible.",
+      "language": "en-GB",
+      "onset": "2026-12-20T21:00:00+01:00",
+      "parameter": [
+       {
+        "value": "3; Thunderstorm",
+        "valueName": "awareness_type"
+       },
+       {
+        "value": "2; yellow; Moderate",
+        "valueName": "awareness_level"
+       }
+      ],
+      "responseType": [
+       "Monitor"
+      ],
+      "senderName": "DHMZ - Croatian Meteorological and Hydrological Service",
+      "severity": "Moderate",
+      "urgency": "Future"
+     }
+    ],
+    "msgType": "Alert",
+    "scope": "Public",
+    "sender": "https://meteo.hr",
+    "sent": "2026-12-20T09:14:42+01:00",
+    "status": "Actual"
+   },
+   "uuid": "116caa64-ce37-4ca8-a9c4-755dd5fed18a"
+  },
+  {
+   "alert": {
+    "identifier": "2.49.0.0.191.0.HR.261220091442_3_002_yellow_HR025",
+    "incidents": "Alert",
+    "info": [
+     {
+      "area": [
+       {
+        "areaDesc": "Šibensko-kninska",
+        "geocode": [
+         {
+          "value": "HR025",
+          "valueName": "EMMA_ID"
+         },
+         {
+          "value": "HR034",
+          "valueName": "NUTS3"
+         }
+        ]
+       }
+      ],
+      "category": [
+       "Met"
+      ],
+      "certainty": "Likely",
+      "description": "Lokalno obilniji pljuskovi, moguće s grmljavinom.",
+      "effective": "2026-12-20T09:14:42+01:00",
+      "event": "Žuto upozorenje za grmljavinsko nevrijeme",
+      "expires": "2026-12-21T11:59:59+01:00",
+      "instruction": "BUDITE NA OPREZU zbog mogućih jačih grmljavinskih nevremena. Posebno pripazite u izloženim područjima kao što su planine, šume i livade odnosno otvoreni tereni. Mogući su prekidi u aktivnostima na otvorenom.",
+      "language": "hr-HR",
+      "onset": "2026-12-21T02:00:00+01:00",
+      "parameter": [
+       {
+        "value": "3; Thunderstorm",
+        "valueName": "awareness_type"
+       },
+       {
+        "value": "2; yellow; Moderate",
+        "valueName": "awareness_level"
+       }
+      ],
+      "responseType": [
+       "Monitor"
+      ],
+      "senderName": "DHMZ - Državni hidrometeorološki zavod",
+      "severity": "Moderate",
+      "urgency": "Future"
+     },
+     {
+      "area": [
+       {
+        "areaDesc": "Šibensko-kninska",
+        "geocode": [
+         {
+          "value": "HR025",
+          "valueName": "EMMA_ID"
+         },
+         {
+          "value": "HR034",
+          "valueName": "NUTS3"
+         }
+        ]
+       }
+      ],
+      "category": [
+       "Met"
+      ],
+      "certainty": "Likely",
+      "description": "Locally possible heavy thundershowers.",
+      "effective": "2026-12-20T09:14:42+01:00",
+      "event": "Yellow thunderstorm warning",
+      "expires": "2026-12-21T11:59:59+01:00",
+      "instruction": "STAY ALERT for possible heavy thunderstorms. Be especially careful in high-exposure areas such as mountains, forests, meadows and open grounds. Interruptions in outdoor activities are possible.",
+      "language": "en-GB",
+      "onset": "2026-12-21T02:00:00+01:00",
+      "parameter": [
+       {
+        "value": "3; Thunderstorm",
+        "valueName": "awareness_type"
+       },
+       {
+        "value": "2; yellow; Moderate",
+        "valueName": "awareness_level"
+       }
+      ],
+      "responseType": [
+       "Monitor"
+      ],
+      "senderName": "DHMZ - Croatian Meteorological and Hydrological Service",
+      "severity": "Moderate",
+      "urgency": "Future"
+     }
+    ],
+    "msgType": "Alert",
+    "scope": "Public",
+    "sender": "https://meteo.hr",
+    "sent": "2026-12-20T09:14:42+01:00",
+    "status": "Actual"
+   },
+   "uuid": "41d650af-38c8-424e-821b-26957733893e"
+  },
+  {
+   "alert": {
+    "identifier": "2.49.0.0.191.0.HR.261220091442_3_001_yellow_HR023",
+    "incidents": "Alert",
+    "info": [
+     {
+      "area": [
+       {
+        "areaDesc": "Zadarska",
+        "geocode": [
+         {
+          "value": "HR023",
+          "valueName": "EMMA_ID"
+         },
+         {
+          "value": "HR033",
+          "valueName": "NUTS3"
+         }
+        ]
+       }
+      ],
+      "category": [
+       "Met"
+      ],
+      "certainty": "Likely",
+      "description": "Lokalno obilniji pljuskovi, moguće s grmljavinom.",
+      "effective": "2026-12-20T09:14:42+01:00",
+      "event": "Žuto upozorenje za grmljavinsko nevrijeme",
+      "expires": "2026-12-21T11:59:59+01:00",
+      "instruction": "BUDITE NA OPREZU zbog mogućih jačih grmljavinskih nevremena. Posebno pripazite u izloženim područjima kao što su planine, šume i livade odnosno otvoreni tereni. Mogući su prekidi u aktivnostima na otvorenom.",
+      "language": "hr-HR",
+      "onset": "2026-12-20T21:00:00+01:00",
+      "parameter": [
+       {
+        "value": "3; Thunderstorm",
+        "valueName": "awareness_type"
+       },
+       {
+        "value": "2; yellow; Moderate",
+        "valueName": "awareness_level"
+       }
+      ],
+      "responseType": [
+       "Monitor"
+      ],
+      "senderName": "DHMZ - Državni hidrometeorološki zavod",
+      "severity": "Moderate",
+      "urgency": "Future"
+     },
+     {
+      "area": [
+       {
+        "areaDesc": "Zadarska",
+        "geocode": [
+         {
+          "value": "HR023",
+          "valueName": "EMMA_ID"
+         },
+         {
+          "value": "HR033",
+          "valueName": "NUTS3"
+         }
+        ]
+       }
+      ],
+      "category": [
+       "Met"
+      ],
+      "certainty": "Likely",
+      "description": "Locally possible heavy thundershowers.",
+      "effective": "2026-12-20T09:14:42+01:00",
+      "event": "Yellow thunderstorm warning",
+      "expires": "2026-12-21T11:59:59+01:00",
+      "instruction": "STAY ALERT for possible heavy thunderstorms. Be especially careful in high-exposure areas such as mountains, forests, meadows and open grounds. Interruptions in outdoor activities are possible.",
+      "language": "en-GB",
+      "onset": "2026-12-20T21:00:00+01:00",
+      "parameter": [
+       {
+        "value": "3; Thunderstorm",
+        "valueName": "awareness_type"
+       },
+       {
+        "value": "2; yellow; Moderate",
+        "valueName": "awareness_level"
+       }
+      ],
+      "responseType": [
+       "Monitor"
+      ],
+      "senderName": "DHMZ - Croatian Meteorological and Hydrological Service",
+      "severity": "Moderate",
+      "urgency": "Future"
+     }
+    ],
+    "msgType": "Alert",
+    "scope": "Public",
+    "sender": "https://meteo.hr",
+    "sent": "2026-12-20T09:14:42+01:00",
+    "status": "Actual"
+   },
+   "uuid": "a6c5e600-b131-4214-830a-76616ef97d5a"
+  },
+  {
+   "alert": {
+    "identifier": "2.49.0.0.191.0.HR.261220091442_3_004_yellow_HR029",
+    "incidents": "Alert",
+    "info": [
+     {
+      "area": [
+       {
+        "areaDesc": "Dubrovačko-neretvanska",
+        "geocode": [
+         {
+          "value": "HR029",
+          "valueName": "EMMA_ID"
+         },
+         {
+          "value": "HR037",
+          "valueName": "NUTS3"
+         }
+        ]
+       }
+      ],
+      "category": [
+       "Met"
+      ],
+      "certainty": "Likely",
+      "description": "Lokalno mogući izraženiji pljuskovi praćeni grmljavinom.",
+      "effective": "2026-12-20T09:14:42+01:00",
+      "event": "Žuto upozorenje za grmljavinsko nevrijeme",
+      "expires": "2026-12-21T23:59:59+01:00",
+      "instruction": "BUDITE NA OPREZU zbog mogućih jačih grmljavinskih nevremena. Posebno pripazite u izloženim područjima kao što su planine, šume i livade odnosno otvoreni tereni. Mogući su prekidi u aktivnostima na otvorenom.",
+      "language": "hr-HR",
+      "onset": "2026-12-21T03:00:00+01:00",
+      "parameter": [
+       {
+        "value": "3; Thunderstorm",
+        "valueName": "awareness_type"
+       },
+       {
+        "value": "2; yellow; Moderate",
+        "valueName": "awareness_level"
+       }
+      ],
+      "responseType": [
+       "Monitor"
+      ],
+      "senderName": "DHMZ - Državni hidrometeorološki zavod",
+      "severity": "Moderate",
+      "urgency": "Future"
+     },
+     {
+      "area": [
+       {
+        "areaDesc": "Dubrovačko-neretvanska",
+        "geocode": [
+         {
+          "value": "HR029",
+          "valueName": "EMMA_ID"
+         },
+         {
+          "value": "HR037",
+          "valueName": "NUTS3"
+         }
+        ]
+       }
+      ],
+      "category": [
+       "Met"
+      ],
+      "certainty": "Likely",
+      "description": "Severe thundershowers locally possible.",
+      "effective": "2026-12-20T09:14:42+01:00",
+      "event": "Yellow thunderstorm warning",
+      "expires": "2026-12-21T23:59:59+01:00",
+      "instruction": "STAY ALERT for possible heavy thunderstorms. Be especially careful in high-exposure areas such as mountains, forests, meadows and open grounds. Interruptions in outdoor activities are possible.",
+      "language": "en-GB",
+      "onset": "2026-12-21T03:00:00+01:00",
+      "parameter": [
+       {
+        "value": "3; Thunderstorm",
+        "valueName": "awareness_type"
+       },
+       {
+        "value": "2; yellow; Moderate",
+        "valueName": "awareness_level"
+       }
+      ],
+      "responseType": [
+       "Monitor"
+      ],
+      "senderName": "DHMZ - Croatian Meteorological and Hydrological Service",
+      "severity": "Moderate",
+      "urgency": "Future"
+     }
+    ],
+    "msgType": "Alert",
+    "scope": "Public",
+    "sender": "https://meteo.hr",
+    "sent": "2026-12-20T09:14:42+01:00",
+    "status": "Actual"
+   },
+   "uuid": "1f31a7f0-d062-4c6f-ab17-003cb3b6d997"
+  },
+  {
+   "alert": {
+    "identifier": "2.49.0.0.191.0.HR.261220091442_3_003_yellow_HR027",
+    "incidents": "Alert",
+    "info": [
+     {
+      "area": [
+       {
+        "areaDesc": "Splitsko-dalmatinska",
+        "geocode": [
+         {
+          "value": "HR027",
+          "valueName": "EMMA_ID"
+         },
+         {
+          "value": "HR035",
+          "valueName": "NUTS3"
+         }
+        ]
+       }
+      ],
+      "category": [
+       "Met"
+      ],
+      "certainty": "Likely",
+      "description": "Mjestimice mogući izraženiji pljuskovi praćeni grmljavinom.",
+      "effective": "2026-12-20T09:14:42+01:00",
+      "event": "Žuto upozorenje za grmljavinsko nevrijeme",
+      "expires": "2026-12-21T20:59:59+01:00",
+      "instruction": "BUDITE NA OPREZU zbog mogućih jačih grmljavinskih nevremena. Posebno pripazite u izloženim područjima kao što su planine, šume i livade odnosno otvoreni tereni. Mogući su prekidi u aktivnostima na otvorenom.",
+      "language": "hr-HR",
+      "onset": "2026-12-21T04:00:00+01:00",
+      "parameter": [
+       {
+        "value": "3; Thunderstorm",
+        "valueName": "awareness_type"
+       },
+       {
+        "value": "2; yellow; Moderate",
+        "valueName": "awareness_level"
+       }
+      ],
+      "responseType": [
+       "Monitor"
+      ],
+      "senderName": "DHMZ - Državni hidrometeorološki zavod",
+      "severity": "Moderate",
+      "urgency": "Future"
+     },
+     {
+      "area": [
+       {
+        "areaDesc": "Splitsko-dalmatinska",
+        "geocode": [
+         {
+          "value": "HR027",
+          "valueName": "EMMA_ID"
+         },
+         {
+          "value": "HR035",
+          "valueName": "NUTS3"
+         }
+        ]
+       }
+      ],
+      "category": [
+       "Met"
+      ],
+      "certainty": "Likely",
+      "description": "Severe thundershowers locally possible.",
+      "effective": "2026-12-20T09:14:42+01:00",
+      "event": "Yellow thunderstorm warning",
+      "expires": "2026-12-21T20:59:59+01:00",
+      "instruction": "STAY ALERT for possible heavy thunderstorms. Be especially careful in high-exposure areas such as mountains, forests, meadows and open grounds. Interruptions in outdoor activities are possible.",
+      "language": "en-GB",
+      "onset": "2026-12-21T04:00:00+01:00",
+      "parameter": [
+       {
+        "value": "3; Thunderstorm",
+        "valueName": "awareness_type"
+       },
+       {
+        "value": "2; yellow; Moderate",
+        "valueName": "awareness_level"
+       }
+      ],
+      "responseType": [
+       "Monitor"
+      ],
+      "senderName": "DHMZ - Croatian Meteorological and Hydrological Service",
+      "severity": "Moderate",
+      "urgency": "Future"
+     }
+    ],
+    "msgType": "Alert",
+    "scope": "Public",
+    "sender": "https://meteo.hr",
+    "sent": "2026-12-20T09:14:42+01:00",
+    "status": "Actual"
+   },
+   "uuid": "0a01a806-6784-4351-8fde-51407910e2a4"
+  },
+  {
+   "alert": {
+    "identifier": "2.49.0.0.191.0.HR.261220091442_1_000_yellow_HR019",
+    "incidents": "Alert",
+    "info": [
+     {
+      "area": [
+       {
+        "altitude": 0.0,
+        "areaDesc": "Ličko-senjska",
+        "ceiling": 3609.0,
+        "geocode": [
+         {
+          "value": "HR019",
+          "valueName": "EMMA_ID"
+         },
+         {
+          "value": "HR032",
+          "valueName": "NUTS3"
+         }
+        ]
+       }
+      ],
+      "category": [
+       "Met"
+      ],
+      "certainty": "Likely",
+      "description": "Lokalno obilna kiša. Moguće su urbane i bujične poplave.",
+      "effective": "2026-12-20T09:14:42+01:00",
+      "event": "Žuto upozorenje za kišu",
+      "expires": "2026-12-21T11:59:59+01:00",
+      "instruction": "BUDITE NA OPREZU i svjesni mogućnosti lokaliziranog poplavljivanja manjeg broja građevina uz lokalni prekid aktivnosti na otvorenom. Očekuju se teški uvjeti za vožnju zbog smanjene vidljivosti te mokrih kolnika.",
+      "language": "hr-HR",
+      "onset": "2026-12-21T00:00:00+01:00",
+      "parameter": [
+       {
+        "value": "10; Rain",
+        "valueName": "awareness_type"
+       },
+       {
+        "value": "2; yellow; Moderate",
+        "valueName": "awareness_level"
+       }
+      ],
+      "responseType": [
+       "Monitor"
+      ],
+      "senderName": "DHMZ - Državni hidrometeorološki zavod",
+      "severity": "Moderate",
+      "urgency": "Future"
+     },
+     {
+      "area": [
+       {
+        "altitude": 0.0,
+        "areaDesc": "Ličko-senjska",
+        "ceiling": 3609.0,
+        "geocode": [
+         {
+          "value": "HR019",
+          "valueName": "EMMA_ID"
+         },
+         {
+          "value": "HR032",
+          "valueName": "NUTS3"
+         }
+        ]
+       }
+      ],
+      "category": [
+       "Met"
+      ],
+      "certainty": "Likely",
+      "description": "Heavy rain locally. Flash and urban floods are possible.",
+      "effective": "2026-12-20T09:14:42+01:00",
+      "event": "Yellow rain warning",
+      "expires": "2026-12-21T11:59:59+01:00",
+      "instruction": "STAY ALERT and be aware of the possibility of localised flooding of a minor number of buildings and local interruption in outdoor activities. Difficult driving conditions are expected due to reduced visibility and wet roads.",
+      "language": "en-GB",
+      "onset": "2026-12-21T00:00:00+01:00",
+      "parameter": [
+       {
+        "value": "10; Rain",
+        "valueName": "awareness_type"
+       },
+       {
+        "value": "2; yellow; Moderate",
+        "valueName": "awareness_level"
+       }
+      ],
+      "responseType": [
+       "Monitor"
+      ],
+      "senderName": "DHMZ - Croatian Meteorological and Hydrological Service",
+      "severity": "Moderate",
+      "urgency": "Future"
+     }
+    ],
+    "msgType": "Alert",
+    "scope": "Public",
+    "sender": "https://meteo.hr",
+    "sent": "2026-12-20T09:14:42+01:00",
+    "status": "Actual"
+   },
+   "uuid": "5e31a810-d6e6-474b-8ac0-fadc681be2a9"
+  },
+  {
+   "alert": {
+    "identifier": "2.49.0.0.191.0.HR.261220091442_1_001_yellow_HR023",
+    "incidents": "Alert",
+    "info": [
+     {
+      "area": [
+       {
+        "altitude": 0.0,
+        "areaDesc": "Zadarska",
+        "ceiling": 3609.0,
+        "geocode": [
+         {
+          "value": "HR023",
+          "valueName": "EMMA_ID"
+         },
+         {
+          "value": "HR033",
+          "valueName": "NUTS3"
+         }
+        ]
+       }
+      ],
+      "category": [
+       "Met"
+      ],
+      "certainty": "Likely",
+      "description": "Lokalno obilna kiša. Moguće su urbane i bujične poplave.",
+      "effective": "2026-12-20T09:14:42+01:00",
+      "event": "Žuto upozorenje za kišu",
+      "expires": "2026-12-21T23:59:59+01:00",
+      "instruction": "BUDITE NA OPREZU i svjesni mogućnosti lokaliziranog poplavljivanja manjeg broja građevina uz lokalni prekid aktivnosti na otvorenom. Očekuju se teški uvjeti za vožnju zbog smanjene vidljivosti te mokrih kolnika.",
+      "language": "hr-HR",
+      "onset": "2026-12-21T00:00:00+01:00",
+      "parameter": [
+       {
+        "value": "10; Rain",
+        "valueName": "awareness_type"
+       },
+       {
+        "value": "2; yellow; Moderate",
+        "valueName": "awareness_level"
+       }
+      ],
+      "responseType": [
+       "Monitor"
+      ],
+      "senderName": "DHMZ - Državni hidrometeorološki zavod",
+      "severity": "Moderate",
+      "urgency": "Future"
+     },
+     {
+      "area": [
+       {
+        "altitude": 0.0,
+        "areaDesc": "Zadarska",
+        "ceiling": 3609.0,
+        "geocode": [
+         {
+          "value": "HR023",
+          "valueName": "EMMA_ID"
+         },
+         {
+          "value": "HR033",
+          "valueName": "NUTS3"
+         }
+        ]
+       }
+      ],
+      "category": [
+       "Met"
+      ],
+      "certainty": "Likely",
+      "description": "Heavy rain locally. Flash and urban floods are possible.",
+      "effective": "2026-12-20T09:14:42+01:00",
+      "event": "Yellow rain warning",
+      "expires": "2026-12-21T23:59:59+01:00",
+      "instruction": "STAY ALERT and be aware of the possibility of localised flooding of a minor number of buildings and local interruption in outdoor activities. Difficult driving conditions are expected due to reduced visibility and wet roads.",
+      "language": "en-GB",
+      "onset": "2026-12-21T00:00:00+01:00",
+      "parameter": [
+       {
+        "value": "10; Rain",
+        "valueName": "awareness_type"
+       },
+       {
+        "value": "2; yellow; Moderate",
+        "valueName": "awareness_level"
+       }
+      ],
+      "responseType": [
+       "Monitor"
+      ],
+      "senderName": "DHMZ - Croatian Meteorological and Hydrological Service",
+      "severity": "Moderate",
+      "urgency": "Future"
+     }
+    ],
+    "msgType": "Alert",
+    "scope": "Public",
+    "sender": "https://meteo.hr",
+    "sent": "2026-12-20T09:14:42+01:00",
+    "status": "Actual"
+   },
+   "uuid": "7d57c922-7222-4b27-b551-6db56a93728d"
+  },
+  {
+   "alert": {
+    "identifier": "2.49.0.0.191.0.HR.261220091442_1_002_yellow_HR025",
+    "incidents": "Alert",
+    "info": [
+     {
+      "area": [
+       {
+        "altitude": 0.0,
+        "areaDesc": "Šibensko-kninska",
+        "ceiling": 3609.0,
+        "geocode": [
+         {
+          "value": "HR025",
+          "valueName": "EMMA_ID"
+         },
+         {
+          "value": "HR034",
+          "valueName": "NUTS3"
+         }
+        ]
+       }
+      ],
+      "category": [
+       "Met"
+      ],
+      "certainty": "Likely",
+      "description": "Lokalno obilna kiša.",
+      "effective": "2026-12-20T09:14:42+01:00",
+      "event": "Žuto upozorenje za kišu",
+      "expires": "2026-12-21T23:59:59+01:00",
+      "instruction": "BUDITE NA OPREZU i svjesni mogućnosti lokaliziranog poplavljivanja manjeg broja građevina uz lokalni prekid aktivnosti na otvorenom. Očekuju se teški uvjeti za vožnju zbog smanjene vidljivosti te mokrih kolnika.",
+      "language": "hr-HR",
+      "onset": "2026-12-21T02:00:00+01:00",
+      "parameter": [
+       {
+        "value": "10; Rain",
+        "valueName": "awareness_type"
+       },
+       {
+        "value": "2; yellow; Moderate",
+        "valueName": "awareness_level"
+       }
+      ],
+      "responseType": [
+       "Monitor"
+      ],
+      "senderName": "DHMZ - Državni hidrometeorološki zavod",
+      "severity": "Moderate",
+      "urgency": "Future"
+     },
+     {
+      "area": [
+       {
+        "altitude": 0.0,
+        "areaDesc": "Šibensko-kninska",
+        "ceiling": 3609.0,
+        "geocode": [
+         {
+          "value": "HR025",
+          "valueName": "EMMA_ID"
+         },
+         {
+          "value": "HR034",
+          "valueName": "NUTS3"
+         }
+        ]
+       }
+      ],
+      "category": [
+       "Met"
+      ],
+      "certainty": "Likely",
+      "description": "Heavy rain locally.",
+      "effective": "2026-12-20T09:14:42+01:00",
+      "event": "Yellow rain warning",
+      "expires": "2026-12-21T23:59:59+01:00",
+      "instruction": "STAY ALERT and be aware of the possibility of localised flooding of a minor number of buildings and local interruption in outdoor activities. Difficult driving conditions are expected due to reduced visibility and wet roads.",
+      "language": "en-GB",
+      "onset": "2026-12-21T02:00:00+01:00",
+      "parameter": [
+       {
+        "value": "10; Rain",
+        "valueName": "awareness_type"
+       },
+       {
+        "value": "2; yellow; Moderate",
+        "valueName": "awareness_level"
+       }
+      ],
+      "responseType": [
+       "Monitor"
+      ],
+      "senderName": "DHMZ - Croatian Meteorological and Hydrological Service",
+      "severity": "Moderate",
+      "urgency": "Future"
+     }
+    ],
+    "msgType": "Alert",
+    "scope": "Public",
+    "sender": "https://meteo.hr",
+    "sent": "2026-12-20T09:14:42+01:00",
+    "status": "Actual"
+   },
+   "uuid": "0df87fce-e736-4ec7-8e59-af9b27cd531b"
+  },
+  {
+   "alert": {
+    "identifier": "2.49.0.0.191.0.HR.261220091442_1_003_yellow_HR027",
+    "incidents": "Alert",
+    "info": [
+     {
+      "area": [
+       {
+        "altitude": 0.0,
+        "areaDesc": "Splitsko-dalmatinska",
+        "ceiling": 3609.0,
+        "geocode": [
+         {
+          "value": "HR027",
+          "valueName": "EMMA_ID"
+         },
+         {
+          "value": "HR035",
+          "valueName": "NUTS3"
+         }
+        ]
+       }
+      ],
+      "category": [
+       "Met"
+      ],
+      "certainty": "Likely",
+      "description": "Lokalno obilna kiša.",
+      "effective": "2026-12-20T09:14:42+01:00",
+      "event": "Žuto upozorenje za kišu",
+      "expires": "2026-12-21T23:59:59+01:00",
+      "instruction": "BUDITE NA OPREZU i svjesni mogućnosti lokaliziranog poplavljivanja manjeg broja građevina uz lokalni prekid aktivnosti na otvorenom. Očekuju se teški uvjeti za vožnju zbog smanjene vidljivosti te mokrih kolnika.",
+      "language": "hr-HR",
+      "onset": "2026-12-21T03:00:00+01:00",
+      "parameter": [
+       {
+        "value": "10; Rain",
+        "valueName": "awareness_type"
+       },
+       {
+        "value": "2; yellow; Moderate",
+        "valueName": "awareness_level"
+       }
+      ],
+      "responseType": [
+       "Monitor"
+      ],
+      "senderName": "DHMZ - Državni hidrometeorološki zavod",
+      "severity": "Moderate",
+      "urgency": "Future"
+     },
+     {
+      "area": [
+       {
+        "altitude": 0.0,
+        "areaDesc": "Splitsko-dalmatinska",
+        "ceiling": 3609.0,
+        "geocode": [
+         {
+          "value": "HR027",
+          "valueName": "EMMA_ID"
+         },
+         {
+          "value": "HR035",
+          "valueName": "NUTS3"
+         }
+        ]
+       }
+      ],
+      "category": [
+       "Met"
+      ],
+      "certainty": "Likely",
+      "description": "Heavy rain locally.",
+      "effective": "2026-12-20T09:14:42+01:00",
+      "event": "Yellow rain warning",
+      "expires": "2026-12-21T23:59:59+01:00",
+      "instruction": "STAY ALERT and be aware of the possibility of localised flooding of a minor number of buildings and local interruption in outdoor activities. Difficult driving conditions are expected due to reduced visibility and wet roads.",
+      "language": "en-GB",
+      "onset": "2026-12-21T03:00:00+01:00",
+      "parameter": [
+       {
+        "value": "10; Rain",
+        "valueName": "awareness_type"
+       },
+       {
+        "value": "2; yellow; Moderate",
+        "valueName": "awareness_level"
+       }
+      ],
+      "responseType": [
+       "Monitor"
+      ],
+      "senderName": "DHMZ - Croatian Meteorological and Hydrological Service",
+      "severity": "Moderate",
+      "urgency": "Future"
+     }
+    ],
+    "msgType": "Alert",
+    "scope": "Public",
+    "sender": "https://meteo.hr",
+    "sent": "2026-12-20T09:14:42+01:00",
+    "status": "Actual"
+   },
+   "uuid": "63cd8c6f-92ce-4168-9572-5c16963a0fcc"
+  },
+  {
+   "alert": {
+    "identifier": "2.49.0.0.191.0.HR.261220091442_1_004_yellow_HR029",
+    "incidents": "Alert",
+    "info": [
+     {
+      "area": [
+       {
+        "altitude": 0.0,
+        "areaDesc": "Dubrovačko-neretvanska",
+        "ceiling": 3609.0,
+        "geocode": [
+         {
+          "value": "HR029",
+          "valueName": "EMMA_ID"
+         },
+         {
+          "value": "HR037",
+          "valueName": "NUTS3"
+         }
+        ]
+       }
+      ],
+      "category": [
+       "Met"
+      ],
+      "certainty": "Likely",
+      "description": "Lokalno obilna kiša.",
+      "effective": "2026-12-20T09:14:42+01:00",
+      "event": "Žuto upozorenje za kišu",
+      "expires": "2026-12-21T23:59:59+01:00",
+      "instruction": "BUDITE NA OPREZU i svjesni mogućnosti lokaliziranog poplavljivanja manjeg broja građevina uz lokalni prekid aktivnosti na otvorenom. Očekuju se teški uvjeti za vožnju zbog smanjene vidljivosti te mokrih kolnika.",
+      "language": "hr-HR",
+      "onset": "2026-12-21T03:00:00+01:00",
+      "parameter": [
+       {
+        "value": "10; Rain",
+        "valueName": "awareness_type"
+       },
+       {
+        "value": "2; yellow; Moderate",
+        "valueName": "awareness_level"
+       }
+      ],
+      "responseType": [
+       "Monitor"
+      ],
+      "senderName": "DHMZ - Državni hidrometeorološki zavod",
+      "severity": "Moderate",
+      "urgency": "Future"
+     },
+     {
+      "area": [
+       {
+        "altitude": 0.0,
+        "areaDesc": "Dubrovačko-neretvanska",
+        "ceiling": 3609.0,
+        "geocode": [
+         {
+          "value": "HR029",
+          "valueName": "EMMA_ID"
+         },
+         {
+          "value": "HR037",
+          "valueName": "NUTS3"
+         }
+        ]
+       }
+      ],
+      "category": [
+       "Met"
+      ],
+      "certainty": "Likely",
+      "description": "Heavy rain locally.",
+      "effective": "2026-12-20T09:14:42+01:00",
+      "event": "Yellow rain warning",
+      "expires": "2026-12-21T23:59:59+01:00",
+      "instruction": "STAY ALERT and be aware of the possibility of localised flooding of a minor number of buildings and local interruption in outdoor activities. Difficult driving conditions are expected due to reduced visibility and wet roads.",
+      "language": "en-GB",
+      "onset": "2026-12-21T03:00:00+01:00",
+      "parameter": [
+       {
+        "value": "10; Rain",
+        "valueName": "awareness_type"
+       },
+       {
+        "value": "2; yellow; Moderate",
+        "valueName": "awareness_level"
+       }
+      ],
+      "responseType": [
+       "Monitor"
+      ],
+      "senderName": "DHMZ - Croatian Meteorological and Hydrological Service",
+      "severity": "Moderate",
+      "urgency": "Future"
+     }
+    ],
+    "msgType": "Alert",
+    "scope": "Public",
+    "sender": "https://meteo.hr",
+    "sent": "2026-12-20T09:14:42+01:00",
+    "status": "Actual"
+   },
+   "uuid": "80a91697-d5c5-40c8-8bd9-cff88b0e04b0"
+  },
+  {
+   "alert": {
+    "identifier": "2.49.0.0.191.0.HR.261220091442_1_005_yellow_HR028",
+    "incidents": "Alert",
+    "info": [
+     {
+      "area": [
+       {
+        "altitude": 0.0,
+        "areaDesc": "Istarska",
+        "ceiling": 3609.0,
+        "geocode": [
+         {
+          "value": "HR028",
+          "valueName": "EMMA_ID"
+         },
+         {
+          "value": "HR036",
+          "valueName": "NUTS3"
+         }
+        ]
+       }
+      ],
+      "category": [
+       "Met"
+      ],
+      "certainty": "Likely",
+      "description": "Lokalno obilna kiša.",
+      "effective": "2026-12-20T09:14:42+01:00",
+      "event": "Žuto upozorenje za kišu",
+      "expires": "2026-12-20T23:59:59+01:00",
+      "instruction": "BUDITE NA OPREZU i svjesni mogućnosti lokaliziranog poplavljivanja manjeg broja građevina uz lokalni prekid aktivnosti na otvorenom. Očekuju se teški uvjeti za vožnju zbog smanjene vidljivosti te mokrih kolnika.",
+      "language": "hr-HR",
+      "onset": "2026-12-20T09:14:36+01:00",
+      "parameter": [
+       {
+        "value": "10; Rain",
+        "valueName": "awareness_type"
+       },
+       {
+        "value": "2; yellow; Moderate",
+        "valueName": "awareness_level"
+       }
+      ],
+      "responseType": [
+       "Monitor"
+      ],
+      "senderName": "DHMZ - Državni hidrometeorološki zavod",
+      "severity": "Moderate",
+      "urgency": "Immediate"
+     },
+     {
+      "area": [
+       {
+        "altitude": 0.0,
+        "areaDesc": "Istarska",
+        "ceiling": 3609.0,
+        "geocode": [
+         {
+          "value": "HR028",
+          "valueName": "EMMA_ID"
+         },
+         {
+          "value": "HR036",
+          "valueName": "NUTS3"
+         }
+        ]
+       }
+      ],
+      "category": [
+       "Met"
+      ],
+      "certainty": "Likely",
+      "description": "Heavy rain locally.",
+      "effective": "2026-12-20T09:14:42+01:00",
+      "event": "Yellow rain warning",
+      "expires": "2026-12-20T23:59:59+01:00",
+      "instruction": "STAY ALERT and be aware of the possibility of localised flooding of a minor number of buildings and local interruption in outdoor activities. Difficult driving conditions are expected due to reduced visibility and wet roads.",
+      "language": "en-GB",
+      "onset": "2026-12-20T09:14:36+01:00",
+      "parameter": [
+       {
+        "value": "10; Rain",
+        "valueName": "awareness_type"
+       },
+       {
+        "value": "2; yellow; Moderate",
+        "valueName": "awareness_level"
+       }
+      ],
+      "responseType": [
+       "Monitor"
+      ],
+      "senderName": "DHMZ - Croatian Meteorological and Hydrological Service",
+      "severity": "Moderate",
+      "urgency": "Immediate"
+     }
+    ],
+    "msgType": "Alert",
+    "scope": "Public",
+    "sender": "https://meteo.hr",
+    "sent": "2026-12-20T09:14:42+01:00",
+    "status": "Actual"
+   },
+   "uuid": "1164910d-4a0b-432e-953e-54fb53e8cdbf"
+  },
+  {
+   "alert": {
+    "identifier": "2.49.0.0.191.0.HR.261220091442_1_006_orange_HR018",
+    "incidents": "Alert",
+    "info": [
+     {
+      "area": [
+       {
+        "altitude": 0.0,
+        "areaDesc": "Primorsko-goranska",
+        "ceiling": 3609.0,
+        "geocode": [
+         {
+          "value": "HR018",
+          "valueName": "EMMA_ID"
+         },
+         {
+          "value": "HR031",
+          "valueName": "NUTS3"
+         }
+        ]
+       }
+      ],
+      "category": [
+       "Met"
+      ],
+      "certainty": "Likely",
+      "description": "Mjestimice obilna kiša.",
+      "effective": "2026-12-20T09:14:42+01:00",
+      "event": "Narančasto upozorenje za kišu",
+      "expires": "2026-12-20T23:59:59+01:00",
+      "instruction": "BUDITE SPREMNI zaštititi sebe i svoju imovinu. Moguće je poplavljivanje imovine i prometne mreže. Također je moguć prekid opskrbe energijom, prekid komunikacijske mreže kao i opskrbe vodom. Opasni uvjeti za vožnju zbog smanjene vidljivosti te proklizavanja na mokrim kolnicima.",
+      "language": "hr-HR",
+      "onset": "2026-12-20T09:14:36+01:00",
+      "parameter": [
+       {
+        "value": "10; Rain",
+        "valueName": "awareness_type"
+       },
+       {
+        "value": "3; orange; Severe",
+        "valueName": "awareness_level"
+       }
+      ],
+      "responseType": [
+       "Monitor"
+      ],
+      "senderName": "DHMZ - Državni hidrometeorološki zavod",
+      "severity": "Severe",
+      "urgency": "Immediate"
+     },
+     {
+      "area": [
+       {
+        "altitude": 0.0,
+        "areaDesc": "Primorsko-goranska",
+        "ceiling": 3609.0,
+        "geocode": [
+         {
+          "value": "HR018",
+          "valueName": "EMMA_ID"
+         },
+         {
+          "value": "HR031",
+          "valueName": "NUTS3"
+         }
+        ]
+       }
+      ],
+      "category": [
+       "Met"
+      ],
+      "certainty": "Likely",
+      "description": "Occasional heavy rain.",
+      "effective": "2026-12-20T09:14:42+01:00",
+      "event": "Orange rain warning",
+      "expires": "2026-12-20T23:59:59+01:00",
+      "instruction": "BE PREPARED to protect yourself and your property. Flooding of properties and of the traffic network is possible. Power outages, communication network failures and water supply interruptions are also possible. Difficult driving conditions caused by reduced visibility and wet and slippery roads.",
+      "language": "en-GB",
+      "onset": "2026-12-20T09:14:36+01:00",
+      "parameter": [
+       {
+        "value": "10; Rain",
+        "valueName": "awareness_type"
+       },
+       {
+        "value": "3; orange; Severe",
+        "valueName": "awareness_level"
+       }
+      ],
+      "responseType": [
+       "Monitor"
+      ],
+      "senderName": "DHMZ - Croatian Meteorological and Hydrological Service",
+      "severity": "Severe",
+      "urgency": "Immediate"
+     }
+    ],
+    "msgType": "Alert",
+    "scope": "Public",
+    "sender": "https://meteo.hr",
+    "sent": "2026-12-20T09:14:42+01:00",
+    "status": "Actual"
+   },
+   "uuid": "938c973d-f118-4765-8d90-246ad0bad26b"
+  },
+  {
+   "alert": {
+    "identifier": "2.49.0.0.191.0.HR.261220091442_1_007_orange_HR019",
+    "incidents": "Alert",
+    "info": [
+     {
+      "area": [
+       {
+        "altitude": 0.0,
+        "areaDesc": "Ličko-senjska",
+        "ceiling": 3609.0,
+        "geocode": [
+         {
+          "value": "HR019",
+          "valueName": "EMMA_ID"
+         },
+         {
+          "value": "HR032",
+          "valueName": "NUTS3"
+         }
+        ]
+       }
+      ],
+      "category": [
+       "Met"
+      ],
+      "certainty": "Likely",
+      "description": "Mjestimice obilna kiša.",
+      "effective": "2026-12-20T09:14:42+01:00",
+      "event": "Narančasto upozorenje za kišu",
+      "expires": "2026-12-20T23:59:59+01:00",
+      "instruction": "BUDITE SPREMNI zaštititi sebe i svoju imovinu. Moguće je poplavljivanje imovine i prometne mreže. Također je moguć prekid opskrbe energijom, prekid komunikacijske mreže kao i opskrbe vodom. Opasni uvjeti za vožnju zbog smanjene vidljivosti te proklizavanja na mokrim kolnicima.",
+      "language": "hr-HR",
+      "onset": "2026-12-20T09:14:36+01:00",
+      "parameter": [
+       {
+        "value": "10; Rain",
+        "valueName": "awareness_type"
+       },
+       {
+        "value": "3; orange; Severe",
+        "valueName": "awareness_level"
+       }
+      ],
+      "responseType": [
+       "Monitor"
+      ],
+      "senderName": "DHMZ - Državni hidrometeorološki zavod",
+      "severity": "Severe",
+      "urgency": "Immediate"
+     },
+     {
+      "area": [
+       {
+        "altitude": 0.0,
+        "areaDesc": "Ličko-senjska",
+        "ceiling": 3609.0,
+        "geocode": [
+         {
+          "value": "HR019",
+          "valueName": "EMMA_ID"
+         },
+         {
+          "value": "HR032",
+          "valueName": "NUTS3"
+         }
+        ]
+       }
+      ],
+      "category": [
+       "Met"
+      ],
+      "certainty": "Likely",
+      "description": "Occasional heavy rain.",
+      "effective": "2026-12-20T09:14:42+01:00",
+      "event": "Orange rain warning",
+      "expires": "2026-12-20T23:59:59+01:00",
+      "instruction": "BE PREPARED to protect yourself and your property. Flooding of properties and of the traffic network is possible. Power outages, communication network failures and water supply interruptions are also possible. Difficult driving conditions caused by reduced visibility and wet and slippery roads.",
+      "language": "en-GB",
+      "onset": "2026-12-20T09:14:36+01:00",
+      "parameter": [
+       {
+        "value": "10; Rain",
+        "valueName": "awareness_type"
+       },
+       {
+        "value": "3; orange; Severe",
+        "valueName": "awareness_level"
+       }
+      ],
+      "responseType": [
+       "Monitor"
+      ],
+      "senderName": "DHMZ - Croatian Meteorological and Hydrological Service",
+      "severity": "Severe",
+      "urgency": "Immediate"
+     }
+    ],
+    "msgType": "Alert",
+    "scope": "Public",
+    "sender": "https://meteo.hr",
+    "sent": "2026-12-20T09:14:42+01:00",
+    "status": "Actual"
+   },
+   "uuid": "7a81d6de-e888-444f-851b-642e5667278e"
+  },
+  {
+   "alert": {
+    "identifier": "2.49.0.0.191.0.HR.261220152130_0_000_yellow_HR018",
+    "incidents": "Alert",
+    "info": [
+     {
+      "area": [
+       {
+        "areaDesc": "Primorsko-goranska",
+        "geocode": [
+         {
+          "value": "HR018",
+          "valueName": "EMMA_ID"
+         },
+         {
+          "value": "HR031",
+          "valueName": "NUTS3"
+         }
+        ]
+       }
+      ],
+      "category": [
+       "Met"
+      ],
+      "certainty": "Likely",
+      "description": "Na obali i otocima jako do olujno jugo i južni vjetar, u gorju jak jugozapadnjak s olujnim udarima.",
+      "effective": "2026-12-20T15:21:30+01:00",
+      "event": "Žuto upozorenje za vjetar",
+      "expires": "2026-12-20T23:59:59+01:00",
+      "instruction": "BUDITE NA OPREZU zbog krhotina koje lete nošene jakim vjetrom. Mogući su lokalizirani prekidi u aktivnostima na otvorenom.",
+      "language": "hr-HR",
+      "onset": "2026-12-20T18:00:00+01:00",
+      "parameter": [
+       {
+        "value": "1; Wind",
+        "valueName": "awareness_type"
+       },
+       {
+        "value": "2; yellow; Moderate",
+        "valueName": "awareness_level"
+       }
+      ],
+      "responseType": [
+       "Monitor"
+      ],
+      "senderName": "DHMZ - Državni hidrometeorološki zavod",
+      "severity": "Moderate",
+      "urgency": "Future"
+     },
+     {
+      "area": [
+       {
+        "areaDesc": "Primorsko-goranska",
+        "geocode": [
+         {
+          "value": "HR018",
+          "valueName": "EMMA_ID"
+         },
+         {
+          "value": "HR031",
+          "valueName": "NUTS3"
+         }
+        ]
+       }
+      ],
+      "category": [
+       "Met"
+      ],
+      "certainty": "Likely",
+      "description": "On the coast strong and gale force jugo (SE wind) and S wind, in the mountains SW wind.",
+      "effective": "2026-12-20T15:21:30+01:00",
+      "event": "Yellow wind warning",
+      "expires": "2026-12-20T23:59:59+01:00",
+      "instruction": "STAY ALERT for debris carried by strong winds. Debris and tree branches carried by the wind may cause localised interruptions in outdoor activities.",
+      "language": "en-GB",
+      "onset": "2026-12-20T18:00:00+01:00",
+      "parameter": [
+       {
+        "value": "1; Wind",
+        "valueName": "awareness_type"
+       },
+       {
+        "value": "2; yellow; Moderate",
+        "valueName": "awareness_level"
+       }
+      ],
+      "responseType": [
+       "Monitor"
+      ],
+      "senderName": "DHMZ - Croatian Meteorological and Hydrological Service",
+      "severity": "Moderate",
+      "urgency": "Future"
+     }
+    ],
+    "msgType": "Alert",
+    "scope": "Public",
+    "sender": "https://meteo.hr",
+    "sent": "2026-12-20T15:21:30+01:00",
+    "status": "Actual"
+   },
+   "uuid": "e1f8efe9-27b9-41b3-8b62-dafb8bd2aef4"
+  },
+  {
+   "alert": {
+    "identifier": "2.49.0.0.191.0.HR.261220152130_0_001_yellow_HR019",
+    "incidents": "Alert",
+    "info": [
+     {
+      "area": [
+       {
+        "areaDesc": "Ličko-senjska",
+        "geocode": [
+         {
+          "value": "HR019",
+          "valueName": "EMMA_ID"
+         },
+         {
+          "value": "HR032",
+          "valueName": "NUTS3"
+         }
+        ]
+       }
+      ],
+      "category": [
+       "Met"
+      ],
+      "certainty": "Likely",
+      "description": "Na obali i otocima jako do olujno jugo.",
+      "effective": "2026-12-20T15:21:30+01:00",
+      "event": "Žuto upozorenje za vjetar",
+      "expires": "2026-12-21T01:59:59+01:00",
+      "instruction": "BUDITE NA OPREZU zbog krhotina koje lete nošene jakim vjetrom. Mogući su lokalizirani prekidi u aktivnostima na otvorenom.",
+      "language": "hr-HR",
+      "onset": "2026-12-20T18:00:00+01:00",
+      "parameter": [
+       {
+        "value": "1; Wind",
+        "valueName": "awareness_type"
+       },
+       {
+        "value": "2; yellow; Moderate",
+        "valueName": "awareness_level"
+       }
+      ],
+      "responseType": [
+       "Monitor"
+      ],
+      "senderName": "DHMZ - Državni hidrometeorološki zavod",
+      "severity": "Moderate",
+      "urgency": "Future"
+     },
+     {
+      "area": [
+       {
+        "areaDesc": "Ličko-senjska",
+        "geocode": [
+         {
+          "value": "HR019",
+          "valueName": "EMMA_ID"
+         },
+         {
+          "value": "HR032",
+          "valueName": "NUTS3"
+         }
+        ]
+       }
+      ],
+      "category": [
+       "Met"
+      ],
+      "certainty": "Likely",
+      "description": "Strong jugo (SE wind) with gale force gusts along the coast and on the islands.",
+      "effective": "2026-12-20T15:21:30+01:00",
+      "event": "Yellow wind warning",
+      "expires": "2026-12-21T01:59:59+01:00",
+      "instruction": "STAY ALERT for debris carried by strong winds. Debris and tree branches carried by the wind may cause localised interruptions in outdoor activities.",
+      "language": "en-GB",
+      "onset": "2026-12-20T18:00:00+01:00",
+      "parameter": [
+       {
+        "value": "1; Wind",
+        "valueName": "awareness_type"
+       },
+       {
+        "value": "2; yellow; Moderate",
+        "valueName": "awareness_level"
+       }
+      ],
+      "responseType": [
+       "Monitor"
+      ],
+      "senderName": "DHMZ - Croatian Meteorological and Hydrological Service",
+      "severity": "Moderate",
+      "urgency": "Future"
+     }
+    ],
+    "msgType": "Alert",
+    "scope": "Public",
+    "sender": "https://meteo.hr",
+    "sent": "2026-12-20T15:21:30+01:00",
+    "status": "Actual"
+   },
+   "uuid": "50aa21f4-79d9-4e27-b5bf-89a8ea304102"
+  },
+  {
+   "alert": {
+    "identifier": "2.49.0.0.191.0.HR.261220152130_0_004_yellow_HR027",
+    "incidents": "Alert",
+    "info": [
+     {
+      "area": [
+       {
+        "areaDesc": "Splitsko-dalmatinska",
+        "geocode": [
+         {
+          "value": "HR027",
+          "valueName": "EMMA_ID"
+         },
+         {
+          "value": "HR035",
+          "valueName": "NUTS3"
+         }
+        ]
+       }
+      ],
+      "category": [
+       "Met"
+      ],
+      "certainty": "Likely",
+      "description": "Jako do olujno jugo.",
+      "effective": "2026-12-20T15:21:30+01:00",
+      "event": "Žuto upozorenje za vjetar",
+      "expires": "2026-12-21T11:59:59+01:00",
+      "instruction": "BUDITE NA OPREZU zbog krhotina koje lete nošene jakim vjetrom. Mogući su lokalizirani prekidi u aktivnostima na otvorenom.",
+      "language": "hr-HR",
+      "onset": "2026-12-20T20:00:00+01:00",
+      "parameter": [
+       {
+        "value": "1; Wind",
+        "valueName": "awareness_type"
+       },
+       {
+        "value": "2; yellow; Moderate",
+        "valueName": "awareness_level"
+       }
+      ],
+      "responseType": [
+       "Monitor"
+      ],
+      "senderName": "DHMZ - Državni hidrometeorološki zavod",
+      "severity": "Moderate",
+      "urgency": "Future"
+     },
+     {
+      "area": [
+       {
+        "areaDesc": "Splitsko-dalmatinska",
+        "geocode": [
+         {
+          "value": "HR027",
+          "valueName": "EMMA_ID"
+         },
+         {
+          "value": "HR035",
+          "valueName": "NUTS3"
+         }
+        ]
+       }
+      ],
+      "category": [
+       "Met"
+      ],
+      "certainty": "Likely",
+      "description": "Strong jugo (SE wind) with gale force gusts.",
+      "effective": "2026-12-20T15:21:30+01:00",
+      "event": "Yellow wind warning",
+      "expires": "2026-12-21T11:59:59+01:00",
+      "instruction": "STAY ALERT for debris carried by strong winds. Debris and tree branches carried by the wind may cause localised interruptions in outdoor activities.",
+      "language": "en-GB",
+      "onset": "2026-12-20T20:00:00+01:00",
+      "parameter": [
+       {
+        "value": "1; Wind",
+        "valueName": "awareness_type"
+       },
+       {
+        "value": "2; yellow; Moderate",
+        "valueName": "awareness_level"
+       }
+      ],
+      "responseType": [
+       "Monitor"
+      ],
+      "senderName": "DHMZ - Croatian Meteorological and Hydrological Service",
+      "severity": "Moderate",
+      "urgency": "Future"
+     }
+    ],
+    "msgType": "Alert",
+    "scope": "Public",
+    "sender": "https://meteo.hr",
+    "sent": "2026-12-20T15:21:30+01:00",
+    "status": "Actual"
+   },
+   "uuid": "18fd0de2-d2cd-48d0-9f18-fd9656c84471"
+  },
+  {
+   "alert": {
+    "identifier": "2.49.0.0.191.0.HR.261220152130_0_002_yellow_HR023",
+    "incidents": "Alert",
+    "info": [
+     {
+      "area": [
+       {
+        "areaDesc": "Zadarska",
+        "geocode": [
+         {
+          "value": "HR023",
+          "valueName": "EMMA_ID"
+         },
+         {
+          "value": "HR033",
+          "valueName": "NUTS3"
+         }
+        ]
+       }
+      ],
+      "category": [
+       "Met"
+      ],
+      "certainty": "Likely",
+      "description": "Jako do olujno jugo.",
+      "effective": "2026-12-20T15:21:30+01:00",
+      "event": "Žuto upozorenje za vjetar",
+      "expires": "2026-12-21T05:59:59+01:00",
+      "instruction": "BUDITE NA OPREZU zbog krhotina koje lete nošene jakim vjetrom. Mogući su lokalizirani prekidi u aktivnostima na otvorenom.",
+      "language": "hr-HR",
+      "onset": "2026-12-20T20:00:00+01:00",
+      "parameter": [
+       {
+        "value": "1; Wind",
+        "valueName": "awareness_type"
+       },
+       {
+        "value": "2; yellow; Moderate",
+        "valueName": "awareness_level"
+       }
+      ],
+      "responseType": [
+       "Monitor"
+      ],
+      "senderName": "DHMZ - Državni hidrometeorološki zavod",
+      "severity": "Moderate",
+      "urgency": "Future"
+     },
+     {
+      "area": [
+       {
+        "areaDesc": "Zadarska",
+        "geocode": [
+         {
+          "value": "HR023",
+          "valueName": "EMMA_ID"
+         },
+         {
+          "value": "HR033",
+          "valueName": "NUTS3"
+         }
+        ]
+       }
+      ],
+      "category": [
+       "Met"
+      ],
+      "certainty": "Likely",
+      "description": "Strong jugo (SE wind) with gale force gusts.",
+      "effective": "2026-12-20T15:21:30+01:00",
+      "event": "Yellow wind warning",
+      "expires": "2026-12-21T05:59:59+01:00",
+      "instruction": "STAY ALERT for debris carried by strong winds. Debris and tree branches carried by the wind may cause localised interruptions in outdoor activities.",
+      "language": "en-GB",
+      "onset": "2026-12-20T20:00:00+01:00",
+      "parameter": [
+       {
+        "value": "1; Wind",
+        "valueName": "awareness_type"
+       },
+       {
+        "value": "2; yellow; Moderate",
+        "valueName": "awareness_level"
+       }
+      ],
+      "responseType": [
+       "Monitor"
+      ],
+      "senderName": "DHMZ - Croatian Meteorological and Hydrological Service",
+      "severity": "Moderate",
+      "urgency": "Future"
+     }
+    ],
+    "msgType": "Alert",
+    "scope": "Public",
+    "sender": "https://meteo.hr",
+    "sent": "2026-12-20T15:21:30+01:00",
+    "status": "Actual"
+   },
+   "uuid": "80af15d7-a99e-4211-b534-28992055166a"
+  },
+  {
+   "alert": {
+    "identifier": "2.49.0.0.191.0.HR.261220152130_0_003_yellow_HR025",
+    "incidents": "Alert",
+    "info": [
+     {
+      "area": [
+       {
+        "areaDesc": "Šibensko-kninska",
+        "geocode": [
+         {
+          "value": "HR025",
+          "valueName": "EMMA_ID"
+         },
+         {
+          "value": "HR034",
+          "valueName": "NUTS3"
+         }
+        ]
+       }
+      ],
+      "category": [
+       "Met"
+      ],
+      "certainty": "Likely",
+      "description": "Jako do olujno jugo.",
+      "effective": "2026-12-20T15:21:30+01:00",
+      "event": "Žuto upozorenje za vjetar",
+      "expires": "2026-12-21T08:59:59+01:00",
+      "instruction": "BUDITE NA OPREZU zbog krhotina koje lete nošene jakim vjetrom. Mogući su lokalizirani prekidi u aktivnostima na otvorenom.",
+      "language": "hr-HR",
+      "onset": "2026-12-20T19:00:00+01:00",
+      "parameter": [
+       {
+        "value": "1; Wind",
+        "valueName": "awareness_type"
+       },
+       {
+        "value": "2; yellow; Moderate",
+        "valueName": "awareness_level"
+       }
+      ],
+      "responseType": [
+       "Monitor"
+      ],
+      "senderName": "DHMZ - Državni hidrometeorološki zavod",
+      "severity": "Moderate",
+      "urgency": "Future"
+     },
+     {
+      "area": [
+       {
+        "areaDesc": "Šibensko-kninska",
+        "geocode": [
+         {
+          "value": "HR025",
+          "valueName": "EMMA_ID"
+         },
+         {
+          "value": "HR034",
+          "valueName": "NUTS3"
+         }
+        ]
+       }
+      ],
+      "category": [
+       "Met"
+      ],
+      "certainty": "Likely",
+      "description": "Strong jugo (SE wind) with gale force gusts.",
+      "effective": "2026-12-20T15:21:30+01:00",
+      "event": "Yellow wind warning",
+      "expires": "2026-12-21T08:59:59+01:00",
+      "instruction": "STAY ALERT for debris carried by strong winds. Debris and tree branches carried by the wind may cause localised interruptions in outdoor activities.",
+      "language": "en-GB",
+      "onset": "2026-12-20T19:00:00+01:00",
+      "parameter": [
+       {
+        "value": "1; Wind",
+        "valueName": "awareness_type"
+       },
+       {
+        "value": "2; yellow; Moderate",
+        "valueName": "awareness_level"
+       }
+      ],
+      "responseType": [
+       "Monitor"
+      ],
+      "senderName": "DHMZ - Croatian Meteorological and Hydrological Service",
+      "severity": "Moderate",
+      "urgency": "Future"
+     }
+    ],
+    "msgType": "Alert",
+    "scope": "Public",
+    "sender": "https://meteo.hr",
+    "sent": "2026-12-20T15:21:30+01:00",
+    "status": "Actual"
+   },
+   "uuid": "9af6fb86-f031-4c0b-bfc9-98a15cec93bc"
+  },
+  {
+   "alert": {
+    "identifier": "2.49.0.0.191.0.HR.261220152130_0_006_yellow_HR029",
+    "incidents": "Alert",
+    "info": [
+     {
+      "area": [
+       {
+        "areaDesc": "Dubrovačko-neretvanska",
+        "geocode": [
+         {
+          "value": "HR029",
+          "valueName": "EMMA_ID"
+         },
+         {
+          "value": "HR037",
+          "valueName": "NUTS3"
+         }
+        ]
+       }
+      ],
+      "category": [
+       "Met"
+      ],
+      "certainty": "Likely",
+      "description": "Jako do olujno jugo.",
+      "effective": "2026-12-20T15:21:30+01:00",
+      "event": "Žuto upozorenje za vjetar",
+      "expires": "2026-12-21T17:59:59+01:00",
+      "instruction": "BUDITE NA OPREZU zbog krhotina koje lete nošene jakim vjetrom. Mogući su lokalizirani prekidi u aktivnostima na otvorenom.",
+      "language": "hr-HR",
+      "onset": "2026-12-21T07:00:00+01:00",
+      "parameter": [
+       {
+        "value": "1; Wind",
+        "valueName": "awareness_type"
+       },
+       {
+        "value": "2; yellow; Moderate",
+        "valueName": "awareness_level"
+       }
+      ],
+      "responseType": [
+       "Monitor"
+      ],
+      "senderName": "DHMZ - Državni hidrometeorološki zavod",
+      "severity": "Moderate",
+      "urgency": "Future"
+     },
+     {
+      "area": [
+       {
+        "areaDesc": "Dubrovačko-neretvanska",
+        "geocode": [
+         {
+          "value": "HR029",
+          "valueName": "EMMA_ID"
+         },
+         {
+          "value": "HR037",
+          "valueName": "NUTS3"
+         }
+        ]
+       }
+      ],
+      "category": [
+       "Met"
+      ],
+      "certainty": "Likely",
+      "description": "Strong jugo (SE wind) with gale force gusts.",
+      "effective": "2026-12-20T15:21:30+01:00",
+      "event": "Yellow wind warning",
+      "expires": "2026-12-21T17:59:59+01:00",
+      "instruction": "STAY ALERT for debris carried by strong winds. Debris and tree branches carried by the wind may cause localised interruptions in outdoor activities.",
+      "language": "en-GB",
+      "onset": "2026-12-21T07:00:00+01:00",
+      "parameter": [
+       {
+        "value": "1; Wind",
+        "valueName": "awareness_type"
+       },
+       {
+        "value": "2; yellow; Moderate",
+        "valueName": "awareness_level"
+       }
+      ],
+      "responseType": [
+       "Monitor"
+      ],
+      "senderName": "DHMZ - Croatian Meteorological and Hydrological Service",
+      "severity": "Moderate",
+      "urgency": "Future"
+     }
+    ],
+    "msgType": "Alert",
+    "scope": "Public",
+    "sender": "https://meteo.hr",
+    "sent": "2026-12-20T15:21:30+01:00",
+    "status": "Actual"
+   },
+   "uuid": "bf2d72da-39a1-4f5b-a696-766ae20f1c59"
+  },
+  {
+   "alert": {
+    "identifier": "2.49.0.0.191.0.HR.261220152130_0_013_orange_HR029",
+    "incidents": "Alert",
+    "info": [
+     {
+      "area": [
+       {
+        "areaDesc": "Dubrovačko-neretvanska",
+        "geocode": [
+         {
+          "value": "HR029",
+          "valueName": "EMMA_ID"
+         },
+         {
+          "value": "HR037",
+          "valueName": "NUTS3"
+         }
+        ]
+       }
+      ],
+      "category": [
+       "Met"
+      ],
+      "certainty": "Likely",
+      "description": "Olujno jugo.",
+      "effective": "2026-12-20T15:21:30+01:00",
+      "event": "Narančasto upozorenje za vjetar",
+      "expires": "2026-12-21T06:59:59+01:00",
+      "instruction": "BUDITE SPREMNI na poremećaje, oštećenja građevinskih konstrukcija i rizik od ozljeda zbog iščupanih stabala, polomljenih grana te letećih krhotina.  Moguć je prekid prometa i prekid opskrbe električnom energijom.",
+      "language": "hr-HR",
+      "onset": "2026-12-20T15:21:24+01:00",
+      "parameter": [
+       {
+        "value": "1; Wind",
+        "valueName": "awareness_type"
+       },
+       {
+        "value": "3; orange; Severe",
+        "valueName": "awareness_level"
+       }
+      ],
+      "responseType": [
+       "Monitor"
+      ],
+      "senderName": "DHMZ - Državni hidrometeorološki zavod",
+      "severity": "Severe",
+      "urgency": "Immediate"
+     },
+     {
+      "area": [
+       {
+        "areaDesc": "Dubrovačko-neretvanska",
+        "geocode": [
+         {
+          "value": "HR029",
+          "valueName": "EMMA_ID"
+         },
+         {
+          "value": "HR037",
+          "valueName": "NUTS3"
+         }
+        ]
+       }
+      ],
+      "category": [
+       "Met"
+      ],
+      "certainty": "Likely",
+      "description": "Gale force jugo (SE wind).",
+      "effective": "2026-12-20T15:21:30+01:00",
+      "event": "Orange wind warning",
+      "expires": "2026-12-21T06:59:59+01:00",
+      "instruction": "BE PREPARED for disruptions, building damage and risk of injury caused by uprooted trees, broken branches and flying debris.  Traffic interruptions and power outages are possible.",
+      "language": "en-GB",
+      "onset": "2026-12-20T15:21:24+01:00",
+      "parameter": [
+       {
+        "value": "1; Wind",
+        "valueName": "awareness_type"
+       },
+       {
+        "value": "3; orange; Severe",
+        "valueName": "awareness_level"
+       }
+      ],
+      "responseType": [
+       "Monitor"
+      ],
+      "senderName": "DHMZ - Croatian Meteorological and Hydrological Service",
+      "severity": "Severe",
+      "urgency": "Immediate"
+     }
+    ],
+    "msgType": "Alert",
+    "scope": "Public",
+    "sender": "https://meteo.hr",
+    "sent": "2026-12-20T15:21:30+01:00",
+    "status": "Actual"
+   },
+   "uuid": "778f506b-f2fa-43a6-a7ec-445b6e87a3e4"
+  }
+ ]
+}

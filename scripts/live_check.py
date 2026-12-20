@@ -31,6 +31,7 @@ dwd = importlib.import_module("ww.providers.dwd")
 geosphere = importlib.import_module("ww.providers.geosphere")
 geo = importlib.import_module("ww.geo")
 imgw = importlib.import_module("ww.providers.imgw")
+meteoalarm = importlib.import_module("ww.providers.meteoalarm")
 shmu = importlib.import_module("ww.providers.shmu")
 shmu_parser = importlib.import_module("ww.providers.shmu_parser")
 
@@ -155,10 +156,76 @@ async def check_at(session: aiohttp.ClientSession) -> list[str]:
     return problems
 
 
+async def _meteoalarm(session: aiohttp.ClientSession, cls, label: str):
+    """Stiahne kanál MeteoAlarmu, overí ho parserom a vráti (provider, dáta, výstrahy)."""
+    provider = cls(session, cls.languages[0])
+    text = await provider._get_text(meteoalarm.API_URL.format(feed=cls.feed))
+    data = provider.parse(text)
+    alerts = [w["alert"] for w in json.loads(text)["warnings"]]
+    problems = []
+    if bad := {
+        p["value"].split(";")[0].strip()
+        for a in alerts
+        for i in a["info"]
+        for p in i.get("parameter") or []
+        if p.get("valueName") == "awareness_type"
+    } - set(meteoalarm.AWARENESS_TYPES):
+        problems.append(f"{label}: neznáme typy javov {sorted(bad)}")
+    print(
+        f"{label}: {len(alerts)} záznamov, {len(data.areas)} území s výstrahou, "
+        f"{len(data.polygon_warnings)} výstrah podľa polygónu, publikované {data.updated}"
+    )
+    return provider, alerts, problems
+
+
+def _areas(alerts: list[dict]):
+    for alert in alerts:
+        for info in alert["info"]:
+            if str(info.get("language", "")).lower().startswith("en"):
+                yield from info.get("area") or []
+
+
+async def check_hr(session: aiohttp.ClientSession) -> list[str]:
+    provider, alerts, problems = await _meteoalarm(session, meteoalarm.DhmzProvider, "HR")
+    codes = known_codes("hr")
+    if unknown := {
+        g["value"]
+        for area in _areas(alerts)
+        for g in area.get("geocode") or []
+        if g.get("valueName") == "EMMA_ID" and g["value"].startswith("HR0")
+    } - codes:
+        problems.append(f"HR: neznáme kódy županijí {sorted(unknown)}")
+    return problems
+
+
+async def check_si(session: aiohttp.ClientSession) -> list[str]:
+    provider, alerts, problems = await _meteoalarm(session, meteoalarm.ArsoProvider, "SI")
+    names = {str(a.get("areaDesc", "")).strip().lower() for a in _areas(alerts)}
+    # „Slovenia / sea“ (more) nemá región – priradí sa podľa polygónu
+    regional = {
+        n
+        for n in names
+        if n.startswith(("slovenia /", "slovenija /")) and not n.endswith(("/ sea", "/ morje"))
+    }
+    if unknown := regional - set(meteoalarm.SI_REGIONS):
+        problems.append(f"SI: neznáme regióny {sorted(unknown)}")
+    return problems
+
+
+async def check_ua(session: aiohttp.ClientSession) -> list[str]:
+    provider, alerts, problems = await _meteoalarm(session, meteoalarm.UhmcProvider, "UA")
+    names = {n for area in _areas(alerts) for n in meteoalarm.ua_names(area)}
+    if unknown := {
+        n for n in names if n.endswith(("oblast", "city", "crimea")) and n not in meteoalarm.UA_OBLASTS
+    }:
+        problems.append(f"UA: neznáme oblasti {sorted(unknown)}")
+    return problems
+
+
 async def main() -> int:
     async with aiohttp.ClientSession(trust_env=True) as session:
         problems: list[str] = []
-        for check in (check_sk, check_cz, check_pl, check_de, check_at):
+        for check in (check_sk, check_cz, check_pl, check_de, check_at, check_hr, check_si, check_ua):
             try:
                 problems += await check(session)
             except Exception as err:  # noqa: BLE001 – každá chyba je nález

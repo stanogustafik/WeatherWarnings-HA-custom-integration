@@ -1,0 +1,189 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Dodaj spremljano lokacijo",
+        "description": "Kako naj se določi lokacija za vremenska opozorila?",
+        "menu_options": {
+          "home": "Lokacija mojega doma (iz nastavitev Home Assistanta)",
+          "coordinates": "Izberi kraj na zemljevidu",
+          "area": "Izberi državo in območje s seznama",
+          "entity": "Sledi osebi ali napravi (lokacija se spreminja)"
+        }
+      },
+      "home": {
+        "title": "Lokacija doma",
+        "description": "Vaš dom je v območju {area} ({region}). Opozorila bodo sledila lokaciji doma, nastavljeni v Home Assistantu.",
+        "data": {
+          "name": "Ime (neobvezno)"
+        }
+      },
+      "coordinates": {
+        "title": "Kraj na zemljevidu",
+        "description": "Premaknite oznako na kraj, ki ga želite spremljati. Območje se določi samodejno.",
+        "data": {
+          "location": "Lokacija",
+          "name": "Ime (neobvezno)"
+        }
+      },
+      "area": {
+        "title": "Država",
+        "data": {
+          "country": "Država"
+        }
+      },
+      "area_select": {
+        "title": "Območje / okraj / powiat / Kreis / Gemeinde / županija / regija / oblast",
+        "description": "Območja, kot jih uporablja {provider}.",
+        "data": {
+          "area": "Območje / okraj / powiat / Kreis / Gemeinde / županija / regija / oblast",
+          "name": "Ime (neobvezno)"
+        }
+      },
+      "entity": {
+        "title": "Oseba ali naprava",
+        "description": "Opozorila bodo sledila trenutnemu položaju izbrane osebe ali naprave (npr. telefona z aplikacijo Companion).",
+        "data": {
+          "entity_id": "Oseba ali naprava",
+          "name": "Ime (neobvezno)"
+        }
+      }
+    },
+    "error": {
+      "outside_supported": "Ta kraj ni v podprti državi (trenutno Slovaška, Češka, Poljska, Nemčija, Avstrija, Hrvaška, Slovenija in Ukrajina)."
+    },
+    "abort": {
+      "already_configured": "Ta lokacija se že spremlja.",
+      "home_outside": "Lokacija vašega doma ni v podprti državi (trenutno Slovaška, Češka, Poljska, Nemčija, Avstrija, Hrvaška, Slovenija in Ukrajina). Namesto tega izberite kraj na zemljevidu ali s seznama."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Možnosti",
+        "data": {
+          "language": "Jezik opozoril",
+          "scan_interval": "Interval posodabljanja (min)",
+          "descriptions": "Prenesi celotno besedilo opozorila",
+          "translate": "Prevedi besedila opozoril z AI",
+          "ai_task_entity": "Entiteta AI Task (neobvezno)"
+        },
+        "data_description": {
+          "language": "Jezik imen pojavov, besedil v stanjih senzorjev in v koledarju. Imena entitet sledijo jeziku Home Assistanta. Celotna besedila opozoril prihajajo iz vira: SHMÚ jih objavlja samo v slovaščini, ČHMÚ v češčini in angleščini, IMGW samo v poljščini, DWD samo v nemščini, GeoSphere v nemščini in angleščini. DHMZ (Hrvaška), ARSO (Slovenija) in UHMC (Ukrajina) jih objavljajo prek MeteoAlarma v svojem jeziku in v angleščini.",
+          "translate": "Prevede celotno besedilo opozorila v jezik opozoril, če ga vir v tem jeziku ne objavlja (npr. SHMÚ samo v slovaščini, IMGW samo v poljščini). Uporabi AI, nastavljen v Home Assistantu (Nastavitve → AI Task). Vsako besedilo se prevede samo enkrat in shrani; izvirnik ostane v atributu opozorila 'original'.",
+          "ai_task_entity": "Pustite prazno za privzeto entiteto AI Task iz nastavitev Home Assistanta."
+        }
+      }
+    }
+  },
+  "selector": {
+    "country": {
+      "options": {
+        "sk": "Slovaška (SHMÚ)",
+        "cz": "Češka (ČHMÚ)",
+        "pl": "Poljska (IMGW-PIB)",
+        "de": "Nemčija (DWD)",
+        "at": "Avstrija (GeoSphere)",
+        "hr": "Hrvaška (DHMZ)",
+        "si": "Slovenija (ARSO)",
+        "ua": "Ukrajina (UHMC)"
+      }
+    },
+    "language": {
+      "options": {
+        "auto": "Enako kot Home Assistant",
+        "sk": "Slovenčina",
+        "cs": "Čeština",
+        "pl": "Polski",
+        "de": "Deutsch",
+        "hr": "Hrvatski",
+        "sl": "Slovenščina",
+        "uk": "Українська",
+        "en": "English"
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "area": {
+        "name": "Območje"
+      },
+      "level_current": {
+        "name": "Trenutna stopnja opozorila"
+      },
+      "level_today": {
+        "name": "Stopnja opozorila danes"
+      },
+      "level_tomorrow": {
+        "name": "Stopnja opozorila jutri"
+      },
+      "level_day_after": {
+        "name": "Stopnja opozorila pojutrišnjem"
+      },
+      "active_warnings": {
+        "name": "Aktivna opozorila"
+      },
+      "active_phenomena": {
+        "name": "Trenutno aktivno"
+      },
+      "all_warnings": {
+        "name": "Vsa opozorila"
+      },
+      "last_update": {
+        "name": "Zadnja posodobitev vira"
+      },
+      "next_update": {
+        "name": "Naslednja posodobitev vira"
+      },
+      "warnings_today": {
+        "name": "Opozorila danes"
+      },
+      "warnings_tomorrow": {
+        "name": "Opozorila jutri"
+      },
+      "warnings_day_after": {
+        "name": "Opozorila pojutrišnjem"
+      },
+      "next_warning": {
+        "name": "Naslednje opozorilo"
+      },
+      "situation": {
+        "name": "Opis razmer"
+      }
+    },
+    "binary_sensor": {
+      "warning_active": {
+        "name": "Opozorilo aktivno",
+        "state": {
+          "on": "Da",
+          "off": "Ne"
+        }
+      },
+      "warning_today": {
+        "name": "Opozorilo danes",
+        "state": {
+          "on": "Da",
+          "off": "Ne"
+        }
+      },
+      "warning_tomorrow": {
+        "name": "Opozorilo jutri",
+        "state": {
+          "on": "Da",
+          "off": "Ne"
+        }
+      }
+    },
+    "calendar": {
+      "calendar": {
+        "name": "Opozorila"
+      }
+    }
+  },
+  "issues": {
+    "source_format": {
+      "title": "{provider}: spremenjena oblika podatkov",
+      "description": "Vremenskih opozoril iz vira {provider} ni mogoče prebrati, ker je vir spremenil obliko ({error}). Opozorila za prizadete lokacije niso na voljo, dokler integracija ni posodobljena. Preverite, ali je v HACS na voljo posodobitev za Weather Warnings."
+    }
+  }
+}

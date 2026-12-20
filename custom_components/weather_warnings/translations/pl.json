@@ -33,10 +33,10 @@
         }
       },
       "area_select": {
-        "title": "Okres / ORP / powiat / Kreis / Gemeinde",
+        "title": "Okres / ORP / powiat / Kreis / Gemeinde / županija / regija / oblast",
         "description": "Obszary według podziału stosowanego przez {provider}.",
         "data": {
-          "area": "Okres / ORP / powiat / Kreis / Gemeinde",
+          "area": "Okres / ORP / powiat / Kreis / Gemeinde / županija / regija / oblast",
           "name": "Nazwa (opcjonalnie)"
         }
       },
@@ -50,11 +50,11 @@
       }
     },
     "error": {
-      "outside_supported": "To miejsce nie znajduje się w obsługiwanym kraju (obecnie Słowacja, Czechy, Polska, Niemcy i Austria)."
+      "outside_supported": "To miejsce nie znajduje się w obsługiwanym kraju (obecnie Słowacja, Czechy, Polska, Niemcy, Austria, Chorwacja, Słowenia i Ukraina)."
     },
     "abort": {
       "already_configured": "Ta lokalizacja jest już obserwowana.",
-      "home_outside": "Lokalizacja Twojego domu nie znajduje się w obsługiwanym kraju (obecnie Słowacja, Czechy, Polska, Niemcy i Austria). Wybierz miejsce na mapie lub z listy."
+      "home_outside": "Lokalizacja Twojego domu nie znajduje się w obsługiwanym kraju (obecnie Słowacja, Czechy, Polska, Niemcy, Austria, Chorwacja, Słowenia i Ukraina). Wybierz miejsce na mapie lub z listy."
     }
   },
   "options": {
@@ -69,7 +69,7 @@
           "ai_task_entity": "Encja zadania AI (opcjonalnie)"
         },
         "data_description": {
-          "language": "Język nazw zjawisk, tekstów w stanach sensorów i w kalendarzu. Nazwy encji są zgodne z językiem Home Assistant. Pełne treści ostrzeżeń pochodzą ze źródła: SHMÚ publikuje je tylko po słowacku, ČHMÚ po czesku i angielsku, IMGW tylko po polsku, DWD tylko po niemiecku, GeoSphere po niemiecku i angielsku.",
+          "language": "Język nazw zjawisk, tekstów w stanach sensorów i w kalendarzu. Nazwy encji są zgodne z językiem Home Assistant. Pełne treści ostrzeżeń pochodzą ze źródła: SHMÚ publikuje je tylko po słowacku, ČHMÚ po czesku i angielsku, IMGW tylko po polsku, DWD tylko po niemiecku, GeoSphere po niemiecku i angielsku. DHMZ (Chorwacja), ARSO (Słowenia) i UHMC (Ukraina) publikują je przez MeteoAlarm w swoim języku i po angielsku.",
           "translate": "Tłumaczy pełną treść ostrzeżenia na język ostrzeżeń, jeśli źródło nie publikuje jej w tym języku (np. SHMÚ tylko po słowacku, IMGW tylko po polsku). Korzysta z AI skonfigurowanej w Home Assistant (Ustawienia → Zadanie AI). Każdy tekst jest tłumaczony tylko raz i zapisywany; oryginał pozostaje w atrybucie ostrzeżenia 'original'.",
           "ai_task_entity": "Pozostaw puste, aby użyć domyślnej encji zadania AI z ustawień Home Assistant."
         }
@@ -83,7 +83,10 @@
         "cz": "Czechy (ČHMÚ)",
         "pl": "Polska (IMGW-PIB)",
         "de": "Niemcy (DWD)",
-        "at": "Austria (GeoSphere)"
+        "at": "Austria (GeoSphere)",
+        "hr": "Chorwacja (DHMZ)",
+        "si": "Słowenia (ARSO)",
+        "ua": "Ukraina (UHMC)"
       }
     },
     "language": {
@@ -93,6 +96,9 @@
         "cs": "Čeština",
         "pl": "Polski",
         "de": "Deutsch",
+        "hr": "Hrvatski",
+        "sl": "Slovenščina",
+        "uk": "Українська",
         "en": "English"
       }
     }

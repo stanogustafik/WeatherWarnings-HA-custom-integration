@@ -67,7 +67,10 @@ from .coordinator import async_get_area, async_locate
 from .geo import load_areas
 from .providers import PROVIDERS
 
-HOME_NAME = {"sk": "Domov", "cs": "Domov", "pl": "Dom", "de": "Zuhause", "en": "Home"}
+HOME_NAME = {
+    "sk": "Domov", "cs": "Domov", "pl": "Dom", "de": "Zuhause", "en": "Home",
+    "hr": "Dom", "sl": "Doma", "uk": "Дім",
+}
 
 
 def _sort_key(name: str) -> str:

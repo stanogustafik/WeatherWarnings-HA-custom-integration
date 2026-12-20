@@ -41,8 +41,8 @@ from .const import (
     MODE_ENTITY,
     MODE_HOME,
 )
-from .geo import Area, get_area, locate
-from .models import LocationData, Warning
+from .geo import Area, get_area, in_polygons, locate, point_inside
+from .models import AreaWarnings, LocationData, Warning
 from .phenomena import phenomenon_name
 from .providers import PROVIDERS, Provider, ProviderError, ProviderFormatError
 from .translator import Translator, async_get_translator
@@ -204,6 +204,19 @@ class WarningsCoordinator(DataUpdateCoordinator[LocationData]):
         ir.async_delete_issue(self.hass, DOMAIN, issue_id)
 
         area_warnings = data.areas.get(area.code)
+        if data.polygon_warnings:
+            # výstrahy bez kódu územia (povodia riek ARSO …) podľa polohy miesta;
+            # pri územiach zo zoznamu podľa bodu vnútri územia
+            lon, lat = (coords[1], coords[0]) if coords is not None else point_inside(area)
+            matching = [p.warning for p in data.polygon_warnings if in_polygons(p.polygons, lon, lat)]
+            if matching:
+                merged = AreaWarnings(
+                    warnings=list(area_warnings.warnings) if area_warnings else [],
+                    day_levels=area_warnings.day_levels if area_warnings else None,
+                )
+                for warning in matching:
+                    merged.add(warning)
+                area_warnings = merged
         if area_warnings is not None and self.config_entry.options.get(
             CONF_DESCRIPTIONS, DEFAULT_DESCRIPTIONS
         ):

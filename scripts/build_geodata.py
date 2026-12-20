@@ -24,12 +24,19 @@ Zdroje:
        2021/simplified-99.5/gemeinden_995_geo.json, 2021/simplified-99.5/bezirke_995_geo.json
        a 2017/special/gemeinden_wien_bezirke_geo.json (viedenské okresy majú v GeoSphere
        vlastné kódy 9xx01); zlúčenia obcí po roku 2021 sú v AT_MERGES
+  HR – županije (kód EMMA_ID z výstrah DHMZ), Natural Earth 1:10m (public domain):
+       https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_admin_1_states_provinces.geojson
+  UA – oblasti (kód ISO 3166-2 bez „UA-“), ten istý súbor Natural Earth
+  SI – prognostické regióny ARSO: polygóny z výstrah ARSO v MeteoAlarme (ARSO hranice
+       regiónov samostatne nepublikuje; keď platí výstraha, sú v nej všetky):
+       https://feeds.meteoalarm.org/api/v1/warnings/feeds-slovenia
 
 Použitie (každá krajina je voliteľná):
     python scripts/build_geodata.py --sk meteo_map.json --cz-svg map.svg --cz-names obce_orp.csv \
         --pl-powiaty powiaty.json --pl-wojewodztwa wojewodztwa.json \
         --de kreise.json --at-gemeinden gemeinden_995_geo.json --at-bezirke bezirke_995_geo.json \
-        --at-wien gemeinden_wien_bezirke_geo.json
+        --at-wien gemeinden_wien_bezirke_geo.json \
+        --natural-earth ne_10m_admin_1_states_provinces.geojson --si feeds-slovenia.json
 """
 
 from __future__ import annotations
@@ -265,6 +272,110 @@ def build_at(gemeinden: Path, bezirke: Path, wien: Path) -> dict:
     return {"areas": dict(sorted(areas.items())), "aliases": dict(sorted(aliases.items()))}
 
 
+# Natural Earth (name_en, typ) -> EMMA_ID DHMZ; názvy ako v CAP výstrahách DHMZ
+HR_COUNTIES = {
+    ("Zagreb", "County"): ("HR011", "Zagrebačka županija"),
+    ("Krapina-Zagorje", "County"): ("HR012", "Krapinsko-zagorska županija"),
+    ("Sisak-Moslavina", "County"): ("HR013", "Sisačko-moslavačka županija"),
+    ("Karlovac", "County"): ("HR014", "Karlovačka županija"),
+    ("Varaždin", "County"): ("HR015", "Varaždinska županija"),
+    ("Koprivnica-Križevci", "County"): ("HR016", "Koprivničko-križevačka županija"),
+    ("Bjelovar-Bilogora", "County"): ("HR017", "Bjelovarsko-bilogorska županija"),
+    ("Primorje-Gorski", "County"): ("HR018", "Primorsko-goranska županija"),
+    ("Lika-Senj", "County"): ("HR019", "Ličko-senjska županija"),
+    ("Virovitica-Podravina", "County"): ("HR020", "Virovitičko-podravska županija"),
+    ("Požega-Slavonia", "County"): ("HR021", "Požeško-slavonska županija"),
+    ("Brod-Posavina", "County"): ("HR022", "Brodsko-posavska županija"),
+    ("Zadar", "County"): ("HR023", "Zadarska županija"),
+    ("Osijek-Baranja", "County"): ("HR024", "Osječko-baranjska županija"),
+    ("Šibenik-Knin", "County"): ("HR025", "Šibensko-kninska županija"),
+    ("Vukovar-Syrmia", "County"): ("HR026", "Vukovarsko-srijemska županija"),
+    ("Split-Dalmatia", "County"): ("HR027", "Splitsko-dalmatinska županija"),
+    ("Istria", "County"): ("HR028", "Istarska županija"),
+    ("Dubrovnik-Neretva", "County"): ("HR029", "Dubrovačko-neretvanska županija"),
+    ("Međimurje", "County"): ("HR030", "Međimurska županija"),
+    ("Zagreb", "City"): ("HR031", "Grad Zagreb"),
+}
+
+# Natural Earth má Kyjev (oblasť aj mesto) po ukrajinsky len ako „Київ“
+UA_NAMES = {"32": "Київська область", "30": "Київ"}
+
+
+def _natural_earth(path: Path) -> list[dict]:
+    return json.loads(path.read_text(encoding="utf-8"))["features"]
+
+
+def build_hr(features: list[dict]) -> dict:
+    areas = {}
+    for feature in features:
+        props = feature["properties"]
+        if props.get("adm0_a3") != "HRV":
+            continue
+        code, name = HR_COUNTIES[(props["name_en"], props["type_en"])]
+        areas[code] = {
+            "name": name,
+            "region": "Hrvatska",
+            "polygons": _all_rings(feature["geometry"], 0.003, 3),
+        }
+    if len(areas) != len(HR_COUNTIES):
+        raise SystemExit(f"HR: {len(areas)} županií namiesto {len(HR_COUNTIES)}")
+    return {"areas": dict(sorted(areas.items()))}
+
+
+def build_ua(features: list[dict]) -> dict:
+    areas = {}
+    for feature in features:
+        props = feature["properties"]
+        iso = props.get("iso_3166_2") or ""
+        if not iso.startswith("UA-"):  # aj Krym a Sevastopoľ (Natural Earth: adm0 RUS)
+            continue
+        code = iso[3:]
+        areas[code] = {
+            "name": UA_NAMES.get(code, props["name_uk"]),
+            "region": "Україна",
+            "polygons": _all_rings(feature["geometry"], 0.005, 3),  # Kyjevská oblasť má dieru
+        }
+    if len(areas) != 27:
+        raise SystemExit(f"UA: {len(areas)} oblastí namiesto 27")
+    return {"areas": dict(sorted(areas.items()))}
+
+
+# ARSO „Slovenija / <región>“ -> kód a názov (more je len výstraha s polygónom)
+SI_REGIONS = {
+    "severozahod": "Severozahodna Slovenija",
+    "jugozahod": "Jugozahodna Slovenija",
+    "osrednja": "Osrednja Slovenija",
+    "severovzhod": "Severovzhodna Slovenija",
+    "jugovzhod": "Jugovzhodna Slovenija",
+}
+
+
+def build_si(path: Path) -> dict:
+    """Polygóny regiónov z výstrah ARSO v MeteoAlarme ("lat,lon lat,lon …")."""
+    best: dict[str, list[list[float]]] = {}
+    for item in json.loads(path.read_text(encoding="utf-8"))["warnings"]:
+        for info in item["alert"]["info"]:
+            for area in info.get("area", []):
+                desc = area["areaDesc"]
+                if not desc.startswith("Slovenija / "):
+                    continue
+                code = desc.removeprefix("Slovenija / ")
+                if code not in SI_REGIONS:
+                    continue
+                for polygon in area.get("polygon", []):
+                    ring = [[float(p.split(",")[1]), float(p.split(",")[0])] for p in polygon.split()]
+                    if len(ring) > len(best.get(code, [])):
+                        best[code] = ring
+    missing = set(SI_REGIONS) - set(best)
+    if missing:
+        raise SystemExit(f"SI: vo výstrahách chýbajú regióny {sorted(missing)} – skús neskôr")
+    areas = {
+        code: {"name": SI_REGIONS[code], "region": "Slovenija", "polygons": [best[code]]}
+        for code in SI_REGIONS
+    }
+    return {"areas": dict(sorted(areas.items()))}
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--sk", type=Path)
@@ -276,6 +387,8 @@ def main() -> None:
     ap.add_argument("--at-gemeinden", type=Path)
     ap.add_argument("--at-bezirke", type=Path)
     ap.add_argument("--at-wien", type=Path)
+    ap.add_argument("--natural-earth", type=Path, help="HR a UA")
+    ap.add_argument("--si", type=Path, help="výstrahy ARSO z MeteoAlarmu (JSON)")
     args = ap.parse_args()
     OUT.mkdir(parents=True, exist_ok=True)
     builds = []
@@ -289,6 +402,11 @@ def main() -> None:
         builds.append(("de", build_de(args.de)))
     if args.at_gemeinden and args.at_bezirke and args.at_wien:
         builds.append(("at", build_at(args.at_gemeinden, args.at_bezirke, args.at_wien)))
+    if args.natural_earth:
+        features = _natural_earth(args.natural_earth)
+        builds += [("hr", build_hr(features)), ("ua", build_ua(features))]
+    if args.si:
+        builds.append(("si", build_si(args.si)))
     if not builds:
         ap.error("zadaj aspoň jednu krajinu")
     for country, data in builds:

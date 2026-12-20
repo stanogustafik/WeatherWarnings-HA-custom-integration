@@ -69,6 +69,11 @@ def _in_ring(lon: float, lat: float, ring: tuple[tuple[float, float], ...]) -> b
     return inside
 
 
+def in_polygons(polygons: tuple[tuple[tuple[float, float], ...], ...], lon: float, lat: float) -> bool:
+    """Leží bod v polygóne (pravidlo párnosti – diery sa odčítajú)?"""
+    return sum(_in_ring(lon, lat, ring) for ring in polygons) % 2 == 1
+
+
 def _contains(area: Area, lon: float, lat: float) -> bool:
     min_lon, min_lat, max_lon, max_lat = area.bbox
     if not (min_lon <= lon <= max_lon and min_lat <= lat <= max_lat):

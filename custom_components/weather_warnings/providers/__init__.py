@@ -11,6 +11,7 @@ from .chmi import ChmiProvider
 from .dwd import DwdProvider
 from .geosphere import GeoSphereProvider
 from .imgw import ImgwProvider
+from .meteoalarm import ArsoProvider, DhmzProvider, UhmcProvider
 from .shmu import ShmuProvider
 
 PROVIDERS: dict[str, type[Provider]] = {
@@ -19,6 +20,9 @@ PROVIDERS: dict[str, type[Provider]] = {
     ImgwProvider.country: ImgwProvider,
     DwdProvider.country: DwdProvider,
     GeoSphereProvider.country: GeoSphereProvider,
+    DhmzProvider.country: DhmzProvider,
+    ArsoProvider.country: ArsoProvider,
+    UhmcProvider.country: UhmcProvider,
 }
 
 __all__ = ["PROVIDERS", "Provider", "ProviderError", "ProviderFormatError"]

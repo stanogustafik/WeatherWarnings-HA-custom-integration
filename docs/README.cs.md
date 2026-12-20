@@ -15,6 +15,9 @@ Cílem je postupně pokrýt co nejvíce evropských zemí. Zatím podporované:
 | 🇵🇱 Polsko | [IMGW-PIB](https://meteo.imgw.pl/) | 380 okresů (powiatů) | veřejné JSON API |
 | 🇩🇪 Německo | [DWD](https://www.dwd.de/DE/wetter/warnungen_gemeinden/warnWetter_node.html) | 402 výstražných oblastí (Kreise, spojené Kreis + město, pobřežní části) | JSON výstražné mapy DWD |
 | 🇦🇹 Rakousko | [GeoSphere Austria](https://warnungen.zamg.at/) | 2114 obcí (Gemeinden, Vídeň po okresech) | veřejné JSON API |
+| 🇭🇷 Chorvatsko | [DHMZ](https://meteo.hr/naslovnica-upozorenja.php?tab=upozorenja) | 21 žup (županije, včetně města Záhřeb) | CAP 1.2 přes [MeteoAlarm](https://meteoalarm.org/) |
+| 🇸🇮 Slovinsko | [ARSO](https://meteo.arso.gov.si/met/sl/warning/) | 5 výstražných regionů + povodí řek a moře (podle polohy) | CAP 1.2 přes MeteoAlarm |
+| 🇺🇦 Ukrajina | [UHMC](https://www.meteo.gov.ua/) | 27 oblastí (včetně města Kyjev, Krymu a Sevastopolu) | CAP 1.2 přes MeteoAlarm |
 
 ## Instalace
 
@@ -39,8 +42,8 @@ Lokalit můžete přidat libovolně mnoho (např. dva okresy) – další přid�
 
 V možnostech lokality (**Weather Warnings → ⚙️**) lze nastavit:
 
-* **Jazyk výstrah** – *Podle Home Assistantu* (výchozí), slovenština, čeština, polština, němčina nebo angličtina. Týká se názvů jevů, textů ve stavech senzorů a kalendáře. Názvy samotných entit se řídí jazykem Home Assistantu.
-  * Plný text výstrahy pochází ze zdroje: SHMÚ jej publikuje jen slovensky, ČHMÚ česky a anglicky, IMGW jen polsky, DWD jen německy, GeoSphere německy a anglicky (pro jiné jazyky než němčinu se použije angličtina). Názvy jevů integrace překládá sama.
+* **Jazyk výstrah** – *Podle Home Assistantu* (výchozí), slovenština, čeština, polština, němčina, chorvatština, slovinština, ukrajinština nebo angličtina. Týká se názvů jevů, textů ve stavech senzorů a kalendáře. Názvy samotných entit se řídí jazykem Home Assistantu.
+  * Plný text výstrahy pochází ze zdroje: SHMÚ jej publikuje jen slovensky, ČHMÚ česky a anglicky, IMGW jen polsky, DWD jen německy, GeoSphere německy a anglicky (pro jiné jazyky než němčinu se použije angličtina), DHMZ, ARSO a UHMC ve svém jazyce a anglicky (pro ostatní jazyky se použije angličtina). Názvy jevů integrace překládá sama.
 * **Interval aktualizace** – výchozí 15 min.
 * **Stahovat plný text výstrahy** (SHMÚ, GeoSphere).
 * **Překládat texty výstrah pomocí AI** (ve výchozím stavu vypnuto): pokud zdroj nepublikuje plný text v jazyce výstrah, integrace přeloží popis, doporučení a název hodnoty pomocí AI nastavené v Home Assistantu ([AI úloha](https://www.home-assistant.io/integrations/ai_task/), Home Assistant 2025.8 nebo novější – OpenAI, Anthropic, Google, lokální Ollama …). Příklad: čeština jako jazyk výstrah pro slovenské město dá text SHMÚ česky.
@@ -127,10 +130,11 @@ ID entit závisí na názvu lokality a jazyce Home Assistantu.
 
 * Výstrahy se **každý den mění – to je v pořádku**, integrace vždy čte to, co zdroj právě zveřejňuje (každých 15 min).
 * Problém nastane jen tehdy, když **zdroj změní formát** svých dat. Proto:
-  * všude, kde existuje, se používá standardní nebo oficiální strojový formát (CAP u ČHMÚ, veřejné API u IMGW a GeoSphere, JSON výstražné mapy DWD),
+  * všude, kde existuje, se používá standardní nebo oficiální strojový formát (CAP u ČHMÚ a MeteoAlarmu, veřejné API u IMGW a GeoSphere, JSON výstražné mapy DWD),
   * každý den běží na GitHubu [automatická kontrola](../.github/workflows/live-check.yml) proti živým datům všech zdrojů – při změně formátu přijde správci e-mail dříve, než si toho všimnou uživatelé,
   * pokud by se formát změnil, entity dotčené země budou *nedostupné* (ne chybné) a v HA se zobrazí **oprava (Repairs)** s vysvětlením.
-* Hranice území jsou zjednodušené (přesnost na stovky metrů). Těsně u hranice se může vybrat sousední území; pokud se území dvou zemí překrývají, vyhraje to, ve kterém bod leží hlouběji.
+* Ve Slovinsku nemají povodňové výstrahy (povodí řek) a výstrahy pro moře region; platí tam, kde leží sledované místo (u území ze seznamu bod uvnitř něj).
+* Hranice území jsou zjednodušené (přesnost na stovky metrů; chorvatské župy a ukrajinské oblasti jsou hrubší, asi 1 km). Těsně u hranice se může vybrat sousední území; pokud se území dvou zemí překrývají, vyhraje to, ve kterém bod leží hlouběji.
 
 ## Přidání další země
 
@@ -139,7 +143,7 @@ ID entit závisí na názvu lokality a jazyce Home Assistantu.
 3. Záznam v `providers/__init__.py`, název země v překladech (`selector.country`) a překlady jevů v `phenomena.py`.
 4. Testy s uloženými daty v `tests/fixtures/` a kontrola v `scripts/live_check.py`.
 
-Pokud služba publikuje CAP (většina evropských služeb kvůli MeteoAlarmu), stačí upravit parser ČHMÚ.
+Pokud služba publikuje výstrahy na MeteoAlarmu, lze použít `providers/meteoalarm.py`: podtřída potřebuje jen název kanálu a přiřazení výstražných území ke kódům území.
 
 ## Logo
 
@@ -163,3 +167,5 @@ python scripts/live_check.py     # kontrola proti živým datům
 * © Deutscher Wetterdienst (DWD) – výstrahy a hranice výstražných oblastí (GeoBasis-DE / BKG)
 * © GeoSphere Austria – výstrahy
 * Hranice rakouských obcí: Statistik Austria (CC BY 4.0), zjednodušené Flooh Perlot, [ginseng666/GeoJSON-TopoJSON-Austria](https://github.com/ginseng666/GeoJSON-TopoJSON-Austria) (CC BY 4.0)
+* Výstrahy pro Chorvatsko, Slovinsko a Ukrajinu: © DHMZ, © ARSO, © UHMC, přes [MeteoAlarm](https://feeds.meteoalarm.org/) (EUMETNET, CC BY 4.0)
+* Hranice chorvatských žup a ukrajinských oblastí: [Natural Earth](https://www.naturalearthdata.com/) (public domain); výstražné regiony Slovinska: ARSO přes MeteoAlarm

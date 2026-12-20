@@ -16,6 +16,7 @@ from custom_components.weather_warnings.providers.chmi import CAP_URL
 from custom_components.weather_warnings.providers.dwd import API_URL as DWD_URL
 from custom_components.weather_warnings.providers.geosphere import COORDS_URL, STATUS_URL
 from custom_components.weather_warnings.providers.imgw import API_URL as IMGW_URL
+from custom_components.weather_warnings.providers.meteoalarm import API_URL as METEOALARM_URL
 from custom_components.weather_warnings.providers.shmu import PAGE_URL, POPUP_URL
 
 from .conftest import load_fixture
@@ -26,6 +27,9 @@ LIBEREC = (50.7671, 15.0562)
 BUDAPEST = (47.4979, 19.0402)  # mimo podporovaných krajín
 MUNICH = (48.1374, 11.5755)
 ALBERSCHWENDE = (47.4579, 9.8372)
+SPLIT = (43.5081, 16.4402)
+KRANJ = (46.239, 14.355)
+KYIV = (50.4501, 30.5234)
 
 
 @pytest.fixture
@@ -37,6 +41,10 @@ def site(aioclient_mock):
     aioclient_mock.get(IMGW_URL, text=load_fixture("imgw_warnings.json"))
     aioclient_mock.get(DWD_URL, text=load_fixture("dwd_warnings.jsonp"))
     aioclient_mock.get(STATUS_URL, text=load_fixture("geosphere_status.json"))
+    for feed, country in (("croatia", "hr"), ("slovenia", "si"), ("ukraine", "ua")):
+        aioclient_mock.get(
+            METEOALARM_URL.format(feed=feed), text=load_fixture(f"meteoalarm_{country}.json")
+        )
     lon, lat = point_inside(load_areas("at")["80201"])
     for lang in ("de", "en"):
         aioclient_mock.get(
@@ -359,3 +367,68 @@ async def test_austria(hass: HomeAssistant, site, freezer, language, phenomenon,
     active = _state(hass, "sensor.home_active_now")
     assert active.state == f"{phenomenon} (1)"
     assert text in active.attributes["warnings"][0]["description"]
+
+
+METEOALARM_NOW = datetime(2026, 12, 20, 23, 0, tzinfo=ZoneInfo("Europe/Ljubljana"))
+
+
+@pytest.mark.parametrize(
+    ("language", "active", "text"),
+    [("hr", "Vjetar (1)", "Jako do olujno jugo."), ("en", "Wind (1)", "gale force gusts"), ("sk", "Vietor (1)", "gale force gusts")],
+)
+async def test_croatia(hass: HomeAssistant, site, freezer, language, active, text) -> None:
+    freezer.move_to(METEOALARM_NOW)
+    hass.config.latitude, hass.config.longitude = SPLIT
+    await _setup(hass, {"mode": "home"}, "Home", "home", {"language": language})
+    assert _state(hass, "sensor.home_district").state == "Splitsko-dalmatinska županija"
+    state = _state(hass, "sensor.home_active_now")
+    assert state.state == active
+    assert text in state.attributes["warnings"][0]["description"]
+    assert "DHMZ" in state.attributes["attribution"]
+
+
+async def test_croatia_area_tomorrow(hass: HomeAssistant, site, freezer) -> None:
+    freezer.move_to(METEOALARM_NOW)
+    await _setup(
+        hass, {"mode": "area", "country": "hr", "area": "HR027"}, "Split", "hr_HR027", {"language": "hr"}
+    )
+    assert _state(hass, "sensor.split_warnings_tomorrow").state == (
+        "Vjetar (1) do 11:59, Kiša (1) 03:00–23:59, Grmljavinsko nevrijeme (1) 04:00–20:59"
+    )
+
+
+async def test_slovenia_region_and_catchments(hass: HomeAssistant, site, freezer) -> None:
+    """Kranj: výstrahy regiónu Severozahod + povodňové výstrahy povodí podľa polohy."""
+    freezer.move_to(METEOALARM_NOW)
+    hass.config.latitude, hass.config.longitude = KRANJ
+    await _setup(hass, {"mode": "home"}, "Home", "home", {"language": "sl"})
+    assert _state(hass, "sensor.home_district").state == "Severozahodna Slovenija"
+    assert _state(hass, "sensor.home_current_warning_level").state == "2"
+    assert _state(hass, "sensor.home_active_now").state == (
+        "Dež (2), Poplavljanje (2), Poplavljanje (2), Snežni plazovi (1)"
+    )
+
+
+async def test_slovenia_area_from_list(hass: HomeAssistant, site, freezer) -> None:
+    freezer.move_to(METEOALARM_NOW)
+    await _setup(
+        hass, {"mode": "area", "country": "si", "area": "osrednja"}, "Ljubljana", "si_osrednja",
+        {"language": "en"},
+    )
+    # povodia sa priradia podľa bodu vnútri zvoleného regiónu
+    assert _state(hass, "sensor.ljubljana_active_now").state == "Rain (1), Flooding (1), Flooding (1)"
+
+
+@pytest.mark.parametrize(
+    ("language", "district", "active"),
+    [("uk", "Київ", "Туман (1)"), ("en", "Київ", "Fog (1)"), ("sk", "Київ", "Hmla (1)")],
+)
+async def test_ukraine(hass: HomeAssistant, site, freezer, language, district, active) -> None:
+    freezer.move_to(METEOALARM_NOW)
+    hass.config.latitude, hass.config.longitude = KYIV
+    await _setup(hass, {"mode": "home"}, "Home", "home", {"language": language})
+    assert _state(hass, "sensor.home_district").state == district
+    assert _state(hass, "sensor.home_active_now").state == active
+    assert _state(hass, "sensor.home_warnings_tomorrow").state == {
+        "uk": "Немає", "en": "None", "sk": "Žiadne"
+    }[language]

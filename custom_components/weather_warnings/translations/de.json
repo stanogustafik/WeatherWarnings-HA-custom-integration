@@ -33,10 +33,10 @@
         }
       },
       "area_select": {
-        "title": "Okres / ORP / powiat / Kreis / Gemeinde",
+        "title": "Okres / ORP / powiat / Kreis / Gemeinde / županija / regija / oblast",
         "description": "Gebiete, wie sie {provider} verwendet.",
         "data": {
-          "area": "Okres / ORP / powiat / Kreis / Gemeinde",
+          "area": "Okres / ORP / powiat / Kreis / Gemeinde / županija / regija / oblast",
           "name": "Name (optional)"
         }
       },
@@ -50,11 +50,11 @@
       }
     },
     "error": {
-      "outside_supported": "Dieser Ort liegt in keinem unterstützten Land (derzeit Slowakei, Tschechien, Polen, Deutschland und Österreich)."
+      "outside_supported": "Dieser Ort liegt in keinem unterstützten Land (derzeit Slowakei, Tschechien, Polen, Deutschland, Österreich, Kroatien, Slowenien und Ukraine)."
     },
     "abort": {
       "already_configured": "Dieser Ort wird bereits überwacht.",
-      "home_outside": "Dein Zuhause liegt in keinem unterstützten Land (derzeit Slowakei, Tschechien, Polen, Deutschland und Österreich). Wähle stattdessen einen Ort auf der Karte oder aus der Liste."
+      "home_outside": "Dein Zuhause liegt in keinem unterstützten Land (derzeit Slowakei, Tschechien, Polen, Deutschland, Österreich, Kroatien, Slowenien und Ukraine). Wähle stattdessen einen Ort auf der Karte oder aus der Liste."
     }
   },
   "options": {
@@ -69,7 +69,7 @@
           "ai_task_entity": "KI-Aufgaben-Entität (optional)"
         },
         "data_description": {
-          "language": "Sprache der Ereignisnamen, der Texte in Sensorzuständen und im Kalender. Entitätsnamen folgen der Sprache von Home Assistant. Vollständige Warntexte stammen von der Quelle: SHMÚ veröffentlicht sie nur auf Slowakisch, ČHMÚ auf Tschechisch und Englisch, IMGW nur auf Polnisch, DWD nur auf Deutsch, GeoSphere auf Deutsch und Englisch.",
+          "language": "Sprache der Ereignisnamen, der Texte in Sensorzuständen und im Kalender. Entitätsnamen folgen der Sprache von Home Assistant. Vollständige Warntexte stammen von der Quelle: SHMÚ veröffentlicht sie nur auf Slowakisch, ČHMÚ auf Tschechisch und Englisch, IMGW nur auf Polnisch, DWD nur auf Deutsch, GeoSphere auf Deutsch und Englisch. DHMZ (Kroatien), ARSO (Slowenien) und UHMC (Ukraine) veröffentlichen sie über MeteoAlarm in ihrer Sprache und auf Englisch.",
           "translate": "Übersetzt den vollständigen Warntext in die Sprache der Warnungen, wenn die Quelle ihn nicht in dieser Sprache veröffentlicht (z. B. SHMÚ nur Slowakisch, IMGW nur Polnisch). Verwendet die in Home Assistant eingerichtete KI (Einstellungen → KI-Aufgabe). Jeder Text wird nur einmal übersetzt und gespeichert; das Original bleibt im Attribut 'original' der Warnung.",
           "ai_task_entity": "Leer lassen, um die Standard-Entität für KI-Aufgaben aus den Home-Assistant-Einstellungen zu verwenden."
         }
@@ -83,7 +83,10 @@
         "cz": "Tschechien (ČHMÚ)",
         "pl": "Polen (IMGW-PIB)",
         "de": "Deutschland (DWD)",
-        "at": "Österreich (GeoSphere)"
+        "at": "Österreich (GeoSphere)",
+        "hr": "Kroatien (DHMZ)",
+        "si": "Slowenien (ARSO)",
+        "ua": "Ukraine (UHMC)"
       }
     },
     "language": {
@@ -93,6 +96,9 @@
         "cs": "Čeština",
         "pl": "Polski",
         "de": "Deutsch",
+        "hr": "Hrvatski",
+        "sl": "Slovenščina",
+        "uk": "Українська",
         "en": "English"
       }
     }

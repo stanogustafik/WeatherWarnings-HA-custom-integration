@@ -1,0 +1,543 @@
+{
+ "warnings": [
+  {
+   "alert": {
+    "identifier": "2.49.0.0.804.0.GB.261215112017.eEcO6gFCNn8qtT3zXvZr",
+    "incidents": "Update",
+    "info": [
+     {
+      "area": [
+       {
+        "areaDesc": "Autonomous Republic of Crimea, Dnipropetrovsk oblast, Donetsk oblast, Kharkiv oblast, Kherson oblast, Luhansk oblast, Zaporizhia oblast"
+       }
+      ],
+      "category": [
+       "Met"
+      ],
+      "certainty": "Likely",
+      "description": "Roadway icing.",
+      "effective": "2026-12-15T13:20:17+02:00",
+      "event": "Roadway icing warning",
+      "expires": "2026-12-15T20:00:00+02:00",
+      "language": "en-GB",
+      "onset": "2026-12-15T13:20:17+02:00",
+      "parameter": [
+       {
+        "value": "2; yellow; Moderate",
+        "valueName": "awareness_level"
+       },
+       {
+        "value": "2; snow-ice",
+        "valueName": "awareness_type"
+       }
+      ],
+      "senderName": "Ukrainian Hydrometeorological Center",
+      "severity": "Moderate",
+      "urgency": "Future",
+      "web": "https://www.meteo.gov.ua/en/"
+     },
+     {
+      "area": [
+       {
+        "areaDesc": "Автономна Республіка Крим, Дніпропетровській області, Донецькій області, Запорізькій області, Луганській області, Харківській області, Херсонській області"
+       }
+      ],
+      "category": [
+       "Met"
+      ],
+      "certainty": "Likely",
+      "description": "На дорогах ожеледиця.",
+      "effective": "2026-12-15T13:20:17+02:00",
+      "event": "Попередження про ожеледицю",
+      "expires": "2026-12-15T20:00:00+02:00",
+      "language": "uk-UA",
+      "onset": "2026-12-15T13:20:17+02:00",
+      "parameter": [
+       {
+        "value": "2; yellow; Moderate",
+        "valueName": "awareness_level"
+       },
+       {
+        "value": "2; snow-ice",
+        "valueName": "awareness_type"
+       }
+      ],
+      "senderName": "Український гідрометеорологічний центр",
+      "severity": "Moderate",
+      "urgency": "Future",
+      "web": "https://www.meteo.gov.ua/en/"
+     }
+    ],
+    "msgType": "Update",
+    "references": "cap@meteo.gov.ua,2.49.0.0.804.0.GB.261215111600.eEcO6gFCNn8qtT3zXvZr,2026-12-15T13:16:00+02:00 cap@meteo.gov.ua,2.49.0.0.804.0.GB.261215111710.eEcO6gFCNn8qtT3zXvZr,2026-12-15T13:17:10+02:00 cap@meteo.gov.ua,2.49.0.0.804.0.GB.261214105853.eEcO6gFCNn8qtT3zXvZr,2026-12-14T12:58:53+02:00 cap@meteo.gov.ua,2.49.0.0.804.0.GB.261215111823.eEcO6gFCNn8qtT3zXvZr,2026-12-15T13:18:23+02:00 cap@meteo.gov.ua,2.49.0.0.804.0.GB.261215111647.eEcO6gFCNn8qtT3zXvZr,2026-12-15T13:16:47+02:00 cap@meteo.gov.ua,2.49.0.0.804.0.GB.261215111802.eEcO6gFCNn8qtT3zXvZr,2026-12-15T13:18:02+02:00 cap@meteo.gov.ua,2.49.0.0.804.0.GB.261215111933.eEcO6gFCNn8qtT3zXvZr,2026-12-15T13:19:33+02:00 cap@meteo.gov.ua,2.49.0.0.804.0.GB.261215111954.eEcO6gFCNn8qtT3zXvZr,2026-12-15T13:19:54+02:00 cap@meteo.gov.ua,2.49.0.0.804.0.GB.261214105831.eEcO6gFCNn8qtT3zXvZr,2026-12-14T12:58:31+02:00 cap@meteo.gov.ua,2.49.0.0.804.0.GB.261215111622.eEcO6gFCNn8qtT3zXvZr,2026-12-15T13:16:22+02:00 cap@meteo.gov.ua,2.49.0.0.804.0.GB.261215111731.eEcO6gFCNn8qtT3zXvZr,2026-12-15T13:17:31+02:00",
+    "scope": "Public",
+    "sender": "cap@meteo.gov.ua",
+    "sent": "2026-12-15T13:20:17+02:00",
+    "status": "Actual"
+   },
+   "uuid": "059f978e-4b5c-4ff2-a305-f305dcedb746"
+  },
+  {
+   "alert": {
+    "identifier": "2.49.0.0.804.0.GB.261215111933.eEcO6gFCNn8qtT3zXvZr",
+    "incidents": "Update",
+    "info": [
+     {
+      "area": [
+       {
+        "areaDesc": "Autonomous Republic of Crimea, Dnipropetrovsk oblast, Donetsk oblast, Kharkiv oblast, Kherson oblast, Luhansk oblast, Zaporizhia oblast"
+       }
+      ],
+      "category": [
+       "Met"
+      ],
+      "certainty": "Likely",
+      "description": "Roadway icing.",
+      "effective": "2026-12-15T13:19:33+02:00",
+      "event": "Roadway icing warning",
+      "expires": "2026-12-15T20:00:00+02:00",
+      "language": "en-GB",
+      "onset": "2026-12-15T13:19:32+02:00",
+      "parameter": [
+       {
+        "value": "2; yellow; Moderate",
+        "valueName": "awareness_level"
+       },
+       {
+        "value": "2; snow-ice",
+        "valueName": "awareness_type"
+       }
+      ],
+      "senderName": "Ukrainian Hydrometeorological Center",
+      "severity": "Moderate",
+      "urgency": "Future",
+      "web": "https://www.meteo.gov.ua/en/"
+     },
+     {
+      "area": [
+       {
+        "areaDesc": "Автономна Республіка Крим, Дніпропетровській області, Донецькій області, Запорізькій області, Луганській області, Харківській області, Херсонській області"
+       }
+      ],
+      "category": [
+       "Met"
+      ],
+      "certainty": "Likely",
+      "description": "На дорогах ожеледиця.",
+      "effective": "2026-12-15T13:19:33+02:00",
+      "event": "Попередження про ожеледицю",
+      "expires": "2026-12-15T20:00:00+02:00",
+      "language": "uk-UA",
+      "onset": "2026-12-15T13:19:32+02:00",
+      "parameter": [
+       {
+        "value": "2; yellow; Moderate",
+        "valueName": "awareness_level"
+       },
+       {
+        "value": "2; snow-ice",
+        "valueName": "awareness_type"
+       }
+      ],
+      "senderName": "Український гідрометеорологічний центр",
+      "severity": "Moderate",
+      "urgency": "Future",
+      "web": "https://www.meteo.gov.ua/en/"
+     }
+    ],
+    "msgType": "Update",
+    "references": "cap@meteo.gov.ua,2.49.0.0.804.0.GB.261215111600.eEcO6gFCNn8qtT3zXvZr,2026-12-15T13:16:00+02:00 cap@meteo.gov.ua,2.49.0.0.804.0.GB.261215111710.eEcO6gFCNn8qtT3zXvZr,2026-12-15T13:17:10+02:00 cap@meteo.gov.ua,2.49.0.0.804.0.GB.261214105853.eEcO6gFCNn8qtT3zXvZr,2026-12-14T12:58:53+02:00 cap@meteo.gov.ua,2.49.0.0.804.0.GB.261215111823.eEcO6gFCNn8qtT3zXvZr,2026-12-15T13:18:23+02:00 cap@meteo.gov.ua,2.49.0.0.804.0.GB.261215111647.eEcO6gFCNn8qtT3zXvZr,2026-12-15T13:16:47+02:00 cap@meteo.gov.ua,2.49.0.0.804.0.GB.261215111802.eEcO6gFCNn8qtT3zXvZr,2026-12-15T13:18:02+02:00 cap@meteo.gov.ua,2.49.0.0.804.0.GB.261214105831.eEcO6gFCNn8qtT3zXvZr,2026-12-14T12:58:31+02:00 cap@meteo.gov.ua,2.49.0.0.804.0.GB.261215111622.eEcO6gFCNn8qtT3zXvZr,2026-12-15T13:16:22+02:00 cap@meteo.gov.ua,2.49.0.0.804.0.GB.261215111731.eEcO6gFCNn8qtT3zXvZr,2026-12-15T13:17:31+02:00",
+    "scope": "Public",
+    "sender": "cap@meteo.gov.ua",
+    "sent": "2026-12-15T13:19:33+02:00",
+    "status": "Actual"
+   },
+   "uuid": "3e0cb960-a154-467a-add5-2c2b7f67439e"
+  },
+  {
+   "alert": {
+    "identifier": "2.49.0.0.804.0.GB.261220100947.NjJk2GG9yKu930P9I093",
+    "incidents": "Update",
+    "info": [
+     {
+      "area": [
+       {
+        "areaDesc": "Port of Pivdenny"
+       }
+      ],
+      "category": [
+       "Met"
+      ],
+      "certainty": "Likely",
+      "description": "In ports wave height 15 dm.",
+      "effective": "2026-12-20T12:09:47+02:00",
+      "event": "Wave height warning",
+      "expires": "2026-12-21T20:00:00+02:00",
+      "language": "en-GB",
+      "onset": "2026-12-21T08:00:00+02:00",
+      "parameter": [
+       {
+        "value": "2; yellow; Moderate",
+        "valueName": "awareness_level"
+       },
+       {
+        "value": "7; coastalevent",
+        "valueName": "awareness_type"
+       }
+      ],
+      "senderName": "Hydrometeorological Center of Black and Azov Seas",
+      "severity": "Moderate",
+      "urgency": "Future",
+      "web": "http://meteo.gov.ua/en/"
+     },
+     {
+      "area": [
+       {
+        "areaDesc": "в порту Південний"
+       }
+      ],
+      "category": [
+       "Met"
+      ],
+      "certainty": "Likely",
+      "description": "В портах висота хвиль 15 дм.",
+      "effective": "2026-12-20T12:09:47+02:00",
+      "event": "Попередження про небезпечну висоту хвиль І рівня",
+      "expires": "2026-12-21T20:00:00+02:00",
+      "language": "uk-UA",
+      "onset": "2026-12-21T08:00:00+02:00",
+      "parameter": [
+       {
+        "value": "2; yellow; Moderate",
+        "valueName": "awareness_level"
+       },
+       {
+        "value": "7; coastalevent",
+        "valueName": "awareness_type"
+       }
+      ],
+      "senderName": "Гідрометеорологічний центр Чорного та Азовського морів",
+      "severity": "Moderate",
+      "urgency": "Future",
+      "web": "http://meteo.gov.ua/en/"
+     }
+    ],
+    "msgType": "Update",
+    "references": "seaodesa@meteo.gov.ua,2.49.0.0.804.0.GB.261220100639.NjJk2GG9yKu930P9I093,2026-12-20T12:06:39+02:00",
+    "scope": "Public",
+    "sender": "seaodesa@meteo.gov.ua",
+    "sent": "2026-12-20T12:09:47+02:00",
+    "status": "Actual"
+   },
+   "uuid": "e3f367e6-ffef-4f29-a2ad-6a6edec08d0c"
+  },
+  {
+   "alert": {
+    "identifier": "2.49.0.0.804.0.GB.261220100947.2ylTWF68oGVSPWGZp7em",
+    "incidents": "Update",
+    "info": [
+     {
+      "area": [
+       {
+        "areaDesc": "Danube Delta, Karkinitsky gulf, Open sea of Crimean area of Black sea, Open sea of Northwestern area of Black sea, Southern Crimean area, Western Crimean area, Zmiinyi Island"
+       }
+      ],
+      "category": [
+       "Met"
+      ],
+      "certainty": "Likely",
+      "description": "Wave height 15 dm.",
+      "effective": "2026-12-20T12:09:47+02:00",
+      "event": "Wave height warning",
+      "expires": "2026-12-21T20:00:00+02:00",
+      "language": "en-GB",
+      "onset": "2026-12-20T21:00:00+02:00",
+      "parameter": [
+       {
+        "value": "2; yellow; Moderate",
+        "valueName": "awareness_level"
+       },
+       {
+        "value": "7; coastalevent",
+        "valueName": "awareness_type"
+       }
+      ],
+      "senderName": "Hydrometeorological Center of Black and Azov Seas",
+      "severity": "Moderate",
+      "urgency": "Future",
+      "web": "http://meteo.gov.ua/en/"
+     },
+     {
+      "area": [
+       {
+        "areaDesc": "в Каркіницькій затоці, в районі острова Зміїний, на заході Кримського району, на півдні Кримського району, у відкритому морі Кримського району Чорного моря, у відкритому морі північно-західного району Чорного моря, у гирлі Дунаю"
+       }
+      ],
+      "category": [
+       "Met"
+      ],
+      "certainty": "Likely",
+      "description": "Висота хвиль 15 дм.",
+      "effective": "2026-12-20T12:09:47+02:00",
+      "event": "Попередження про небезпечну висоту хвиль І рівня",
+      "expires": "2026-12-21T20:00:00+02:00",
+      "language": "uk-UA",
+      "onset": "2026-12-20T21:00:00+02:00",
+      "parameter": [
+       {
+        "value": "2; yellow; Moderate",
+        "valueName": "awareness_level"
+       },
+       {
+        "value": "7; coastalevent",
+        "valueName": "awareness_type"
+       }
+      ],
+      "senderName": "Гідрометеорологічний центр Чорного та Азовського морів",
+      "severity": "Moderate",
+      "urgency": "Future",
+      "web": "http://meteo.gov.ua/en/"
+     }
+    ],
+    "msgType": "Update",
+    "references": "seaodesa@meteo.gov.ua,2.49.0.0.804.0.GB.261220100639.2ylTWF68oGVSPWGZp7em,2026-12-20T12:06:39+02:00",
+    "scope": "Public",
+    "sender": "seaodesa@meteo.gov.ua",
+    "sent": "2026-12-20T12:09:47+02:00",
+    "status": "Actual"
+   },
+   "uuid": "6cd635df-388c-417d-b2a2-803aedf2783f"
+  },
+  {
+   "alert": {
+    "identifier": "2.49.0.0.804.0.GB.261220100947.227tm0zuJB7WX354RPdE",
+    "incidents": "Update",
+    "info": [
+     {
+      "area": [
+       {
+        "areaDesc": "Danube Delta, Dnieper-Bug estuary, Dniester estuary, Karkinitsky gulf, Open sea of Northwestern area of Black sea, Port of Chornomorsk, Port of Odessa, Port of Pivdenny, Ports of Mariupol and Berdyansk, Western Sea of Azov, Zmiinyi Island"
+       }
+      ],
+      "category": [
+       "Met"
+      ],
+      "certainty": "Likely",
+      "description": "Fog expected. Visibility 500-1000 m.",
+      "effective": "2026-12-20T12:09:47+02:00",
+      "event": "Visibility warning",
+      "expires": "2026-12-21T08:00:00+02:00",
+      "language": "en-GB",
+      "onset": "2026-12-20T20:00:00+02:00",
+      "parameter": [
+       {
+        "value": "2; yellow; Moderate",
+        "valueName": "awareness_level"
+       },
+       {
+        "value": "4; fog",
+        "valueName": "awareness_type"
+       }
+      ],
+      "senderName": "Hydrometeorological Center of Black and Azov Seas",
+      "severity": "Moderate",
+      "urgency": "Future",
+      "web": "http://meteo.gov.ua/en/"
+     },
+     {
+      "area": [
+       {
+        "areaDesc": "в Дніпро-Бузькому лимані, в Дністровському лимані, в Каркіницькій затоці, в портах Маріуполь,  Бердянськ, в порту Одеса, в порту Південний, в порту Чорноморськ, в районі острова Зміїний, на заході Азовського моря, у відкритому морі північно-західного району Чорного моря, у гирлі Дунаю"
+       }
+      ],
+      "category": [
+       "Met"
+      ],
+      "certainty": "Likely",
+      "description": "Туман. Видимість 500-1000 м.",
+      "effective": "2026-12-20T12:09:47+02:00",
+      "event": "Попередження про погіршення видимості І рівня",
+      "expires": "2026-12-21T08:00:00+02:00",
+      "language": "uk-UA",
+      "onset": "2026-12-20T20:00:00+02:00",
+      "parameter": [
+       {
+        "value": "2; yellow; Moderate",
+        "valueName": "awareness_level"
+       },
+       {
+        "value": "4; fog",
+        "valueName": "awareness_type"
+       }
+      ],
+      "senderName": "Гідрометеорологічний центр Чорного та Азовського морів",
+      "severity": "Moderate",
+      "urgency": "Future",
+      "web": "http://meteo.gov.ua/en/"
+     }
+    ],
+    "msgType": "Update",
+    "references": "seaodesa@meteo.gov.ua,2.49.0.0.804.0.GB.261220100639.227tm0zuJB7WX354RPdE,2026-12-20T12:06:39+02:00",
+    "scope": "Public",
+    "sender": "seaodesa@meteo.gov.ua",
+    "sent": "2026-12-20T12:09:47+02:00",
+    "status": "Actual"
+   },
+   "uuid": "c211417a-8254-4123-b1a8-fcb46c28538c"
+  },
+  {
+   "alert": {
+    "identifier": "2.49.0.0.804.0.GB.261220191335.oy7laYknv1Az064lYcQS",
+    "incidents": "Update",
+    "info": [
+     {
+      "area": [
+       {
+        "areaDesc": "Autonomous Republic of Crimea, Cherkasy oblast, Chernihiv oblast, Dnipropetrovsk oblast, Donetsk oblast, Kharkiv oblast, Kherson oblast, Kirovohrad oblast, Kyiv oblast and city, Luhansk oblast, Mykolaiv oblast, Odessa oblast, Poltava oblast, Sumy oblast, Vinnytsia oblast, Zaporizhia oblast, Zhytomyr oblast"
+       }
+      ],
+      "category": [
+       "Met"
+      ],
+      "certainty": "Likely",
+      "description": "Fog, visibility 200-500 m.",
+      "effective": "2026-12-20T21:13:35+02:00",
+      "event": "Fog warning",
+      "expires": "2026-12-21T11:00:00+02:00",
+      "language": "en-GB",
+      "onset": "2026-12-20T21:13:34+02:00",
+      "parameter": [
+       {
+        "value": "2; yellow; Moderate",
+        "valueName": "awareness_level"
+       },
+       {
+        "value": "4; fog",
+        "valueName": "awareness_type"
+       }
+      ],
+      "senderName": "Ukrainian Hydrometeorological Center",
+      "severity": "Moderate",
+      "urgency": "Future",
+      "web": "https://www.meteo.gov.ua/en/"
+     },
+     {
+      "area": [
+       {
+        "areaDesc": "Автономна Республіка Крим, Вінницькій області, Дніпропетровській області, Донецькій області, Житомирській області, Запорізькій області, Київській області та Києві, Кіровоградській області, Луганській області, Миколаївській області, Одеській області, Полтавській області, Сумській області, Харківській області, Херсонській області, Черкаській області, Чернігівській області"
+       }
+      ],
+      "category": [
+       "Met"
+      ],
+      "certainty": "Likely",
+      "description": "Туман, видимість 200-500 м.",
+      "effective": "2026-12-20T21:13:35+02:00",
+      "event": "Попередження про туман",
+      "expires": "2026-12-21T11:00:00+02:00",
+      "language": "uk-UA",
+      "onset": "2026-12-20T21:13:34+02:00",
+      "parameter": [
+       {
+        "value": "2; yellow; Moderate",
+        "valueName": "awareness_level"
+       },
+       {
+        "value": "4; fog",
+        "valueName": "awareness_type"
+       }
+      ],
+      "senderName": "Український гідрометеорологічний центр",
+      "severity": "Moderate",
+      "urgency": "Future",
+      "web": "https://www.meteo.gov.ua/en/"
+     }
+    ],
+    "msgType": "Update",
+    "references": "cap@meteo.gov.ua,2.49.0.0.804.0.GB.261220115129.oy7laYknv1Az064lYcQS,2026-12-20T13:51:29+02:00 cap@meteo.gov.ua,2.49.0.0.804.0.GB.261220114806.oy7laYknv1Az064lYcQS,2026-12-20T13:48:06+02:00 cap@meteo.gov.ua,2.49.0.0.804.0.GB.261220191312.oy7laYknv1Az064lYcQS,2026-12-20T21:13:12+02:00 cap@meteo.gov.ua,2.49.0.0.804.0.GB.261220114917.oy7laYknv1Az064lYcQS,2026-12-20T13:49:17+02:00",
+    "scope": "Public",
+    "sender": "cap@meteo.gov.ua",
+    "sent": "2026-12-20T21:13:35+02:00",
+    "status": "Actual"
+   },
+   "uuid": "4ca8e7e7-08f7-4d31-bc46-e788ae181f54"
+  },
+  {
+   "alert": {
+    "identifier": "2.49.0.0.804.0.GB.261220191312.oy7laYknv1Az064lYcQS",
+    "incidents": "Update",
+    "info": [
+     {
+      "area": [
+       {
+        "areaDesc": "Autonomous Republic of Crimea, Cherkasy oblast, Chernihiv oblast, Dnipropetrovsk oblast, Donetsk oblast, Kharkiv oblast, Kherson oblast, Kirovohrad oblast, Kyiv oblast and city, Luhansk oblast, Mykolaiv oblast, Odessa oblast, Poltava oblast, Sumy oblast, Vinnytsia oblast, Zaporizhia oblast, Zhytomyr oblast"
+       }
+      ],
+      "category": [
+       "Met"
+      ],
+      "certainty": "Likely",
+      "description": "Fog, visibility 200-500 m.",
+      "effective": "2026-12-20T21:13:12+02:00",
+      "event": "Fog warning",
+      "expires": "2026-12-21T11:00:00+02:00",
+      "language": "en-GB",
+      "onset": "2026-12-20T21:13:11+02:00",
+      "parameter": [
+       {
+        "value": "2; yellow; Moderate",
+        "valueName": "awareness_level"
+       },
+       {
+        "value": "4; fog",
+        "valueName": "awareness_type"
+       }
+      ],
+      "senderName": "Ukrainian Hydrometeorological Center",
+      "severity": "Moderate",
+      "urgency": "Future",
+      "web": "https://www.meteo.gov.ua/en/"
+     },
+     {
+      "area": [
+       {
+        "areaDesc": "Автономна Республіка Крим, Вінницькій області, Дніпропетровській області, Донецькій області, Житомирській області, Запорізькій області, Київській області та Києві, Кіровоградській області, Луганській області, Миколаївській області, Одеській області, Полтавській області, Сумській області, Харківській області, Херсонській області, Черкаській області, Чернігівській області"
+       }
+      ],
+      "category": [
+       "Met"
+      ],
+      "certainty": "Likely",
+      "description": "Туман, видимість 200-500 м.",
+      "effective": "2026-12-20T21:13:12+02:00",
+      "event": "Попередження про туман",
+      "expires": "2026-12-21T11:00:00+02:00",
+      "language": "uk-UA",
+      "onset": "2026-12-20T21:13:11+02:00",
+      "parameter": [
+       {
+        "value": "2; yellow; Moderate",
+        "valueName": "awareness_level"
+       },
+       {
+        "value": "4; fog",
+        "valueName": "awareness_type"
+       }
+      ],
+      "senderName": "Український гідрометеорологічний центр",
+      "severity": "Moderate",
+      "urgency": "Future",
+      "web": "https://www.meteo.gov.ua/en/"
+     }
+    ],
+    "msgType": "Update",
+    "references": "cap@meteo.gov.ua,2.49.0.0.804.0.GB.261220115129.oy7laYknv1Az064lYcQS,2026-12-20T13:51:29+02:00 cap@meteo.gov.ua,2.49.0.0.804.0.GB.261220114806.oy7laYknv1Az064lYcQS,2026-12-20T13:48:06+02:00 cap@meteo.gov.ua,2.49.0.0.804.0.GB.261220114917.oy7laYknv1Az064lYcQS,2026-12-20T13:49:17+02:00",
+    "scope": "Public",
+    "sender": "cap@meteo.gov.ua",
+    "sent": "2026-12-20T21:13:12+02:00",
+    "status": "Actual"
+   },
+   "uuid": "876fdbba-f7d9-419b-874d-77f325be642a"
+  }
+ ]
+}

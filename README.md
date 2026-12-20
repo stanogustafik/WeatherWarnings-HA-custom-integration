@@ -15,6 +15,9 @@ The goal is to cover as many European countries as possible. Currently supported
 | 🇵🇱 Poland | [IMGW-PIB](https://meteo.imgw.pl/) | 380 counties (powiaty) | public JSON API |
 | 🇩🇪 Germany | [DWD](https://www.dwd.de/DE/wetter/warnungen_gemeinden/warnWetter_node.html) | 402 warning areas (Kreise, combined Kreis + city areas, coastal parts) | JSON of the DWD warning map |
 | 🇦🇹 Austria | [GeoSphere Austria](https://warnungen.zamg.at/) | 2114 municipalities (Gemeinden, Vienna by district) | public JSON API |
+| 🇭🇷 Croatia | [DHMZ](https://meteo.hr/naslovnica-upozorenja.php?tab=upozorenja) | 21 counties (županije, incl. City of Zagreb) | CAP 1.2 via [MeteoAlarm](https://meteoalarm.org/) |
+| 🇸🇮 Slovenia | [ARSO](https://meteo.arso.gov.si/met/sl/warning/) | 5 warning regions + river catchments and sea (by location) | CAP 1.2 via MeteoAlarm |
+| 🇺🇦 Ukraine | [UHMC](https://www.meteo.gov.ua/) | 27 oblasts (incl. Kyiv city, Crimea and Sevastopol) | CAP 1.2 via MeteoAlarm |
 
 ## Installation
 
@@ -39,8 +42,8 @@ You can add as many locations as you like (e.g. two districts) via **Weather War
 
 In the location options (**Weather Warnings → ⚙️**) you can set:
 
-* **Warning language**: *Same as Home Assistant* (default), Slovak, Czech, Polish, German or English. This applies to phenomenon names, the text in sensor states and the calendar. Entity names follow the Home Assistant language.
-  * The full warning text comes from the source: SHMÚ publishes it in Slovak only, ČHMÚ in Czech and English (Czech is used for Slovak), IMGW in Polish only, DWD in German only, GeoSphere in German and English (English is used for languages other than German). Phenomenon names are translated by the integration.
+* **Warning language**: *Same as Home Assistant* (default), Slovak, Czech, Polish, German, Croatian, Slovenian, Ukrainian or English. This applies to phenomenon names, the text in sensor states and the calendar. Entity names follow the Home Assistant language.
+  * The full warning text comes from the source: SHMÚ publishes it in Slovak only, ČHMÚ in Czech and English (Czech is used for Slovak), IMGW in Polish only, DWD in German only, GeoSphere in German and English (English is used for languages other than German), DHMZ, ARSO and UHMC in their own language and English (English is used for other languages). Phenomenon names are translated by the integration.
 * **Update interval**: 15 minutes by default.
 * **Download full warning text** (SHMÚ, GeoSphere).
 * **Translate warning texts with AI** (off by default): when the source does not publish the full text in the warning language, the integration translates the description, the recommendations and the value name with the AI you have set up in Home Assistant ([AI Task](https://www.home-assistant.io/integrations/ai_task/), Home Assistant 2025.8 or newer – OpenAI, Anthropic, Google, a local Ollama …). Example: Slovak as the warning language for a Czech town gives the ČHMÚ text in Slovak.
@@ -129,10 +132,11 @@ Entity IDs depend on the location name and the Home Assistant language.
 
 * Warnings **change every day, and that is fine**: the integration always reads what the source currently publishes (every 15 minutes).
 * It can only break if **a source changes its data format**. Therefore:
-  * standard or official machine-readable formats are used wherever they exist (CAP for ČHMÚ, public APIs for IMGW and GeoSphere, the JSON of the DWD warning map),
+  * standard or official machine-readable formats are used wherever they exist (CAP for ČHMÚ and MeteoAlarm, public APIs for IMGW and GeoSphere, the JSON of the DWD warning map),
   * an [automatic check](.github/workflows/live-check.yml) runs on GitHub every day against the live data of all sources, so the maintainer gets an e-mail about a format change before users notice,
   * if a format does change, the entities of the affected country become *unavailable* (never wrong) and Home Assistant shows a **Repairs** issue explaining why.
-* Area boundaries are simplified (accuracy of a few hundred metres). Right at a border the neighbouring area may be chosen; when areas of two countries overlap, the one the point lies deeper in wins.
+* In Slovenia, flood warnings (river catchments) and sea warnings have no region; they apply where the watched location lies (for an area picked from the list, a point inside it).
+* Area boundaries are simplified (accuracy of a few hundred metres; Croatian counties and Ukrainian oblasts are coarser, about 1 km). Right at a border the neighbouring area may be chosen; when areas of two countries overlap, the one the point lies deeper in wins.
 
 ## Adding another country
 
@@ -141,7 +145,7 @@ Entity IDs depend on the location name and the Home Assistant language.
 3. An entry in `providers/__init__.py`, the country name in translations (`selector.country`) and phenomenon names in `phenomena.py`.
 4. Tests with saved data in `tests/fixtures/` and a check in `scripts/live_check.py`.
 
-If the service publishes CAP (most European services do, because of MeteoAlarm), the ČHMÚ parser can be reused.
+If the service publishes its warnings on MeteoAlarm, `providers/meteoalarm.py` can be reused: a subclass needs only the feed name and a mapping of warning areas to area codes.
 
 ## Logo
 
@@ -165,3 +169,5 @@ python scripts/live_check.py     # check against live data
 * © GeoSphere Austria: warnings
 * Municipality boundaries of Austria: Statistik Austria (CC BY 4.0), simplified by Flooh Perlot, [ginseng666/GeoJSON-TopoJSON-Austria](https://github.com/ginseng666/GeoJSON-TopoJSON-Austria) (CC BY 4.0)
 * County boundaries of Poland: Geoportal (GUGiK), via [waszkiewiczja/GeoJSON-Polska-Wojewodztwa-Powiaty-Gminy](https://github.com/waszkiewiczja/GeoJSON-Polska-Wojewodztwa-Powiaty-Gminy) (public domain)
+* Warnings for Croatia, Slovenia and Ukraine: © DHMZ, © ARSO, © UHMC, via [MeteoAlarm](https://feeds.meteoalarm.org/) (EUMETNET, CC BY 4.0)
+* County boundaries of Croatia and oblast boundaries of Ukraine: [Natural Earth](https://www.naturalearthdata.com/) (public domain); warning regions of Slovenia: ARSO via MeteoAlarm
