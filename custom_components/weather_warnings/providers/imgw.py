@@ -47,6 +47,10 @@ def parse_warnings(text: str, now: datetime | None = None) -> ProviderData:
         items = json.loads(text)
     except json.JSONDecodeError as err:
         raise ProviderFormatError(f"API IMGW nevrátilo JSON: {err}") from err
+    # Keď nič neplatí, API nevráti prázdny zoznam, ale správu
+    # {"message": "Brak ostrzeżeń meteorologicznych"}.
+    if isinstance(items, dict) and set(items) == {"message"} and isinstance(items["message"], str):
+        items = []
     if not isinstance(items, list):
         raise ProviderFormatError("API IMGW nevrátilo zoznam výstrah")
 

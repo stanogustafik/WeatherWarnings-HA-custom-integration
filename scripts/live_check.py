@@ -96,8 +96,10 @@ async def check_pl(session: aiohttp.ClientSession) -> list[str]:
     problems = []
     provider = imgw.ImgwProvider(session, "pl")
     text = await provider._get_text(imgw.API_URL)
-    items = json.loads(text)
     data = imgw.parse_warnings(text)
+    items = json.loads(text)
+    if not isinstance(items, list):  # {"message": "Brak ostrzeżeń …"} = žiadne výstrahy
+        items = []
     codes = known_codes("pl")
     api_codes = {str(c) for item in items for c in item.get("teryt") or []}
     if unknown := api_codes - codes:

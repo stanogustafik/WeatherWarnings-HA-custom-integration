@@ -36,11 +36,17 @@ def test_parse_warnings_expired_dropped():
     assert parse_warnings(load_fixture("imgw_warnings.json"), later).areas == {}
 
 
-def test_parse_warnings_empty():
-    assert parse_warnings("[]", NOW).areas == {}
+@pytest.mark.parametrize(
+    "text", ["[]", '{"message":"Brak ostrze\\u017ce\\u0144 meteorologicznych"}']
+)
+def test_parse_warnings_empty(text):
+    # bez výstrah API vracia správu namiesto prázdneho zoznamu
+    assert parse_warnings(text, NOW).areas == {}
 
 
-@pytest.mark.parametrize("text", ["<html>", "{}", '[{"id": "x"}]'])
+@pytest.mark.parametrize(
+    "text", ["<html>", "{}", '[{"id": "x"}]', '{"message": "x", "data": []}', '{"message": 1}']
+)
 def test_parse_warnings_invalid(text):
     with pytest.raises(ProviderFormatError):
         parse_warnings(text, NOW)
