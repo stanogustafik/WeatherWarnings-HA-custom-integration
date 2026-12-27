@@ -84,7 +84,9 @@ class Translator:
         self._store: Store[dict[str, Any]] = Store(hass, STORAGE_VERSION, STORAGE_KEY)
         self._cache: dict[str, dict[str, Any]] = {}
         self._lock = asyncio.Lock()
-        self._retry_at = 0.0
+        # po chybe AI sa ďalší pokus odloží – zvlášť pre každú AI entitu, aby chybne
+        # nastavená lokalita nezablokovala ostatné
+        self._retry_at: dict[str | None, float] = {}
         self._warned: set[str] = set()
 
     async def async_load(self) -> None:
@@ -148,13 +150,16 @@ class Translator:
         self, items: list[str], source: str, target: str, entity_id: str | None
     ) -> bool:
         """Preloží texty, ktoré ešte nie sú v cache. Vráti True, ak pribudol preklad."""
-        if not items or time.monotonic() < self._retry_at:
+        if not items:
             return False
         if not self.available():
             self._warn_once(
                 "missing",
                 "Translation of warnings is on, but the AI Task integration is not set up",
             )
+            return False
+        entity_id = entity_id or self._default_entity()
+        if time.monotonic() < self._retry_at.get(entity_id, 0.0):
             return False
         added = False
         async with self._lock:
@@ -165,8 +170,16 @@ class Translator:
                 try:
                     result = await self._async_call(batch, source, target, entity_id)
                 except (HomeAssistantError, TimeoutError, ValueError) as err:
-                    self._retry_at = time.monotonic() + RETRY_AFTER
-                    self._warn_once(str(err), "Translation of warnings failed: %s", err)
+                    self._retry_at[entity_id] = time.monotonic() + RETRY_AFTER
+                    hint = (
+                        " – choose an AI Task entity in the Weather Warnings options of the"
+                        " location, or a preferred one in Settings → AI Task"
+                        if entity_id is None
+                        else ""
+                    )
+                    self._warn_once(
+                        f"{entity_id}:{err}", "Translation of warnings failed: %s%s", err, hint
+                    )
                     break
                 now = int(time.time())
                 for text, translation in zip(batch, result, strict=True):
@@ -175,6 +188,16 @@ class Translator:
         if added:
             self._store.async_delay_save(self._data_to_save, SAVE_DELAY)
         return added
+
+    def _default_entity(self) -> None | str:
+        """AI entita, keď lokalita žiadnu nemá zvolenú.
+
+        None = predvolená entita z nastavení Home Assistantu. Ak je v Home Assistante
+        jediná AI Task entita, použije sa priamo – funguje to aj bez nastavenej
+        predvolenej entity.
+        """
+        entities = self.hass.states.async_entity_ids(AI_TASK_DOMAIN)
+        return entities[0] if len(entities) == 1 else None
 
     async def _async_call(
         self, batch: list[str], source: str, target: str, entity_id: str | None

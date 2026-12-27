@@ -127,3 +127,49 @@ async def test_options_flow(hass: HomeAssistant, site, ai) -> None:
     )
     assert result["type"] is FlowResultType.CREATE_ENTRY
     assert entry.options["translate"] is True
+
+
+def _ai_entities(hass, fail_for=(), require_entity=False):
+    """AI úloha s entitami; zlyhá pre zvolené entity alebo bez entity."""
+    calls: list[dict] = []
+
+    async def generate_data(call: ServiceCall) -> dict:
+        calls.append(dict(call.data))
+        entity_id = call.data.get("entity_id")
+        if entity_id is None and require_entity:
+            raise HomeAssistantError("No entity_id provided and no preferred entity set")
+        if entity_id in fail_for:
+            raise HomeAssistantError("model unavailable")
+        sources = re.findall(r"<<<\n(.*?)\n>>>", call.data["instructions"], re.S)
+        return {"conversation_id": "x", "data": {f"t{i}": f"[sk] {t}" for i, t in enumerate(sources)}}
+
+    hass.services.async_register(
+        "ai_task", "generate_data", generate_data, supports_response=SupportsResponse.ONLY
+    )
+    return calls
+
+
+async def test_single_ai_entity_used_without_preferred(hass: HomeAssistant, site) -> None:
+    """Bez zvolenej aj predvolenej entity sa použije jediná AI Task entita."""
+    hass.states.async_set("ai_task.google_ai_task", "unknown")
+    calls = _ai_entities(hass, require_entity=True)
+    await _liberec(hass, {"language": "sk", "translate": True})
+    assert calls[0]["entity_id"] == "ai_task.google_ai_task"
+    assert _state(hass, WARNING).attributes["warnings"][0]["description"].startswith("[sk] ")
+
+
+async def test_failing_location_does_not_block_others(hass: HomeAssistant, site, caplog) -> None:
+    """Lokalita bez AI entity zlyhá, ostatné lokality sa prekladajú ďalej."""
+    hass.states.async_set("ai_task.one", "unknown")
+    hass.states.async_set("ai_task.two", "unknown")  # dve entity – žiadna sa nevyberie sama
+    _ai_entities(hass, require_entity=True)
+    await _liberec(hass, {"language": "sk", "translate": True})
+    assert "original" not in _state(hass, WARNING).attributes["warnings"][0]
+    assert "choose an AI Task entity" in caplog.text
+    await _setup(
+        hass, {"mode": "area", "country": "cz", "area": "5108"}, "Druha", "cz_5108",
+        options={"language": "sk", "translate": True, "ai_task_entity": "ai_task.two"},
+    )
+    await hass.async_block_till_done(wait_background_tasks=True)
+    other = _state(hass, "sensor.druha_current_warning_level").attributes["warnings"]
+    assert other and other[0]["description"].startswith("[sk] ")
