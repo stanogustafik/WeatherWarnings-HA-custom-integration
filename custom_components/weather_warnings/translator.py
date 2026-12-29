@@ -173,7 +173,7 @@ class Translator:
                 except (HomeAssistantError, TimeoutError, ValueError) as err:
                     self._retry_at[entity_id] = time.monotonic() + RETRY_AFTER
                     hint = (
-                        " – choose an AI Task entity in the Weather Warnings options of the"
+                        " – choose an AI Task entity in the Zapny Weather Warnings options of the"
                         " location, or a preferred one in Settings → AI Task"
                         if entity_id is None
                         else ""

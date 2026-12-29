@@ -33,10 +33,10 @@
         }
       },
       "area_select": {
-        "title": "Območje / okraj / powiat / Kreis / Gemeinde / županija / regija / oblast / járás",
-        "description": "Območja, kot jih uporablja {provider}.",
+        "title": "Območje",
+        "description": "{provider} izdaja opozorila za ta območja, na primer regije v Sloveniji ali županije na Hrvaškem. Izberite tisto, ki ga želite spremljati.",
         "data": {
-          "area": "Območje / okraj / powiat / Kreis / Gemeinde / županija / regija / oblast / járás",
+          "area": "Območje",
           "name": "Ime (neobvezno)"
         }
       },
@@ -185,7 +185,7 @@
   "issues": {
     "source_format": {
       "title": "{provider}: spremenjena oblika podatkov",
-      "description": "Vremenskih opozoril iz vira {provider} ni mogoče prebrati, ker je vir spremenil obliko ({error}). Opozorila za prizadete lokacije niso na voljo, dokler integracija ni posodobljena. Preverite, ali je v HACS na voljo posodobitev za Weather Warnings."
+      "description": "Vremenskih opozoril iz vira {provider} ni mogoče prebrati, ker je vir spremenil obliko ({error}). Opozorila za prizadete lokacije niso na voljo, dokler integracija ni posodobljena. Preverite, ali je v HACS na voljo posodobitev za Zapny Weather Warnings."
     }
   }
 }

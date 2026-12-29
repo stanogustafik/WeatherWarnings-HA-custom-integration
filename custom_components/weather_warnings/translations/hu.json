@@ -33,10 +33,10 @@
         }
       },
       "area_select": {
-        "title": "Járás / okres / ORP / powiat / Kreis / Gemeinde / županija / regija / oblast",
-        "description": "Területek a(z) {provider} beosztása szerint.",
+        "title": "Terület",
+        "description": "A(z) {provider} ezekre a területekre ad ki figyelmeztetést, például járásokra Magyarországon vagy okresekre Szlovákiában. Válassza ki, melyiket szeretné figyelni.",
         "data": {
-          "area": "Járás / okres / ORP / powiat / Kreis / Gemeinde / županija / regija / oblast",
+          "area": "Terület",
           "name": "Név (nem kötelező)"
         }
       },
@@ -185,7 +185,7 @@
   "issues": {
     "source_format": {
       "title": "{provider}: megváltozott az adatformátum",
-      "description": "A(z) {provider} időjárási figyelmeztetései nem olvashatók, mert a forrás megváltoztatta a formátumát ({error}). Az érintett helyek figyelmeztetései az integráció frissítéséig nem érhetők el. Kérjük, keressen frissítést a Weather Warnings integrációhoz a HACS-ban."
+      "description": "A(z) {provider} időjárási figyelmeztetései nem olvashatók, mert a forrás megváltoztatta a formátumát ({error}). Az érintett helyek figyelmeztetései az integráció frissítéséig nem érhetők el. Kérjük, keressen frissítést a Zapny Weather Warnings integrációhoz a HACS-ban."
     }
   }
 }

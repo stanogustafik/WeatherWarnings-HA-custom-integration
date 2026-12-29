@@ -25,7 +25,7 @@ class WarningsEntity(CoordinatorEntity[WarningsCoordinator]):
         self._attr_device_info = DeviceInfo(
             identifiers={(DOMAIN, entry.entry_id)},
             name=entry.title,
-            manufacturer="Weather Warnings",
+            manufacturer="Zapny",
             entry_type=DeviceEntryType.SERVICE,
         )
 

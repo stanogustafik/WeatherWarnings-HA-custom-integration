@@ -33,10 +33,10 @@
         }
       },
       "area_select": {
-        "title": "Okres / ORP / powiat / Kreis / Gemeinde / županija / regija / oblast / járás",
-        "description": "Územia podľa členenia, ktoré používa {provider}.",
+        "title": "Oblasť",
+        "description": "{provider} vydáva výstrahy pre tieto oblasti, napríklad okresy na Slovensku, ORP v Česku alebo powiaty v Poľsku. Vyberte tú, ktorú chcete sledovať.",
         "data": {
-          "area": "Okres / ORP / powiat / Kreis / Gemeinde / županija / regija / oblast / járás",
+          "area": "Oblasť",
           "name": "Názov (nepovinné)"
         }
       },
@@ -185,7 +185,7 @@
   "issues": {
     "source_format": {
       "title": "{provider}: zmenil sa formát dát",
-      "description": "Výstrahy od {provider} sa nedajú prečítať, pretože zdroj zmenil formát dát ({error}). Kým sa integrácia neaktualizuje, výstrahy pre dotknuté lokality nie sú dostupné. Skontroluj, či je v HACS k dispozícii aktualizácia Weather Warnings."
+      "description": "Výstrahy od {provider} sa nedajú prečítať, pretože zdroj zmenil formát dát ({error}). Kým sa integrácia neaktualizuje, výstrahy pre dotknuté lokality nie sú dostupné. Skontroluj, či je v HACS k dispozícii aktualizácia Zapny Weather Warnings."
     }
   }
 }
