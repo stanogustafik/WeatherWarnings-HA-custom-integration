@@ -13,15 +13,15 @@ from homeassistant.data_entry_flow import FlowResultType
 from homeassistant.helpers import issue_registry as ir
 from pytest_homeassistant_custom_component.common import MockConfigEntry
 
-from custom_components.weather_warnings.const import DOMAIN
-from custom_components.weather_warnings.geo import load_areas, point_inside
-from custom_components.weather_warnings.providers.chmi import CAP_URL
-from custom_components.weather_warnings.providers.dwd import API_URL as DWD_URL
-from custom_components.weather_warnings.providers.geosphere import COORDS_URL, STATUS_URL
-from custom_components.weather_warnings.providers.hungaromet import BASE_URL as HU_URL
-from custom_components.weather_warnings.providers.imgw import API_URL as IMGW_URL
-from custom_components.weather_warnings.providers.meteoalarm import API_URL as METEOALARM_URL
-from custom_components.weather_warnings.providers.shmu import PAGE_URL, POPUP_URL
+from custom_components.zapny_weather_warnings.const import DOMAIN
+from custom_components.zapny_weather_warnings.geo import load_areas, point_inside
+from custom_components.zapny_weather_warnings.providers.chmi import CAP_URL
+from custom_components.zapny_weather_warnings.providers.dwd import API_URL as DWD_URL
+from custom_components.zapny_weather_warnings.providers.geosphere import COORDS_URL, STATUS_URL
+from custom_components.zapny_weather_warnings.providers.hungaromet import BASE_URL as HU_URL
+from custom_components.zapny_weather_warnings.providers.imgw import API_URL as IMGW_URL
+from custom_components.zapny_weather_warnings.providers.meteoalarm import API_URL as METEOALARM_URL
+from custom_components.zapny_weather_warnings.providers.shmu import PAGE_URL, POPUP_URL
 
 from .conftest import load_fixture
 

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Vygeneruje súbory s územiami (názvy + hranice) pre integráciu.
 
-Výstup: custom_components/weather_warnings/data/<krajina>.json
+Výstup: custom_components/zapny_weather_warnings/data/<krajina>.json
 
     {"areas": {"<kód>": {"name": ..., "region": ..., "polygons": [[[lon, lat], ...], ...]}}}
 
@@ -54,7 +54,7 @@ import json
 import re
 from pathlib import Path
 
-OUT = Path(__file__).resolve().parent.parent / "custom_components/weather_warnings/data"
+OUT = Path(__file__).resolve().parent.parent / "custom_components/zapny_weather_warnings/data"
 
 # Prevod pixelov SVG mapy ČHMÚ na (lon, lat): [x, y, 1, x²/1e3, xy/1e3, y²/1e3] · koef.
 # Výstup scripts/fit_cz_georef.py (odchýlka na hraniciach so SR a PL ~0,15 km).

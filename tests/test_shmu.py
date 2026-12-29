@@ -2,7 +2,7 @@
 
 from datetime import datetime
 
-from custom_components.weather_warnings.providers.shmu_parser import (
+from custom_components.zapny_weather_warnings.providers.shmu_parser import (
     TZ,
     parse_page,
     parse_popup,

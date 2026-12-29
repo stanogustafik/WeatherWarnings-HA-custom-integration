@@ -11,7 +11,7 @@ import aiohttp
 
 from ..models import AreaWarnings, ProviderData
 
-USER_AGENT = "HomeAssistant-weather_warnings (+https://github.com/zapny-ha/zapny-weather-warnings)"
+USER_AGENT = "HomeAssistant-zapny_weather_warnings (+https://github.com/zapny-ha/zapny-weather-warnings)"
 _TIMEOUT = aiohttp.ClientTimeout(total=45)
 
 # Dáta zdroja sú spoločné pre všetky lokality v danej krajine – krátko sa kešujú,

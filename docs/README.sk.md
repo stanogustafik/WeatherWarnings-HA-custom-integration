@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="../custom_components/weather_warnings/brand/icon.png" width="128" alt="Zapny">
+  <img src="../custom_components/zapny_weather_warnings/brand/icon.png" width="128" alt="Zapny">
 </p>
 
 <h1 align="center">Zapny Weather Warnings</h1>
@@ -36,9 +36,17 @@ Cieľom je postupne pokryť čo najviac európskych krajín. Zatiaľ podporovan�
 
 **HACS:** HACS → Integrácie → ⋮ → *Custom repositories* → `https://github.com/zapny-ha/zapny-weather-warnings`, kategória *Integration* → nainštalovať → reštartovať HA.
 
-**Ručne:** priečinok `custom_components/weather_warnings` skopíruj do `config/custom_components/` a reštartuj HA.
+**Ručne:** priečinok `custom_components/zapny_weather_warnings` skopíruj do `config/custom_components/` a reštartuj HA.
 
 **Karta:** [Zapny Weather Warnings Card](https://github.com/zapny-ha/zapny-weather-warnings-card) ukáže jednu lokalitu na jednej karte (v HACS ju nainštaluj ako *Dashboard*).
+
+## Prechod z Weather Warnings 0.9 a starších
+
+Verzia 0.10 premenúva integráciu na `zapny_weather_warnings`. Home Assistant ju berie ako novú integráciu, preto sa existujúce lokality neprenesú:
+
+1. Aktualizuj v HACS a reštartuj Home Assistant.
+2. Lokality pridaj znova v **Zapny Weather Warnings**. Nové entity majú nové ID; uprav automatizácie a dashboardy (karta potrebuje verziu 0.8 alebo novšiu a `type: custom:zapny-weather-warnings-card`).
+3. Odstráň staré záznamy **Weather Warnings** a ak ešte existuje, aj priečinok `config/custom_components/weather_warnings`, potom znova reštartuj.
 
 ## Pridanie sledovanej lokality
 
@@ -156,8 +164,8 @@ ID entít závisia od názvu lokality a jazyka Home Assistantu.
 
 ## Pridanie ďalšej krajiny
 
-1. `custom_components/weather_warnings/providers/<služba>.py` – trieda odvodená od `Provider`, ktorá vráti výstrahy pre všetky územia krajiny (`ProviderData`) a uvedie jazyky, v ktorých zdroj publikuje (`languages`).
-2. `custom_components/weather_warnings/data/<krajina>.json` – územia s názvami a hranicami (WGS84), viď `scripts/build_geodata.py`.
+1. `custom_components/zapny_weather_warnings/providers/<služba>.py` – trieda odvodená od `Provider`, ktorá vráti výstrahy pre všetky územia krajiny (`ProviderData`) a uvedie jazyky, v ktorých zdroj publikuje (`languages`).
+2. `custom_components/zapny_weather_warnings/data/<krajina>.json` – územia s názvami a hranicami (WGS84), viď `scripts/build_geodata.py`.
 3. Záznam v `providers/__init__.py`, názov krajiny v prekladoch (`selector.country`) a preklady javov v `phenomena.py`.
 4. Testy s uloženými dátami v `tests/fixtures/` a kontrola v `scripts/live_check.py`.
 
@@ -165,7 +173,7 @@ Ak služba publikuje výstrahy na MeteoAlarme, dá sa použiť `providers/meteoa
 
 ## Logo
 
-Ikona a logo sú priamo v integrácii v priečinku [`custom_components/weather_warnings/brand/`](../custom_components/weather_warnings/brand). Home Assistant 2026.3 a novší ich zobrazí sám, staršie verzie ukážu namiesto ikony sivý štvorec. Zdrojové SVG súbory sú v priečinku [`brand/`](../brand).
+Ikona a logo sú priamo v integrácii v priečinku [`custom_components/zapny_weather_warnings/brand/`](../custom_components/zapny_weather_warnings/brand). Home Assistant 2026.3 a novší ich zobrazí sám, staršie verzie ukážu namiesto ikony sivý štvorec. Zdrojové SVG súbory sú v priečinku [`brand/`](../brand).
 
 ## Vývoj
 

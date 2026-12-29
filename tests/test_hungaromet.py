@@ -6,9 +6,9 @@ from zoneinfo import ZoneInfo
 
 import pytest
 
-from custom_components.weather_warnings.geo import load_areas
-from custom_components.weather_warnings.providers.base import ProviderFormatError
-from custom_components.weather_warnings.providers.hungaromet import (
+from custom_components.zapny_weather_warnings.geo import load_areas
+from custom_components.zapny_weather_warnings.providers.base import ProviderFormatError
+from custom_components.zapny_weather_warnings.providers.hungaromet import (
     HungaroMetProvider,
     folder,
     latest_file,

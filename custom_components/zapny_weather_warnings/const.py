@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import Final
 
-DOMAIN: Final = "weather_warnings"
+DOMAIN: Final = "zapny_weather_warnings"
 
 # Spôsob určenia sledovanej lokality
 CONF_MODE: Final = "mode"

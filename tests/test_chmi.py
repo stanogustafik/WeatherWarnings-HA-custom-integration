@@ -5,8 +5,8 @@ from zoneinfo import ZoneInfo
 
 import pytest
 
-from custom_components.weather_warnings.providers.base import ProviderFormatError
-from custom_components.weather_warnings.providers.chmi import parse_cap
+from custom_components.zapny_weather_warnings.providers.base import ProviderFormatError
+from custom_components.zapny_weather_warnings.providers.chmi import parse_cap
 
 from .conftest import load_fixture
 
@@ -68,7 +68,7 @@ def test_parse_cap_other_warning_types():
     ],
 )
 def test_phenomenon_translation(name, language, expected):
-    from custom_components.weather_warnings.models import Warning
-    from custom_components.weather_warnings.phenomena import phenomenon_name
+    from custom_components.zapny_weather_warnings.models import Warning
+    from custom_components.zapny_weather_warnings.phenomena import phenomenon_name
 
     assert phenomenon_name(Warning(name, "x", 1, None, None), language) == expected

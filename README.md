@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="custom_components/weather_warnings/brand/icon.png" width="128" alt="Zapny">
+  <img src="custom_components/zapny_weather_warnings/brand/icon.png" width="128" alt="Zapny">
 </p>
 
 <h1 align="center">Zapny Weather Warnings</h1>
@@ -36,9 +36,17 @@ The goal is to cover as many European countries as possible. Currently supported
 
 **HACS:** HACS → Integrations → ⋮ → *Custom repositories* → `https://github.com/zapny-ha/zapny-weather-warnings`, category *Integration* → install → restart Home Assistant.
 
-**Manual:** copy the `custom_components/weather_warnings` folder to `config/custom_components/` and restart Home Assistant.
+**Manual:** copy the `custom_components/zapny_weather_warnings` folder to `config/custom_components/` and restart Home Assistant.
 
 **Card:** [Zapny Weather Warnings Card](https://github.com/zapny-ha/zapny-weather-warnings-card) shows one location on one card (install it from HACS as a *Dashboard*).
+
+## Upgrading from Weather Warnings 0.9 or older
+
+Version 0.10 renames the integration to `zapny_weather_warnings`. Home Assistant treats it as a new integration, so existing locations do not move over:
+
+1. Update in HACS and restart Home Assistant.
+2. Add your locations again under **Zapny Weather Warnings**. The new entities get new IDs; update automations and dashboards (the card needs version 0.8 or newer and `type: custom:zapny-weather-warnings-card`).
+3. Delete the old **Weather Warnings** entries and, if it is still there, the folder `config/custom_components/weather_warnings`, then restart again.
 
 ## Adding a location
 
@@ -156,8 +164,8 @@ Entity IDs depend on the location name and the Home Assistant language.
 
 ## Adding another country
 
-1. `custom_components/weather_warnings/providers/<service>.py`: a `Provider` subclass returning warnings for all areas of the country (`ProviderData`) and listing the languages the source publishes (`languages`).
-2. `custom_components/weather_warnings/data/<country>.json`: areas with names and boundaries (WGS84), see `scripts/build_geodata.py`.
+1. `custom_components/zapny_weather_warnings/providers/<service>.py`: a `Provider` subclass returning warnings for all areas of the country (`ProviderData`) and listing the languages the source publishes (`languages`).
+2. `custom_components/zapny_weather_warnings/data/<country>.json`: areas with names and boundaries (WGS84), see `scripts/build_geodata.py`.
 3. An entry in `providers/__init__.py`, the country name in translations (`selector.country`) and phenomenon names in `phenomena.py`.
 4. Tests with saved data in `tests/fixtures/` and a check in `scripts/live_check.py`.
 
@@ -165,7 +173,7 @@ If the service publishes its warnings on MeteoAlarm, `providers/meteoalarm.py` c
 
 ## Logo
 
-The icon and logo ship inside the integration in [`custom_components/weather_warnings/brand/`](custom_components/weather_warnings/brand). Home Assistant 2026.3 and newer show them automatically; older versions show a grey placeholder. SVG sources are in [`brand/`](brand).
+The icon and logo ship inside the integration in [`custom_components/zapny_weather_warnings/brand/`](custom_components/zapny_weather_warnings/brand). Home Assistant 2026.3 and newer show them automatically; older versions show a grey placeholder. SVG sources are in [`brand/`](brand).
 
 ## Development
 
