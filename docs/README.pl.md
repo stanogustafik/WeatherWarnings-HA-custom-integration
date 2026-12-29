@@ -1,10 +1,22 @@
-<p align="center"><img src="../custom_components/weather_warnings/brand/logo@2x.png" alt="Weather Warnings" width="380"></p>
+<p align="center">
+  <img src="../custom_components/weather_warnings/brand/icon.png" width="128" alt="Zapny">
+</p>
 
-[English](../README.md) | [Slovensky](README.sk.md) | [Česky](README.cs.md) | **Polski** | [Deutsch](README.de.md)
+<h1 align="center">Zapny Weather Warnings</h1>
 
-# Weather Warnings – ostrzeżenia meteorologiczne dla Home Assistant
+<p align="center"><a href="../README.md">English</a> · <a href="README.sk.md">Slovensky</a> · <a href="README.cs.md">Česky</a> · <b>Polski</b> · <a href="README.de.md">Deutsch</a> · <a href="https://zapny.eu">zapny.eu</a></p>
+
+<p align="center">
+  <a href="https://hacs.xyz"><img src="https://img.shields.io/badge/HACS-Custom-orange.svg" alt="HACS Custom"></a>
+  <img src="https://img.shields.io/github/v/release/zapny-ha/zapny-weather-warnings" alt="Release">
+</p>
 
 Integracja pobiera **oficjalne ostrzeżenia krajowych służb meteorologicznych** dla konkretnego obszaru (powiat, okres, ORP …) i tworzy z nich sensory oraz kalendarz: co obowiązuje **teraz**, co nastąpi **jako następne** i jakie ostrzeżenia wydano na **dziś, jutro i pojutrze** – razem z pełną treścią ostrzeżenia.
+
+Część rodziny [Zapny](https://zapny.eu): małe, niezawodne dodatki do Home Assistant. Do integracji pasuje karta [Zapny Weather Warnings Card](https://github.com/zapny-ha/zapny-weather-warnings-card).
+
+> [!NOTE]
+> Integracja przekazuje to, co publikują służby meteorologiczne. Nie zastępuje ich oficjalnych ostrzeżeń, a źródło może się spóźniać lub być niedostępne.
 
 Celem jest stopniowe objęcie jak największej liczby krajów europejskich. Obecnie obsługiwane:
 
@@ -26,9 +38,11 @@ Celem jest stopniowe objęcie jak największej liczby krajów europejskich. Obec
 
 **Ręcznie:** skopiuj folder `custom_components/weather_warnings` do `config/custom_components/` i uruchom ponownie Home Assistant.
 
+**Karta:** [Zapny Weather Warnings Card](https://github.com/zapny-ha/zapny-weather-warnings-card) pokazuje jedną lokalizację na jednej karcie (w HACS zainstaluj ją jako *Dashboard*).
+
 ## Dodawanie lokalizacji
 
-**Ustawienia → Urządzenia oraz usługi → Dodaj integrację → „Weather Warnings”**, a następnie wybierz sposób określenia lokalizacji:
+**Ustawienia → Urządzenia oraz usługi → Dodaj integrację → „Zapny Weather Warnings”**, a następnie wybierz sposób określenia lokalizacji:
 
 | Sposób | Działanie |
 |---|---|
@@ -37,11 +51,11 @@ Celem jest stopniowe objęcie jak największej liczby krajów europejskich. Obec
 | **Kraj i obszar z listy** | Wybór kraju, a następnie powiatu / okresu / ORP. |
 | **Osoba lub urządzenie** | Śledzi `person.*` lub `device_tracker.*` (np. telefon z aplikacją Home Assistant). Gdy się przemieści, ostrzeżenia przełączą się na nowy obszar – także między krajami. Poza obsługiwanymi krajami ostrzeżenia są *niedostępne*, a sensor Obszar pokazuje „Poza obsługiwanym obszarem”. |
 
-Możesz dodać dowolnie wiele lokalizacji (np. dwa powiaty) przez **Weather Warnings → Dodaj usługę**. Każda lokalizacja to osobne urządzenie z własnymi encjami. Dane jednego źródła są pobierane raz dla wszystkich lokalizacji w danym kraju.
+Możesz dodać dowolnie wiele lokalizacji (np. dwa powiaty) przez **Zapny Weather Warnings → Dodaj usługę**. Każda lokalizacja to osobne urządzenie z własnymi encjami. Dane jednego źródła są pobierane raz dla wszystkich lokalizacji w danym kraju.
 
 ## Opcje
 
-W opcjach lokalizacji (**Weather Warnings → ⚙️**) można ustawić:
+W opcjach lokalizacji (**Zapny Weather Warnings → ⚙️**) można ustawić:
 
 * **Język ostrzeżeń** – *Jak w Home Assistant* (domyślnie), słowacki, czeski, polski, niemiecki, chorwacki, słoweński, ukraiński, węgierski lub angielski. Dotyczy nazw zjawisk, tekstów w stanach sensorów i kalendarza. Nazwy encji są zgodne z językiem Home Assistant.
   * Pełna treść ostrzeżenia pochodzi ze źródła: SHMÚ publikuje ją tylko po słowacku, ČHMÚ po czesku i angielsku, IMGW tylko po polsku, DWD tylko po niemiecku, GeoSphere po niemiecku i angielsku (dla języków innych niż niemiecki używany jest angielski), DHMZ, ARSO i UHMC w swoim języku i po angielsku (dla pozostałych języków używany jest angielski), HungaroMet po węgiersku i po angielsku (dla pozostałych języków używany jest angielski). Nazwy zjawisk integracja tłumaczy sama.
@@ -171,3 +185,12 @@ python scripts/live_check.py     # kontrola na danych na żywo
 * Ostrzeżenia dla Chorwacji, Słowenii i Ukrainy: © DHMZ, © ARSO, © UHMC, przez [MeteoAlarm](https://feeds.meteoalarm.org/) (EUMETNET, CC BY 4.0)
 * Granice żupanii chorwackich i obwodów ukraińskich: [Natural Earth](https://www.naturalearthdata.com/) (domena publiczna); regiony ostrzeżeń Słowenii: ARSO przez MeteoAlarm
 * Database: Meteorological Database, HungaroMet Nonprofit Zrt. – ostrzeżenia ([odp.met.hu](https://odp.met.hu/)) i mapa powiatów ze strony ostrzeżeń, przeliczona na współrzędne według granic komitatów z Natural Earth
+
+## Wsparcie
+
+- Błędy i pomysły: [Issues](https://github.com/zapny-ha/zapny-weather-warnings/issues)
+- Przy zgłoszeniu podaj wersję Home Assistant, wersję integracji i log (Ustawienia → System → Logi).
+- Dokumentacja i nowości: [zapny.eu](https://zapny.eu)
+
+---
+<sub>Zapny is an independent project and is not affiliated with Home Assistant or Nabu Casa. / Zapny je nezávislý projekt, nie je spojený s Home Assistant ani Nabu Casa.</sub>

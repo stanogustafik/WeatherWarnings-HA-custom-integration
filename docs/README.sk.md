@@ -1,10 +1,22 @@
-<p align="center"><img src="../custom_components/weather_warnings/brand/logo@2x.png" alt="Weather Warnings" width="380"></p>
+<p align="center">
+  <img src="../custom_components/weather_warnings/brand/icon.png" width="128" alt="Zapny">
+</p>
 
-[English](../README.md) | **Slovensky** | [Česky](README.cs.md) | [Polski](README.pl.md) | [Deutsch](README.de.md)
+<h1 align="center">Zapny Weather Warnings</h1>
 
-# Weather Warnings – výstrahy pred počasím pre Home Assistant
+<p align="center"><a href="../README.md">English</a> · <b>Slovensky</b> · <a href="README.cs.md">Česky</a> · <a href="README.pl.md">Polski</a> · <a href="README.de.md">Deutsch</a> · <a href="https://zapny.eu">zapny.eu</a></p>
+
+<p align="center">
+  <a href="https://hacs.xyz"><img src="https://img.shields.io/badge/HACS-Custom-orange.svg" alt="HACS Custom"></a>
+  <img src="https://img.shields.io/github/v/release/zapny-ha/zapny-weather-warnings" alt="Release">
+</p>
 
 Integrácia preberá **oficiálne výstrahy národných meteorologických služieb** pre konkrétne územie (okres, ORP, powiat …) a vytvára z nich senzory a kalendár: čo platí **práve teraz**, čo príde ako **najbližšie** a aké výstrahy sú vydané na **dnes, zajtra a pozajtra** – aj s celým textom výstrahy.
+
+Súčasť rodiny [Zapny](https://zapny.eu): malé, spoľahlivé doplnky pre Home Assistant. Ku integrácii patrí karta [Zapny Weather Warnings Card](https://github.com/zapny-ha/zapny-weather-warnings-card).
+
+> [!NOTE]
+> Integrácia preberá to, čo zverejňujú meteorologické služby. Nenahrádza ich oficiálne výstrahy a zdroj môže meškať alebo byť nedostupný.
 
 Cieľom je postupne pokryť čo najviac európskych krajín. Zatiaľ podporované:
 
@@ -26,9 +38,11 @@ Cieľom je postupne pokryť čo najviac európskych krajín. Zatiaľ podporovan�
 
 **Ručne:** priečinok `custom_components/weather_warnings` skopíruj do `config/custom_components/` a reštartuj HA.
 
+**Karta:** [Zapny Weather Warnings Card](https://github.com/zapny-ha/zapny-weather-warnings-card) ukáže jednu lokalitu na jednej karte (v HACS ju nainštaluj ako *Dashboard*).
+
 ## Pridanie sledovanej lokality
 
-**Nastavenia → Zariadenia a služby → Pridať integráciu → „Weather Warnings“** a vyber, ako určiť lokalitu:
+**Nastavenia → Zariadenia a služby → Pridať integráciu → „Zapny Weather Warnings“** a vyber, ako určiť lokalitu:
 
 | Spôsob | Čo robí |
 |---|---|
@@ -37,11 +51,11 @@ Cieľom je postupne pokryť čo najviac európskych krajín. Zatiaľ podporovan�
 | **Krajina a územie zo zoznamu** | Výber krajiny a potom okresu / ORP / powiatu. |
 | **Poloha osoby alebo zariadenia** | Sleduje `person.*` alebo `device_tracker.*` (napr. telefón s aplikáciou HA). Keď sa presunie, výstrahy sa prepnú na nové územie – aj medzi krajinami. Mimo podporovaných krajín sú výstrahy *nedostupné* a senzor Územie ukáže „Mimo podporovaného územia“. |
 
-Lokalít môžeš pridať ľubovoľne veľa (napr. dva okresy) – ďalšiu pridáš cez **Weather Warnings → Pridať službu**. Každá lokalita je samostatné zariadenie s vlastnými entitami. Dáta jedného zdroja sa sťahujú raz pre všetky lokality v danej krajine.
+Lokalít môžeš pridať ľubovoľne veľa (napr. dva okresy) – ďalšiu pridáš cez **Zapny Weather Warnings → Pridať službu**. Každá lokalita je samostatné zariadenie s vlastnými entitami. Dáta jedného zdroja sa sťahujú raz pre všetky lokality v danej krajine.
 
 ## Možnosti
 
-V možnostiach lokality (**Weather Warnings → ⚙️**) sa dá nastaviť:
+V možnostiach lokality (**Zapny Weather Warnings → ⚙️**) sa dá nastaviť:
 
 * **Jazyk výstrah** – *Podľa Home Assistantu* (predvolené), slovenčina, čeština, poľština, nemčina, chorvátčina, slovinčina, ukrajinčina, maďarčina alebo angličtina. Týka sa názvov javov, textov v stavoch senzorov a kalendára. Názvy samotných entít sa riadia jazykom Home Assistantu.
   * Plný text výstrahy pochádza zo zdroja: SHMÚ ho publikuje len po slovensky, ČHMÚ po česky a anglicky (pre slovenčinu sa použije čeština), IMGW len po poľsky, DWD len po nemecky, GeoSphere po nemecky a anglicky (pre iné jazyky než nemčinu sa použije angličtina), DHMZ, ARSO a UHMC vo svojom jazyku a po anglicky (pre ostatné jazyky sa použije angličtina), HungaroMet po maďarsky a po anglicky (pre ostatné jazyky sa použije angličtina). Názvy javov integrácia prekladá sama.
@@ -174,3 +188,12 @@ python scripts/live_check.py     # kontrola proti živým dátam
 * Výstrahy pre Chorvátsko, Slovinsko a Ukrajinu: © DHMZ, © ARSO, © UHMC, cez [MeteoAlarm](https://feeds.meteoalarm.org/) (EUMETNET, CC BY 4.0)
 * Hranice chorvátskych žúp a ukrajinských oblastí: [Natural Earth](https://www.naturalearthdata.com/) (public domain); výstražné regióny Slovinska: ARSO cez MeteoAlarm
 * Database: Meteorological Database, HungaroMet Nonprofit Zrt. – výstrahy ([odp.met.hu](https://odp.met.hu/)) a mapa okresov zo stránky výstrah, prepočítaná na súradnice podľa hraníc žúp z Natural Earth
+
+## Podpora
+
+- Chyby a nápady: [Issues](https://github.com/zapny-ha/zapny-weather-warnings/issues)
+- Pri hlásení uveď verziu Home Assistantu, verziu integrácie a log (Nastavenia → Systém → Záznamy).
+- Dokumentácia a novinky: [zapny.eu](https://zapny.eu)
+
+---
+<sub>Zapny is an independent project and is not affiliated with Home Assistant or Nabu Casa. / Zapny je nezávislý projekt, nie je spojený s Home Assistant ani Nabu Casa.</sub>
