@@ -9,10 +9,10 @@
   ],
   "config_flow": true,
   "dependencies": [],
-  "documentation": "https://github.com/stanogustafik/WeatherWarnings-HA-custom-integration",
+  "documentation": "https://github.com/zapny-ha/zapny-weather-warnings",
   "integration_type": "service",
   "iot_class": "cloud_polling",
-  "issue_tracker": "https://github.com/stanogustafik/WeatherWarnings-HA-custom-integration/issues",
+  "issue_tracker": "https://github.com/zapny-ha/zapny-weather-warnings/issues",
   "requirements": [],
-  "version": "0.8.0"
+  "version": "0.8.1"
 }

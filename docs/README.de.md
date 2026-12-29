@@ -22,7 +22,7 @@ Ziel ist es, möglichst viele europäische Länder abzudecken. Derzeit unterstü
 
 ## Installation
 
-**HACS:** HACS → Integrationen → ⋮ → *Benutzerdefinierte Repositories* → `https://github.com/stanogustafik/WeatherWarnings-HA-custom-integration`, Kategorie *Integration* → installieren → Home Assistant neu starten.
+**HACS:** HACS → Integrationen → ⋮ → *Benutzerdefinierte Repositories* → `https://github.com/zapny-ha/zapny-weather-warnings`, Kategorie *Integration* → installieren → Home Assistant neu starten.
 
 **Manuell:** den Ordner `custom_components/weather_warnings` nach `config/custom_components/` kopieren und Home Assistant neu starten.
 

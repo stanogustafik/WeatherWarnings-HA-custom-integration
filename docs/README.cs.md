@@ -22,7 +22,7 @@ Cílem je postupně pokrýt co nejvíce evropských zemí. Zatím podporované:
 
 ## Instalace
 
-**HACS:** HACS → Integrace → ⋮ → *Custom repositories* → `https://github.com/stanogustafik/WeatherWarnings-HA-custom-integration`, kategorie *Integration* → nainstalovat → restartovat HA.
+**HACS:** HACS → Integrace → ⋮ → *Custom repositories* → `https://github.com/zapny-ha/zapny-weather-warnings`, kategorie *Integration* → nainstalovat → restartovat HA.
 
 **Ručně:** složku `custom_components/weather_warnings` zkopírujte do `config/custom_components/` a restartujte HA.
 
