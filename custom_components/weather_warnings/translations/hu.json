@@ -1,0 +1,191 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Figyelt hely hozzáadása",
+        "description": "Hogyan határozzuk meg a figyelmeztetések helyét?",
+        "menu_options": {
+          "home": "Otthonom helye (a Home Assistant beállításaiból)",
+          "coordinates": "Hely kiválasztása a térképen",
+          "area": "Ország és terület kiválasztása listából",
+          "entity": "Személy vagy eszköz követése (változó hely)"
+        }
+      },
+      "home": {
+        "title": "Otthon helye",
+        "description": "Az otthona itt található: {area} ({region}). A figyelmeztetések a Home Assistantban beállított otthoni helyet követik.",
+        "data": {
+          "name": "Név (nem kötelező)"
+        }
+      },
+      "coordinates": {
+        "title": "Hely a térképen",
+        "description": "Húzza a jelölőt a figyelni kívánt helyre. A terület automatikusan meghatározásra kerül.",
+        "data": {
+          "location": "Hely",
+          "name": "Név (nem kötelező)"
+        }
+      },
+      "area": {
+        "title": "Ország",
+        "data": {
+          "country": "Ország"
+        }
+      },
+      "area_select": {
+        "title": "Járás / okres / ORP / powiat / Kreis / Gemeinde / županija / regija / oblast",
+        "description": "Területek a(z) {provider} beosztása szerint.",
+        "data": {
+          "area": "Járás / okres / ORP / powiat / Kreis / Gemeinde / županija / regija / oblast",
+          "name": "Név (nem kötelező)"
+        }
+      },
+      "entity": {
+        "title": "Személy vagy eszköz",
+        "description": "A figyelmeztetések a kiválasztott személy vagy eszköz aktuális helyzetét követik (pl. telefon a Companion alkalmazással).",
+        "data": {
+          "entity_id": "Személy vagy eszköz",
+          "name": "Név (nem kötelező)"
+        }
+      }
+    },
+    "error": {
+      "outside_supported": "Ez a hely nem támogatott országban van (jelenleg Szlovákia, Csehország, Lengyelország, Németország, Ausztria, Horvátország, Szlovénia, Ukrajna és Magyarország)."
+    },
+    "abort": {
+      "already_configured": "Ezt a helyet már figyeli.",
+      "home_outside": "Az otthona nem támogatott országban van (jelenleg Szlovákia, Csehország, Lengyelország, Németország, Ausztria, Horvátország, Szlovénia, Ukrajna és Magyarország). Válasszon helyet a térképen vagy a listából."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Beállítások",
+        "data": {
+          "language": "Figyelmeztetések nyelve",
+          "scan_interval": "Frissítési időköz (perc)",
+          "descriptions": "Teljes figyelmeztető szöveg letöltése",
+          "translate": "Figyelmeztető szövegek fordítása MI-vel",
+          "ai_task_entity": "AI Task entitás (nem kötelező)"
+        },
+        "data_description": {
+          "language": "A jelenségnevek, az érzékelőállapotok szövegei és a naptár nyelve. Az entitásnevek a Home Assistant nyelvét követik. A teljes figyelmeztető szövegek a forrásból származnak: az SHMÚ csak szlovákul közli őket, a ČHMÚ csehül és angolul, az IMGW csak lengyelül, a DWD csak németül, a GeoSphere németül és angolul. A DHMZ (Horvátország), az ARSO (Szlovénia) és az UHMC (Ukrajna) a MeteoAlarmon keresztül saját nyelvükön és angolul közli őket. A HungaroMet magyarul és angolul közli őket.",
+          "translate": "Lefordítja a teljes figyelmeztető szöveget a figyelmeztetések nyelvére, ha a forrás azon a nyelven nem közli (például az SHMÚ csak szlovákul, az IMGW csak lengyelül). A Home Assistantban beállított MI-t használja (Beállítások → AI Task). Minden szöveget csak egyszer fordít le és eltárol; az eredeti a figyelmeztetés 'original' attribútumában marad. A HungaroMet figyelmeztetéseinél nem érhető el: a felhasználási feltételek szerint ezek csak változtatás nélkül jeleníthetők meg.",
+          "ai_task_entity": "Hagyja üresen a Home Assistant beállításaiban megadott alapértelmezett AI Task entitás használatához."
+        }
+      }
+    }
+  },
+  "selector": {
+    "country": {
+      "options": {
+        "sk": "Szlovákia (SHMÚ)",
+        "cz": "Csehország (ČHMÚ)",
+        "pl": "Lengyelország (IMGW-PIB)",
+        "de": "Németország (DWD)",
+        "at": "Ausztria (GeoSphere)",
+        "hr": "Horvátország (DHMZ)",
+        "si": "Szlovénia (ARSO)",
+        "ua": "Ukrajna (UHMC)",
+        "hu": "Magyarország (HungaroMet)"
+      }
+    },
+    "language": {
+      "options": {
+        "auto": "Mint a Home Assistantban",
+        "sk": "Slovenčina",
+        "cs": "Čeština",
+        "pl": "Polski",
+        "de": "Deutsch",
+        "hr": "Hrvatski",
+        "sl": "Slovenščina",
+        "uk": "Українська",
+        "hu": "Magyar",
+        "en": "English"
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "area": {
+        "name": "Terület"
+      },
+      "level_current": {
+        "name": "Aktuális figyelmeztetési fokozat"
+      },
+      "level_today": {
+        "name": "Figyelmeztetési fokozat ma"
+      },
+      "level_tomorrow": {
+        "name": "Figyelmeztetési fokozat holnap"
+      },
+      "level_day_after": {
+        "name": "Figyelmeztetési fokozat holnapután"
+      },
+      "active_warnings": {
+        "name": "Érvényes figyelmeztetések"
+      },
+      "active_phenomena": {
+        "name": "Most érvényes"
+      },
+      "all_warnings": {
+        "name": "Összes figyelmeztetés"
+      },
+      "last_update": {
+        "name": "A forrás utolsó frissítése"
+      },
+      "next_update": {
+        "name": "A forrás következő frissítése"
+      },
+      "warnings_today": {
+        "name": "Figyelmeztetések ma"
+      },
+      "warnings_tomorrow": {
+        "name": "Figyelmeztetések holnap"
+      },
+      "warnings_day_after": {
+        "name": "Figyelmeztetések holnapután"
+      },
+      "next_warning": {
+        "name": "Következő figyelmeztetés"
+      },
+      "situation": {
+        "name": "A helyzet leírása"
+      }
+    },
+    "binary_sensor": {
+      "warning_active": {
+        "name": "Figyelmeztetés érvényben",
+        "state": {
+          "on": "Igen",
+          "off": "Nem"
+        }
+      },
+      "warning_today": {
+        "name": "Figyelmeztetés ma",
+        "state": {
+          "on": "Igen",
+          "off": "Nem"
+        }
+      },
+      "warning_tomorrow": {
+        "name": "Figyelmeztetés holnap",
+        "state": {
+          "on": "Igen",
+          "off": "Nem"
+        }
+      }
+    },
+    "calendar": {
+      "calendar": {
+        "name": "Figyelmeztetések"
+      }
+    }
+  },
+  "issues": {
+    "source_format": {
+      "title": "{provider}: megváltozott az adatformátum",
+      "description": "A(z) {provider} időjárási figyelmeztetései nem olvashatók, mert a forrás megváltoztatta a formátumát ({error}). Az érintett helyek figyelmeztetései az integráció frissítéséig nem érhetők el. Kérjük, keressen frissítést a Weather Warnings integrációhoz a HACS-ban."
+    }
+  }
+}

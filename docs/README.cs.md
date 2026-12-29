@@ -18,6 +18,7 @@ Cílem je postupně pokrýt co nejvíce evropských zemí. Zatím podporované:
 | 🇭🇷 Chorvatsko | [DHMZ](https://meteo.hr/naslovnica-upozorenja.php?tab=upozorenja) | 21 žup (županije, včetně města Záhřeb) | CAP 1.2 přes [MeteoAlarm](https://meteoalarm.org/) |
 | 🇸🇮 Slovinsko | [ARSO](https://meteo.arso.gov.si/met/sl/warning/) | 5 výstražných regionů + povodí řek a moře (podle polohy) | CAP 1.2 přes MeteoAlarm |
 | 🇺🇦 Ukrajina | [UHMC](https://www.meteo.gov.ua/) | 27 oblastí (včetně města Kyjev, Krymu a Sevastopolu) | CAP 1.2 přes MeteoAlarm |
+| 🇭🇺 Maďarsko | [HungaroMet](https://www.met.hu/idojaras/veszelyjelzes/) | 175 okresů (járások, Budapešť jako jedno území); výhled na 4 dny po župách | otevřená data XML ([odp.met.hu](https://odp.met.hu/)) |
 
 ## Instalace
 
@@ -42,11 +43,11 @@ Lokalit můžete přidat libovolně mnoho (např. dva okresy) – další přid�
 
 V možnostech lokality (**Weather Warnings → ⚙️**) lze nastavit:
 
-* **Jazyk výstrah** – *Podle Home Assistantu* (výchozí), slovenština, čeština, polština, němčina, chorvatština, slovinština, ukrajinština nebo angličtina. Týká se názvů jevů, textů ve stavech senzorů a kalendáře. Názvy samotných entit se řídí jazykem Home Assistantu.
-  * Plný text výstrahy pochází ze zdroje: SHMÚ jej publikuje jen slovensky, ČHMÚ česky a anglicky, IMGW jen polsky, DWD jen německy, GeoSphere německy a anglicky (pro jiné jazyky než němčinu se použije angličtina), DHMZ, ARSO a UHMC ve svém jazyce a anglicky (pro ostatní jazyky se použije angličtina). Názvy jevů integrace překládá sama.
+* **Jazyk výstrah** – *Podle Home Assistantu* (výchozí), slovenština, čeština, polština, němčina, chorvatština, slovinština, ukrajinština, maďarština nebo angličtina. Týká se názvů jevů, textů ve stavech senzorů a kalendáře. Názvy samotných entit se řídí jazykem Home Assistantu.
+  * Plný text výstrahy pochází ze zdroje: SHMÚ jej publikuje jen slovensky, ČHMÚ česky a anglicky, IMGW jen polsky, DWD jen německy, GeoSphere německy a anglicky (pro jiné jazyky než němčinu se použije angličtina), DHMZ, ARSO a UHMC ve svém jazyce a anglicky (pro ostatní jazyky se použije angličtina), HungaroMet maďarsky a anglicky (pro ostatní jazyky se použije angličtina). Názvy jevů integrace překládá sama.
 * **Interval aktualizace** – výchozí 15 min.
 * **Stahovat plný text výstrahy** (SHMÚ, GeoSphere).
-* **Překládat texty výstrah pomocí AI** (ve výchozím stavu vypnuto): pokud zdroj nepublikuje plný text v jazyce výstrah, integrace přeloží popis, doporučení a název hodnoty pomocí AI nastavené v Home Assistantu ([AI úloha](https://www.home-assistant.io/integrations/ai_task/), Home Assistant 2025.8 nebo novější – OpenAI, Anthropic, Google, lokální Ollama …). Příklad: čeština jako jazyk výstrah pro slovenské město dá text SHMÚ česky.
+* **Překládat texty výstrah pomocí AI** (ve výchozím stavu vypnuto; ne pro HungaroMet, jehož podmínky dovolují jen nezměněné výstrahy): pokud zdroj nepublikuje plný text v jazyce výstrah, integrace přeloží popis, doporučení a název hodnoty pomocí AI nastavené v Home Assistantu ([AI úloha](https://www.home-assistant.io/integrations/ai_task/), Home Assistant 2025.8 nebo novější – OpenAI, Anthropic, Google, lokální Ollama …). Příklad: čeština jako jazyk výstrah pro slovenské město dá text SHMÚ česky.
   * **Entita AI úlohy**: kterou AI použít; prázdné = výchozí z *Nastavení → AI úloha*.
   * Každý text se přeloží jen jednou a uloží se, takže za běžný den stačí pár požadavků. Než je překlad hotový (obvykle pár sekund), zobrazí se originál.
   * Přeložený text končí poznámkou *(Strojový překlad, originál: slovenština)*; původní texty zůstanou v atributu výstrahy `original`. Závazné je znění úřední výstrahy v originále.
@@ -134,7 +135,8 @@ ID entit závisí na názvu lokality a jazyce Home Assistantu.
   * každý den běží na GitHubu [automatická kontrola](../.github/workflows/live-check.yml) proti živým datům všech zdrojů – při změně formátu přijde správci e-mail dříve, než si toho všimnou uživatelé,
   * pokud by se formát změnil, entity dotčené země budou *nedostupné* (ne chybné) a v HA se zobrazí **oprava (Repairs)** s vysvětlením.
 * Ve Slovinsku nemají povodňové výstrahy (povodí řek) a výstrahy pro moře region; platí tam, kde leží sledované místo (u území ze seznamu bod uvnitř něj).
-* Hranice území jsou zjednodušené (přesnost na stovky metrů; chorvatské župy a ukrajinské oblasti jsou hrubší, asi 1 km). Těsně u hranice se může vybrat sousední území; pokud se území dvou zemí překrývají, vyhraje to, ve kterém bod leží hlouběji.
+* V Maďarsku se výstrahy na nejbližší 3 hodiny vydávají pro okresy a platí, dokud je HungaroMet neodvolá; výhled na 4 dny se vydává pro župy a platí pro všechny jejich okresy (Budapešť podle župy Pest). Podmínky HungaroMetu dovolují zobrazovat jeho výstrahy jen beze změny, proto se nikdy nepřekládají: názvy jevů i texty zůstávají maďarsky nebo anglicky.
+* Hranice území jsou zjednodušené (přesnost na stovky metrů; chorvatské župy, ukrajinské oblasti a maďarské okresy jsou hrubší, asi 1–3 km). Těsně u hranice se může vybrat sousední území; pokud se území dvou zemí překrývají, vyhraje to, ve kterém bod leží hlouběji.
 
 ## Přidání další země
 
@@ -169,3 +171,4 @@ python scripts/live_check.py     # kontrola proti živým datům
 * Hranice rakouských obcí: Statistik Austria (CC BY 4.0), zjednodušené Flooh Perlot, [ginseng666/GeoJSON-TopoJSON-Austria](https://github.com/ginseng666/GeoJSON-TopoJSON-Austria) (CC BY 4.0)
 * Výstrahy pro Chorvatsko, Slovinsko a Ukrajinu: © DHMZ, © ARSO, © UHMC, přes [MeteoAlarm](https://feeds.meteoalarm.org/) (EUMETNET, CC BY 4.0)
 * Hranice chorvatských žup a ukrajinských oblastí: [Natural Earth](https://www.naturalearthdata.com/) (public domain); výstražné regiony Slovinska: ARSO přes MeteoAlarm
+* Database: Meteorological Database, HungaroMet Nonprofit Zrt. – výstrahy ([odp.met.hu](https://odp.met.hu/)) a mapa okresů ze stránky výstrah, přepočítaná na souřadnice podle hranic žup z Natural Earth

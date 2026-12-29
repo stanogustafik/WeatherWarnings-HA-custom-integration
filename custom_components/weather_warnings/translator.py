@@ -55,6 +55,7 @@ LANGUAGE_NAMES = {
     "hr": "Croatian",
     "sl": "Slovenian",
     "uk": "Ukrainian",
+    "hu": "Hungarian",
 }
 
 INSTRUCTIONS = """You translate official weather warnings issued by a national \

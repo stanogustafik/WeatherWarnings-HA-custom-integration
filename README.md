@@ -18,6 +18,7 @@ The goal is to cover as many European countries as possible. Currently supported
 | 🇭🇷 Croatia | [DHMZ](https://meteo.hr/naslovnica-upozorenja.php?tab=upozorenja) | 21 counties (županije, incl. City of Zagreb) | CAP 1.2 via [MeteoAlarm](https://meteoalarm.org/) |
 | 🇸🇮 Slovenia | [ARSO](https://meteo.arso.gov.si/met/sl/warning/) | 5 warning regions + river catchments and sea (by location) | CAP 1.2 via MeteoAlarm |
 | 🇺🇦 Ukraine | [UHMC](https://www.meteo.gov.ua/) | 27 oblasts (incl. Kyiv city, Crimea and Sevastopol) | CAP 1.2 via MeteoAlarm |
+| 🇭🇺 Hungary | [HungaroMet](https://www.met.hu/idojaras/veszelyjelzes/) | 175 districts (járások, Budapest as one area); 4-day outlook by county | open data XML ([odp.met.hu](https://odp.met.hu/)) |
 
 ## Installation
 
@@ -42,11 +43,11 @@ You can add as many locations as you like (e.g. two districts) via **Weather War
 
 In the location options (**Weather Warnings → ⚙️**) you can set:
 
-* **Warning language**: *Same as Home Assistant* (default), Slovak, Czech, Polish, German, Croatian, Slovenian, Ukrainian or English. This applies to phenomenon names, the text in sensor states and the calendar. Entity names follow the Home Assistant language.
-  * The full warning text comes from the source: SHMÚ publishes it in Slovak only, ČHMÚ in Czech and English (Czech is used for Slovak), IMGW in Polish only, DWD in German only, GeoSphere in German and English (English is used for languages other than German), DHMZ, ARSO and UHMC in their own language and English (English is used for other languages). Phenomenon names are translated by the integration.
+* **Warning language**: *Same as Home Assistant* (default), Slovak, Czech, Polish, German, Croatian, Slovenian, Ukrainian, Hungarian or English. This applies to phenomenon names, the text in sensor states and the calendar. Entity names follow the Home Assistant language.
+  * The full warning text comes from the source: SHMÚ publishes it in Slovak only, ČHMÚ in Czech and English (Czech is used for Slovak), IMGW in Polish only, DWD in German only, GeoSphere in German and English (English is used for languages other than German), DHMZ, ARSO and UHMC in their own language and English (English is used for other languages), HungaroMet in Hungarian and English (English is used for other languages). Phenomenon names are translated by the integration.
 * **Update interval**: 15 minutes by default.
 * **Download full warning text** (SHMÚ, GeoSphere).
-* **Translate warning texts with AI** (off by default): when the source does not publish the full text in the warning language, the integration translates the description, the recommendations and the value name with the AI you have set up in Home Assistant ([AI Task](https://www.home-assistant.io/integrations/ai_task/), Home Assistant 2025.8 or newer – OpenAI, Anthropic, Google, a local Ollama …). Example: Slovak as the warning language for a Czech town gives the ČHMÚ text in Slovak.
+* **Translate warning texts with AI** (off by default; not for HungaroMet, whose terms allow only unchanged warnings): when the source does not publish the full text in the warning language, the integration translates the description, the recommendations and the value name with the AI you have set up in Home Assistant ([AI Task](https://www.home-assistant.io/integrations/ai_task/), Home Assistant 2025.8 or newer – OpenAI, Anthropic, Google, a local Ollama …). Example: Slovak as the warning language for a Czech town gives the ČHMÚ text in Slovak.
   * **AI Task entity**: which AI to use; leave empty for the default one from *Settings → AI Task*.
   * Each text is translated only once and stored, so a typical day needs only a few requests. Until the translation is ready (usually a few seconds), the original is shown.
   * Translated text ends with *(Machine translation, original: Czech)*; the original texts stay in the warning attribute `original`. Official warnings are binding in their original wording.
@@ -136,7 +137,8 @@ Entity IDs depend on the location name and the Home Assistant language.
   * an [automatic check](.github/workflows/live-check.yml) runs on GitHub every day against the live data of all sources, so the maintainer gets an e-mail about a format change before users notice,
   * if a format does change, the entities of the affected country become *unavailable* (never wrong) and Home Assistant shows a **Repairs** issue explaining why.
 * In Slovenia, flood warnings (river catchments) and sea warnings have no region; they apply where the watched location lies (for an area picked from the list, a point inside it).
-* Area boundaries are simplified (accuracy of a few hundred metres; Croatian counties and Ukrainian oblasts are coarser, about 1 km). Right at a border the neighbouring area may be chosen; when areas of two countries overlap, the one the point lies deeper in wins.
+* In Hungary, warnings for the next 3 hours are issued for districts and apply until HungaroMet revokes them; the outlook for the next 4 days is issued for counties and applies to all their districts (Budapest follows Pest county). HungaroMet's terms of use allow its warnings to be shown only unchanged, so they are never translated: phenomenon names and texts stay in Hungarian or English.
+* Area boundaries are simplified (accuracy of a few hundred metres; Croatian counties, Ukrainian oblasts and Hungarian districts are coarser, about 1–3 km). Right at a border the neighbouring area may be chosen; when areas of two countries overlap, the one the point lies deeper in wins.
 
 ## Adding another country
 
@@ -171,3 +173,4 @@ python scripts/live_check.py     # check against live data
 * County boundaries of Poland: Geoportal (GUGiK), via [waszkiewiczja/GeoJSON-Polska-Wojewodztwa-Powiaty-Gminy](https://github.com/waszkiewiczja/GeoJSON-Polska-Wojewodztwa-Powiaty-Gminy) (public domain)
 * Warnings for Croatia, Slovenia and Ukraine: © DHMZ, © ARSO, © UHMC, via [MeteoAlarm](https://feeds.meteoalarm.org/) (EUMETNET, CC BY 4.0)
 * County boundaries of Croatia and oblast boundaries of Ukraine: [Natural Earth](https://www.naturalearthdata.com/) (public domain); warning regions of Slovenia: ARSO via MeteoAlarm
+* Database: Meteorological Database, HungaroMet Nonprofit Zrt.: warnings ([odp.met.hu](https://odp.met.hu/)) and the district map of the warnings page, georeferenced to county boundaries from Natural Earth

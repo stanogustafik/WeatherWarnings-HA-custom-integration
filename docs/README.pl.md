@@ -18,6 +18,7 @@ Celem jest stopniowe objęcie jak największej liczby krajów europejskich. Obec
 | 🇭🇷 Chorwacja | [DHMZ](https://meteo.hr/naslovnica-upozorenja.php?tab=upozorenja) | 21 żupanii (županije, w tym miasto Zagrzeb) | CAP 1.2 przez [MeteoAlarm](https://meteoalarm.org/) |
 | 🇸🇮 Słowenia | [ARSO](https://meteo.arso.gov.si/met/sl/warning/) | 5 regionów ostrzeżeń + zlewnie rzek i morze (według położenia) | CAP 1.2 przez MeteoAlarm |
 | 🇺🇦 Ukraina | [UHMC](https://www.meteo.gov.ua/) | 27 obwodów (w tym miasto Kijów, Krym i Sewastopol) | CAP 1.2 przez MeteoAlarm |
+| 🇭🇺 Węgry | [HungaroMet](https://www.met.hu/idojaras/veszelyjelzes/) | 175 powiatów (járások, Budapeszt jako jeden obszar); prognoza na 4 dni według komitatów | otwarte dane XML ([odp.met.hu](https://odp.met.hu/)) |
 
 ## Instalacja
 
@@ -42,11 +43,11 @@ Możesz dodać dowolnie wiele lokalizacji (np. dwa powiaty) przez **Weather Warn
 
 W opcjach lokalizacji (**Weather Warnings → ⚙️**) można ustawić:
 
-* **Język ostrzeżeń** – *Jak w Home Assistant* (domyślnie), słowacki, czeski, polski, niemiecki, chorwacki, słoweński, ukraiński lub angielski. Dotyczy nazw zjawisk, tekstów w stanach sensorów i kalendarza. Nazwy encji są zgodne z językiem Home Assistant.
-  * Pełna treść ostrzeżenia pochodzi ze źródła: SHMÚ publikuje ją tylko po słowacku, ČHMÚ po czesku i angielsku, IMGW tylko po polsku, DWD tylko po niemiecku, GeoSphere po niemiecku i angielsku (dla języków innych niż niemiecki używany jest angielski), DHMZ, ARSO i UHMC w swoim języku i po angielsku (dla pozostałych języków używany jest angielski). Nazwy zjawisk integracja tłumaczy sama.
+* **Język ostrzeżeń** – *Jak w Home Assistant* (domyślnie), słowacki, czeski, polski, niemiecki, chorwacki, słoweński, ukraiński, węgierski lub angielski. Dotyczy nazw zjawisk, tekstów w stanach sensorów i kalendarza. Nazwy encji są zgodne z językiem Home Assistant.
+  * Pełna treść ostrzeżenia pochodzi ze źródła: SHMÚ publikuje ją tylko po słowacku, ČHMÚ po czesku i angielsku, IMGW tylko po polsku, DWD tylko po niemiecku, GeoSphere po niemiecku i angielsku (dla języków innych niż niemiecki używany jest angielski), DHMZ, ARSO i UHMC w swoim języku i po angielsku (dla pozostałych języków używany jest angielski), HungaroMet po węgiersku i po angielsku (dla pozostałych języków używany jest angielski). Nazwy zjawisk integracja tłumaczy sama.
 * **Interwał aktualizacji** – domyślnie 15 min.
 * **Pobieraj pełną treść ostrzeżenia** (SHMÚ, GeoSphere).
-* **Tłumacz treść ostrzeżeń za pomocą AI** (domyślnie wyłączone): jeśli źródło nie publikuje pełnej treści w języku ostrzeżeń, integracja tłumaczy opis, zalecenia i nazwę wartości za pomocą AI skonfigurowanej w Home Assistant ([Zadanie AI](https://www.home-assistant.io/integrations/ai_task/), Home Assistant 2025.8 lub nowszy – OpenAI, Anthropic, Google, lokalna Ollama …). Przykład: polski jako język ostrzeżeń dla czeskiego miasta daje tekst ČHMÚ po polsku.
+* **Tłumacz treść ostrzeżeń za pomocą AI** (domyślnie wyłączone; nie dla HungaroMetu, którego warunki pozwalają tylko na niezmienione ostrzeżenia): jeśli źródło nie publikuje pełnej treści w języku ostrzeżeń, integracja tłumaczy opis, zalecenia i nazwę wartości za pomocą AI skonfigurowanej w Home Assistant ([Zadanie AI](https://www.home-assistant.io/integrations/ai_task/), Home Assistant 2025.8 lub nowszy – OpenAI, Anthropic, Google, lokalna Ollama …). Przykład: polski jako język ostrzeżeń dla czeskiego miasta daje tekst ČHMÚ po polsku.
   * **Encja zadania AI**: której AI użyć; puste = domyślna z *Ustawienia → Zadanie AI*.
   * Każdy tekst jest tłumaczony tylko raz i zapisywany, więc w typowy dzień wystarczy kilka zapytań. Dopóki tłumaczenie nie jest gotowe (zwykle kilka sekund), wyświetlany jest oryginał.
   * Przetłumaczony tekst kończy się dopiskiem *(Tłumaczenie maszynowe, oryginał: czeski)*; oryginalne teksty pozostają w atrybucie ostrzeżenia `original`. Wiążące jest brzmienie oficjalnego ostrzeżenia w oryginale.
@@ -133,7 +134,8 @@ Identyfikatory encji zależą od nazwy lokalizacji i języka Home Assistant.
   * codziennie na GitHubie działa [automatyczna kontrola](../.github/workflows/live-check.yml) na danych na żywo ze wszystkich źródeł – przy zmianie formatu opiekun dostaje e-mail, zanim zauważą to użytkownicy,
   * jeśli format się zmieni, encje danego kraju będą *niedostępne* (a nie błędne), a Home Assistant pokaże **naprawę (Repairs)** z wyjaśnieniem.
 * W Słowenii ostrzeżenia powodziowe (zlewnie rzek) i ostrzeżenia dla morza nie mają regionu; obowiązują tam, gdzie leży obserwowane miejsce (dla obszaru z listy – punkt wewnątrz niego).
-* Granice obszarów są uproszczone (dokładność rzędu kilkuset metrów; żupanie chorwackie i obwody ukraińskie są mniej dokładne, ok. 1 km). Tuż przy granicy może zostać wybrany sąsiedni obszar; gdy obszary dwóch krajów się nakładają, wygrywa ten, w którym punkt leży głębiej.
+* Na Węgrzech ostrzeżenia na najbliższe 3 godziny wydawane są dla powiatów (járás) i obowiązują do odwołania przez HungaroMet; prognoza na 4 dni wydawana jest dla komitatów i obowiązuje we wszystkich ich powiatach (Budapeszt według komitatu Pest). Warunki HungaroMetu pozwalają pokazywać jego ostrzeżenia tylko bez zmian, dlatego nigdy nie są tłumaczone: nazwy zjawisk i treści pozostają po węgiersku lub po angielsku.
+* Granice obszarów są uproszczone (dokładność rzędu kilkuset metrów; żupanie chorwackie, obwody ukraińskie i powiaty węgierskie są mniej dokładne, ok. 1–3 km). Tuż przy granicy może zostać wybrany sąsiedni obszar; gdy obszary dwóch krajów się nakładają, wygrywa ten, w którym punkt leży głębiej.
 
 ## Dodawanie kolejnego kraju
 
@@ -168,3 +170,4 @@ python scripts/live_check.py     # kontrola na danych na żywo
 * Granice gmin Austrii: Statistik Austria (CC BY 4.0), uproszczone przez Flooh Perlot, [ginseng666/GeoJSON-TopoJSON-Austria](https://github.com/ginseng666/GeoJSON-TopoJSON-Austria) (CC BY 4.0)
 * Ostrzeżenia dla Chorwacji, Słowenii i Ukrainy: © DHMZ, © ARSO, © UHMC, przez [MeteoAlarm](https://feeds.meteoalarm.org/) (EUMETNET, CC BY 4.0)
 * Granice żupanii chorwackich i obwodów ukraińskich: [Natural Earth](https://www.naturalearthdata.com/) (domena publiczna); regiony ostrzeżeń Słowenii: ARSO przez MeteoAlarm
+* Database: Meteorological Database, HungaroMet Nonprofit Zrt. – ostrzeżenia ([odp.met.hu](https://odp.met.hu/)) i mapa powiatów ze strony ostrzeżeń, przeliczona na współrzędne według granic komitatów z Natural Earth

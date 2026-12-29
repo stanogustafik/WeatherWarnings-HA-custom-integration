@@ -234,14 +234,14 @@ class WarningsCoordinator(DataUpdateCoordinator[LocationData]):
             now = dt_util.utcnow()
             result.warnings = sorted(
                 (
-                    localize(w, language, provider.language)
+                    localize(w, language, provider.language) if provider.modifiable else w
                     for w in area_warnings.warnings
                     if not w.is_expired(now)
                 ),
                 key=lambda w: (w.start or now, -w.level),
             )
             result.explicit_day_levels = area_warnings.day_levels
-        if self._translator is not None:
+        if self._translator is not None and provider.modifiable:
             self._translate(result, provider.language, language)
         self._schedule_boundary(result)
         return result

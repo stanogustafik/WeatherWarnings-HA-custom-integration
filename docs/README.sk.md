@@ -18,6 +18,7 @@ Cieľom je postupne pokryť čo najviac európskych krajín. Zatiaľ podporovan�
 | 🇭🇷 Chorvátsko | [DHMZ](https://meteo.hr/naslovnica-upozorenja.php?tab=upozorenja) | 21 žúp (županije, vrátane mesta Záhreb) | CAP 1.2 cez [MeteoAlarm](https://meteoalarm.org/) |
 | 🇸🇮 Slovinsko | [ARSO](https://meteo.arso.gov.si/met/sl/warning/) | 5 výstražných regiónov + povodia riek a more (podľa polohy) | CAP 1.2 cez MeteoAlarm |
 | 🇺🇦 Ukrajina | [UHMC](https://www.meteo.gov.ua/) | 27 oblastí (vrátane mesta Kyjev, Krymu a Sevastopoľa) | CAP 1.2 cez MeteoAlarm |
+| 🇭🇺 Maďarsko | [HungaroMet](https://www.met.hu/idojaras/veszelyjelzes/) | 175 okresov (járások, Budapešť ako jedno územie); výhľad na 4 dni po župách | otvorené dáta XML ([odp.met.hu](https://odp.met.hu/)) |
 
 ## Inštalácia
 
@@ -42,11 +43,11 @@ Lokalít môžeš pridať ľubovoľne veľa (napr. dva okresy) – ďalšiu prid
 
 V možnostiach lokality (**Weather Warnings → ⚙️**) sa dá nastaviť:
 
-* **Jazyk výstrah** – *Podľa Home Assistantu* (predvolené), slovenčina, čeština, poľština, nemčina, chorvátčina, slovinčina, ukrajinčina alebo angličtina. Týka sa názvov javov, textov v stavoch senzorov a kalendára. Názvy samotných entít sa riadia jazykom Home Assistantu.
-  * Plný text výstrahy pochádza zo zdroja: SHMÚ ho publikuje len po slovensky, ČHMÚ po česky a anglicky (pre slovenčinu sa použije čeština), IMGW len po poľsky, DWD len po nemecky, GeoSphere po nemecky a anglicky (pre iné jazyky než nemčinu sa použije angličtina), DHMZ, ARSO a UHMC vo svojom jazyku a po anglicky (pre ostatné jazyky sa použije angličtina). Názvy javov integrácia prekladá sama.
+* **Jazyk výstrah** – *Podľa Home Assistantu* (predvolené), slovenčina, čeština, poľština, nemčina, chorvátčina, slovinčina, ukrajinčina, maďarčina alebo angličtina. Týka sa názvov javov, textov v stavoch senzorov a kalendára. Názvy samotných entít sa riadia jazykom Home Assistantu.
+  * Plný text výstrahy pochádza zo zdroja: SHMÚ ho publikuje len po slovensky, ČHMÚ po česky a anglicky (pre slovenčinu sa použije čeština), IMGW len po poľsky, DWD len po nemecky, GeoSphere po nemecky a anglicky (pre iné jazyky než nemčinu sa použije angličtina), DHMZ, ARSO a UHMC vo svojom jazyku a po anglicky (pre ostatné jazyky sa použije angličtina), HungaroMet po maďarsky a po anglicky (pre ostatné jazyky sa použije angličtina). Názvy javov integrácia prekladá sama.
 * **Interval aktualizácie** – predvolene 15 min.
 * **Sťahovať plný text výstrahy** (SHMÚ, GeoSphere).
-* **Prekladať texty výstrah pomocou AI** (predvolene vypnuté): ak zdroj nepublikuje plný text v jazyku výstrah, integrácia preloží popis, odporúčania a názov hodnoty pomocou AI, ktorú máte nastavenú v Home Assistante ([AI úloha](https://www.home-assistant.io/integrations/ai_task/), Home Assistant 2025.8 alebo novší – OpenAI, Anthropic, Google, lokálna Ollama …). Príklad: slovenčina ako jazyk výstrah pre české mesto dá text ČHMÚ po slovensky.
+* **Prekladať texty výstrah pomocou AI** (predvolene vypnuté; nie pre HungaroMet, ktorého podmienky dovoľujú len nezmenené výstrahy): ak zdroj nepublikuje plný text v jazyku výstrah, integrácia preloží popis, odporúčania a názov hodnoty pomocou AI, ktorú máte nastavenú v Home Assistante ([AI úloha](https://www.home-assistant.io/integrations/ai_task/), Home Assistant 2025.8 alebo novší – OpenAI, Anthropic, Google, lokálna Ollama …). Príklad: slovenčina ako jazyk výstrah pre české mesto dá text ČHMÚ po slovensky.
   * **Entita AI úlohy**: ktorú AI použiť; prázdne = predvolená z *Nastavenia → AI úloha*.
   * Každý text sa preloží iba raz a uloží sa, takže za bežný deň stačí pár požiadaviek. Kým preklad nie je hotový (zvyčajne pár sekúnd), zobrazí sa originál.
   * Preložený text končí poznámkou *(Strojový preklad, originál: čeština)*; pôvodné texty ostanú v atribúte výstrahy `original`. Záväzné je znenie úradnej výstrahy v origináli.
@@ -136,7 +137,8 @@ ID entít závisia od názvu lokality a jazyka Home Assistantu.
   * každý deň beží na GitHube [automatická kontrola](../.github/workflows/live-check.yml) proti živým dátam všetkých zdrojov – pri zmene formátu príde správcovi e-mail ešte skôr, než si to všimnú používatelia,
   * ak by sa formát zmenil, entity dotknutej krajiny budú *nedostupné* (nie nesprávne) a v HA sa zobrazí **oprava (Repairs)** s vysvetlením.
 * V Slovinsku nemajú povodňové výstrahy (povodia riek) a výstrahy pre more región; platia tam, kde leží sledované miesto (pri území zo zoznamu bod vnútri neho).
-* Hranice území sú zjednodušené (presnosť na stovky metrov; chorvátske župy a ukrajinské oblasti sú hrubšie, asi 1 km). Tesne pri hranici sa môže vybrať susedné územie; ak sa územia dvoch krajín prekrývajú, vyhrá to, v ktorom bod leží hlbšie.
+* V Maďarsku sa výstrahy na najbližšie 3 hodiny vydávajú pre okresy a platia, kým ich HungaroMet neodvolá; výhľad na 4 dni sa vydáva pre župy a platí pre všetky ich okresy (Budapešť podľa župy Pest). Podmienky HungaroMetu dovoľujú zobrazovať jeho výstrahy len bez zmeny, preto sa nikdy neprekladajú: názvy javov aj texty ostávajú po maďarsky alebo po anglicky.
+* Hranice území sú zjednodušené (presnosť na stovky metrov; chorvátske župy, ukrajinské oblasti a maďarské okresy sú hrubšie, asi 1–3 km). Tesne pri hranici sa môže vybrať susedné územie; ak sa územia dvoch krajín prekrývajú, vyhrá to, v ktorom bod leží hlbšie.
 
 ## Pridanie ďalšej krajiny
 
@@ -171,3 +173,4 @@ python scripts/live_check.py     # kontrola proti živým dátam
 * Hranice rakúskych obcí: Statistik Austria (CC BY 4.0), zjednodušené Flooh Perlot, [ginseng666/GeoJSON-TopoJSON-Austria](https://github.com/ginseng666/GeoJSON-TopoJSON-Austria) (CC BY 4.0)
 * Výstrahy pre Chorvátsko, Slovinsko a Ukrajinu: © DHMZ, © ARSO, © UHMC, cez [MeteoAlarm](https://feeds.meteoalarm.org/) (EUMETNET, CC BY 4.0)
 * Hranice chorvátskych žúp a ukrajinských oblastí: [Natural Earth](https://www.naturalearthdata.com/) (public domain); výstražné regióny Slovinska: ARSO cez MeteoAlarm
+* Database: Meteorological Database, HungaroMet Nonprofit Zrt. – výstrahy ([odp.met.hu](https://odp.met.hu/)) a mapa okresov zo stránky výstrah, prepočítaná na súradnice podľa hraníc žúp z Natural Earth

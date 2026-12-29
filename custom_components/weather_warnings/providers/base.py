@@ -37,6 +37,8 @@ class Provider(ABC):
     timezone: str
     # jazyky, v ktorých zdroj publikuje texty výstrah (prvý = hlavný)
     languages: tuple[str, ...]
+    # False = podmienky zdroja nedovoľujú výstrahy meniť (preklad názvu javu ani textu)
+    modifiable: bool = True
 
     @classmethod
     def source_language(cls, language: str) -> str:

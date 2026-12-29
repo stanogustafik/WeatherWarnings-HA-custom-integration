@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<?xml-stylesheet href="alert.xsl" type="text/xsl"?>
+<msg>
+<issued code="2026-12-29 04:37:49">2026-12-29 05:37 (04:37 UTC)</issued>
+<expires>20261229</expires>
+<sender>HungaroMet Nonprofit Zrt.</sender>
+<status>actual</status>
+<msgType code="wb">severe weather forecast for today</msgType>
+<lang>hu</lang>
+<identifier>wb20261229043749_SDV5</identifier>
+<note>Figyelmeztető előrejelzés a mai napra</note>
+<leveloverone>no</leveloverone>
+<msgImages>
+<msgImg code="a" name="ts">wbta20261229_0437+ts.png</msgImg>
+<msgImg code="b" name="wind">wbtb20261229_0437+wind.png</msgImg>
+<msgImg code="c" name="rainstorm">wbtc20261229_0437+rainstorm.png</msgImg>
+<msgImg code="d" name="fzra">wbtd20261229_0437+fzra.png</msgImg>
+<msgImg code="e" name="snowdrift">wbte20261229_0437+snowdrift.png</msgImg>
+<msgImg code="f" name="rain">wbtf20261229_0437+rain.png</msgImg>
+<msgImg code="g" name="snow">wbtg20261229_0437+snow.png</msgImg>
+<msgImg code="h" name="fog">wbth20261229_0437+fog.png</msgImg>
+<msgImg code="i" name="coldx">wbti20261229_0437+coldx.png</msgImg>
+<msgImg code="j" name="hotx">wbtj20261229_0437+hotx.png</msgImg>
+<msgImg code="z" name="">wbtz20261229_0437.png</msgImg>
+</msgImages>
+<eventtypes>
+<eventtype code="a" name="ts">Zivatar</eventtype>
+<eventtype code="b" name="wind">Széllökés</eventtype>
+<eventtype code="c" name="rainstorm">Felhőszakadás</eventtype>
+<eventtype code="d" name="fzra">Ónos eső</eventtype>
+<eventtype code="e" name="snowdrift">Hófúvás</eventtype>
+<eventtype code="f" name="rain">Eső</eventtype>
+<eventtype code="g" name="snow">Havazás</eventtype>
+<eventtype code="h" name="fog">Tartós, sűrű köd</eventtype>
+<eventtype code="i" name="coldx">Extrém hideg</eventtype>
+<eventtype code="j" name="hotx">Magas középhőmérséklet</eventtype>
+</eventtypes>
+<msgAreas>
+<msgArea code="3">Bács-Kiskun</msgArea>
+<msgArea code="2">Baranya</msgArea>
+<msgArea code="4">Békés</msgArea>
+<msgArea code="5">Borsod-Abaúj-Zemplén</msgArea>
+<msgArea code="6">Csongrád-Csanád</msgArea>
+<msgArea code="7">Fejér</msgArea>
+<msgArea code="8">Győr-Moson-Sopron</msgArea>
+<msgArea code="9">Hajdú-Bihar</msgArea>
+<msgArea code="10">Heves</msgArea>
+<msgArea code="16">Jász-Nagykun-Szolnok</msgArea>
+<msgArea code="11">Komárom-Esztergom</msgArea>
+<msgArea code="12">Nógrád</msgArea>
+<msgArea code="13">Pest</msgArea>
+<msgArea code="14">Somogy</msgArea>
+<msgArea code="15">Szabolcs-Szatmár-Bereg</msgArea>
+<msgArea code="17">Tolna</msgArea>
+<msgArea code="18">Vas</msgArea>
+<msgArea code="19">Veszprém</msgArea>
+<msgArea code="20">Zala</msgArea>
+</msgAreas>
+
+<area>
+<areadesc code="5">Borsod-Abaúj-Zemplén</areadesc>
+<info>
+<event code="d">Ónos eső</event>
+<level code="1">1</level>
+<description>Gyenge ónos eső. A várt csapadékmennyiség általában néhány tized (&gt; 0,1) mm.</description>
+<remark></remark>
+<web>http://www.met.hu/idojaras/veszelyjelzes/figyelmezteto_elorejelzes_mara/</web>
+</info>
+</area>
+<area>
+<areadesc code="15">Szabolcs-Szatmár-Bereg</areadesc>
+<info>
+<event code="d">Ónos eső</event>
+<level code="1">1</level>
+<description>Gyenge ónos eső. A várt csapadékmennyiség általában néhány tized (&gt; 0,1) mm.</description>
+<remark></remark>
+<web>http://www.met.hu/idojaras/veszelyjelzes/figyelmezteto_elorejelzes_mara/</web>
+</info>
+</area></msg>

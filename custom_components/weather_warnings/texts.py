@@ -12,7 +12,7 @@ from .const import FALLBACK_LANGUAGE
 from .models import Warning
 
 _TEXTS: dict[str, dict[str, str]] = {
-    "none": {"sk": "Žiadne", "cs": "Žádné", "pl": "Brak", "en": "None", "de": "Keine", "hr": "Nema", "sl": "Brez", "uk": "Немає"},
+    "none": {"sk": "Žiadne", "cs": "Žádné", "pl": "Brak", "en": "None", "de": "Keine", "hr": "Nema", "sl": "Brez", "uk": "Немає", "hu": "Nincs"},
     "outside": {
         "sk": "Mimo podporovaného územia",
         "cs": "Mimo podporované území",
@@ -22,10 +22,11 @@ _TEXTS: dict[str, dict[str, str]] = {
         "hr": "Izvan podržanog područja",
         "sl": "Zunaj podprtega območja",
         "uk": "Поза підтримуваною територією",
+        "hu": "Nem támogatott területen",
     },
-    "all_day": {"sk": "celý deň", "cs": "celý den", "pl": "cały dzień", "en": "all day", "de": "ganztägig", "hr": "cijeli dan", "sl": "ves dan", "uk": "весь день"},
-    "from": {"sk": "od {t}", "cs": "od {t}", "pl": "od {t}", "en": "from {t}", "de": "ab {t}", "hr": "od {t}", "sl": "od {t}", "uk": "з {t}"},
-    "until": {"sk": "do {t}", "cs": "do {t}", "pl": "do {t}", "en": "until {t}", "de": "bis {t}", "hr": "do {t}", "sl": "do {t}", "uk": "до {t}"},
+    "all_day": {"sk": "celý deň", "cs": "celý den", "pl": "cały dzień", "en": "all day", "de": "ganztägig", "hr": "cijeli dan", "sl": "ves dan", "uk": "весь день", "hu": "egész nap"},
+    "from": {"sk": "od {t}", "cs": "od {t}", "pl": "od {t}", "en": "from {t}", "de": "ab {t}", "hr": "od {t}", "sl": "od {t}", "uk": "з {t}", "hu": "{t}-tól"},
+    "until": {"sk": "do {t}", "cs": "do {t}", "pl": "do {t}", "en": "until {t}", "de": "bis {t}", "hr": "do {t}", "sl": "do {t}", "uk": "до {t}", "hu": "{t}-ig"},
     "until_notice": {
         "sk": "do odvolania",
         "cs": "do odvolání",
@@ -35,9 +36,10 @@ _TEXTS: dict[str, dict[str, str]] = {
         "hr": "do opoziva",
         "sl": "do preklica",
         "uk": "до скасування",
+        "hu": "visszavonásig",
     },
-    "today": {"sk": "dnes", "cs": "dnes", "pl": "dziś", "en": "today", "de": "heute", "hr": "danas", "sl": "danes", "uk": "сьогодні"},
-    "tomorrow": {"sk": "zajtra", "cs": "zítra", "pl": "jutro", "en": "tomorrow", "de": "morgen", "hr": "sutra", "sl": "jutri", "uk": "завтра"},
+    "today": {"sk": "dnes", "cs": "dnes", "pl": "dziś", "en": "today", "de": "heute", "hr": "danas", "sl": "danes", "uk": "сьогодні", "hu": "ma"},
+    "tomorrow": {"sk": "zajtra", "cs": "zítra", "pl": "jutro", "en": "tomorrow", "de": "morgen", "hr": "sutra", "sl": "jutri", "uk": "завтра", "hu": "holnap"},
     "level": {
         "sk": "{n}. stupeň",
         "cs": "{n}. stupeň",
@@ -47,6 +49,7 @@ _TEXTS: dict[str, dict[str, str]] = {
         "hr": "{n}. stupanj",
         "sl": "{n}. stopnja",
         "uk": "рівень {n}",
+        "hu": "{n}. fokozat",
     },
     "probability": {
         "sk": "Pravdepodobnosť: {p} %",
@@ -57,6 +60,7 @@ _TEXTS: dict[str, dict[str, str]] = {
         "hr": "Vjerojatnost: {p} %",
         "sl": "Verjetnost: {p} %",
         "uk": "Імовірність: {p} %",
+        "hu": "Valószínűség: {p}%",
     },
 }
 
@@ -77,6 +81,8 @@ def _time(value: datetime, tz: tzinfo | None) -> str:
 def _date(value: date, lang: str) -> str:
     if lang == "en":
         return f"{value.day} {_EN_MONTHS[value.month - 1]}"
+    if lang == "hu":  # maďarsky mesiac pred dňom: „12. 14.“
+        return f"{value.month}. {value.day}."
     return f"{value.day}.{value.month}."
 
 
@@ -90,6 +96,7 @@ _LANGUAGE_NAMES: dict[str, dict[str, str]] = {
         "hr": "chorvátčina",
         "sl": "slovinčina",
         "uk": "ukrajinčina",
+        "hu": "maďarčina",
     },
     "cs": {
         "sk": "slovenština",
@@ -100,6 +107,7 @@ _LANGUAGE_NAMES: dict[str, dict[str, str]] = {
         "hr": "chorvatština",
         "sl": "slovinština",
         "uk": "ukrajinština",
+        "hu": "maďarština",
     },
     "pl": {
         "sk": "słowacki",
@@ -110,6 +118,7 @@ _LANGUAGE_NAMES: dict[str, dict[str, str]] = {
         "hr": "chorwacki",
         "sl": "słoweński",
         "uk": "ukraiński",
+        "hu": "węgierski",
     },
     "de": {
         "sk": "Slowakisch",
@@ -120,6 +129,7 @@ _LANGUAGE_NAMES: dict[str, dict[str, str]] = {
         "hr": "Kroatisch",
         "sl": "Slowenisch",
         "uk": "Ukrainisch",
+        "hu": "Ungarisch",
     },
     "en": {
         "sk": "Slovak",
@@ -130,6 +140,7 @@ _LANGUAGE_NAMES: dict[str, dict[str, str]] = {
         "hr": "Croatian",
         "sl": "Slovenian",
         "uk": "Ukrainian",
+        "hu": "Hungarian",
     },
     "hr": {
         "sk": "slovački",
@@ -140,6 +151,7 @@ _LANGUAGE_NAMES: dict[str, dict[str, str]] = {
         "hr": "hrvatski",
         "sl": "slovenski",
         "uk": "ukrajinski",
+        "hu": "mađarski",
     },
     "sl": {
         "sk": "slovaščina",
@@ -150,6 +162,7 @@ _LANGUAGE_NAMES: dict[str, dict[str, str]] = {
         "hr": "hrvaščina",
         "sl": "slovenščina",
         "uk": "ukrajinščina",
+        "hu": "madžarščina",
     },
     "uk": {
         "sk": "словацька",
@@ -160,6 +173,18 @@ _LANGUAGE_NAMES: dict[str, dict[str, str]] = {
         "hr": "хорватська",
         "sl": "словенська",
         "uk": "українська",
+        "hu": "угорська",
+    },
+    "hu": {
+        "sk": "szlovák",
+        "cs": "cseh",
+        "pl": "lengyel",
+        "de": "német",
+        "en": "angol",
+        "hr": "horvát",
+        "sl": "szlovén",
+        "uk": "ukrán",
+        "hu": "magyar",
     },
 }
 
@@ -172,6 +197,7 @@ _MACHINE_TRANSLATION = {
     "hr": "(Strojni prijevod, izvornik: {lang})",
     "sl": "(Strojni prevod, izvirnik: {lang})",
     "uk": "(Машинний переклад, оригінал: {lang})",
+    "hu": "(Gépi fordítás, eredeti nyelv: {lang})",
 }
 
 

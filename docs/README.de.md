@@ -18,6 +18,7 @@ Ziel ist es, möglichst viele europäische Länder abzudecken. Derzeit unterstü
 | 🇭🇷 Kroatien | [DHMZ](https://meteo.hr/naslovnica-upozorenja.php?tab=upozorenja) | 21 Gespanschaften (županije, inkl. Stadt Zagreb) | CAP 1.2 über [MeteoAlarm](https://meteoalarm.org/) |
 | 🇸🇮 Slowenien | [ARSO](https://meteo.arso.gov.si/met/sl/warning/) | 5 Warnregionen + Flusseinzugsgebiete und Meer (nach Standort) | CAP 1.2 über MeteoAlarm |
 | 🇺🇦 Ukraine | [UHMC](https://www.meteo.gov.ua/) | 27 Oblaste (inkl. Stadt Kyjiw, Krim und Sewastopol) | CAP 1.2 über MeteoAlarm |
+| 🇭🇺 Ungarn | [HungaroMet](https://www.met.hu/idojaras/veszelyjelzes/) | 175 Bezirke (járások, Budapest als ein Gebiet); 4-Tage-Vorhersage nach Komitaten | offene Daten XML ([odp.met.hu](https://odp.met.hu/)) |
 
 ## Installation
 
@@ -42,11 +43,11 @@ Es lassen sich beliebig viele Orte hinzufügen (z. B. zwei Kreise) über **Weath
 
 In den Optionen des Orts (**Weather Warnings → ⚙️**) lässt sich einstellen:
 
-* **Sprache der Warnungen**: *Wie Home Assistant* (Standard), Slowakisch, Tschechisch, Polnisch, Deutsch, Kroatisch, Slowenisch, Ukrainisch oder Englisch. Betrifft die Namen der Ereignisse, Texte in Sensorzuständen und den Kalender. Entitätsnamen folgen der Sprache von Home Assistant.
-  * Der vollständige Warntext stammt von der Quelle: SHMÚ veröffentlicht ihn nur auf Slowakisch, ČHMÚ auf Tschechisch und Englisch, IMGW nur auf Polnisch, DWD nur auf Deutsch, GeoSphere auf Deutsch und Englisch, DHMZ, ARSO und UHMC in ihrer Sprache und auf Englisch (für andere Sprachen wird Englisch verwendet). Die Namen der Ereignisse übersetzt die Integration selbst.
+* **Sprache der Warnungen**: *Wie Home Assistant* (Standard), Slowakisch, Tschechisch, Polnisch, Deutsch, Kroatisch, Slowenisch, Ukrainisch, Ungarisch oder Englisch. Betrifft die Namen der Ereignisse, Texte in Sensorzuständen und den Kalender. Entitätsnamen folgen der Sprache von Home Assistant.
+  * Der vollständige Warntext stammt von der Quelle: SHMÚ veröffentlicht ihn nur auf Slowakisch, ČHMÚ auf Tschechisch und Englisch, IMGW nur auf Polnisch, DWD nur auf Deutsch, GeoSphere auf Deutsch und Englisch, DHMZ, ARSO und UHMC in ihrer Sprache und auf Englisch (für andere Sprachen wird Englisch verwendet), HungaroMet auf Ungarisch und Englisch (für andere Sprachen wird Englisch verwendet). Die Namen der Ereignisse übersetzt die Integration selbst.
 * **Aktualisierungsintervall**: standardmäßig 15 Minuten.
 * **Vollständigen Warntext herunterladen** (SHMÚ, GeoSphere).
-* **Warntexte mit KI übersetzen** (standardmäßig aus): Veröffentlicht die Quelle den vollständigen Text nicht in der Sprache der Warnungen, übersetzt die Integration Beschreibung, Handlungsempfehlungen und Wertbezeichnung mit der in Home Assistant eingerichteten KI ([KI-Aufgabe](https://www.home-assistant.io/integrations/ai_task/), Home Assistant 2025.8 oder neuer – OpenAI, Anthropic, Google, lokales Ollama …). Beispiel: Deutsch als Warnsprache für eine polnische Stadt liefert den IMGW-Text auf Deutsch.
+* **Warntexte mit KI übersetzen** (standardmäßig aus; nicht für HungaroMet, dessen Bedingungen nur unveränderte Warnungen erlauben): Veröffentlicht die Quelle den vollständigen Text nicht in der Sprache der Warnungen, übersetzt die Integration Beschreibung, Handlungsempfehlungen und Wertbezeichnung mit der in Home Assistant eingerichteten KI ([KI-Aufgabe](https://www.home-assistant.io/integrations/ai_task/), Home Assistant 2025.8 oder neuer – OpenAI, Anthropic, Google, lokales Ollama …). Beispiel: Deutsch als Warnsprache für eine polnische Stadt liefert den IMGW-Text auf Deutsch.
   * **KI-Aufgaben-Entität**: welche KI verwendet wird; leer = Standard aus *Einstellungen → KI-Aufgabe*.
   * Jeder Text wird nur einmal übersetzt und gespeichert – an einem normalen Tag genügen wenige Anfragen. Bis die Übersetzung fertig ist (meist wenige Sekunden), wird das Original angezeigt.
   * Übersetzter Text endet mit *(Maschinelle Übersetzung, Original: Polnisch)*; die Originaltexte bleiben im Attribut `original` der Warnung. Verbindlich ist der Wortlaut der amtlichen Warnung im Original.
@@ -144,7 +145,8 @@ Entitäts-IDs hängen vom Namen des Orts und der Sprache von Home Assistant ab.
   * läuft auf GitHub täglich eine [automatische Prüfung](../.github/workflows/live-check.yml) gegen die Live-Daten aller Quellen, sodass der Maintainer eine Formatänderung per E-Mail erfährt, bevor Nutzer sie bemerken,
   * werden bei einer Formatänderung die Entitäten des betroffenen Landes *nicht verfügbar* (nie falsch), und Home Assistant zeigt unter **Reparaturen** den Grund an.
 * In Slowenien haben Hochwasserwarnungen (Flusseinzugsgebiete) und Warnungen für das Meer keine Region; sie gelten dort, wo der beobachtete Ort liegt (bei einem Gebiet aus der Liste ein Punkt darin).
-* Gebietsgrenzen sind vereinfacht (Genauigkeit einige hundert Meter; kroatische Gespanschaften und ukrainische Oblaste gröber, etwa 1 km). Direkt an einer Grenze kann das Nachbargebiet gewählt werden; überlappen sich Gebiete zweier Länder, gewinnt das, in dem der Punkt tiefer liegt.
+* In Ungarn werden Warnungen für die nächsten 3 Stunden für Bezirke ausgegeben und gelten, bis HungaroMet sie aufhebt; die 4-Tage-Vorhersage wird für Komitate ausgegeben und gilt für alle ihre Bezirke (Budapest nach dem Komitat Pest). Die Nutzungsbedingungen von HungaroMet erlauben es, seine Warnungen nur unverändert anzuzeigen; sie werden daher nie übersetzt: Ereignisnamen und Texte bleiben Ungarisch oder Englisch.
+* Gebietsgrenzen sind vereinfacht (Genauigkeit einige hundert Meter; kroatische Gespanschaften, ukrainische Oblaste und ungarische Bezirke gröber, etwa 1–3 km). Direkt an einer Grenze kann das Nachbargebiet gewählt werden; überlappen sich Gebiete zweier Länder, gewinnt das, in dem der Punkt tiefer liegt.
 * DWD: Seen und Meeresgebiete (Bodensee, Nord- und Ostsee) werden nicht unterstützt; Küstenorte erhalten die Warnungen ihres Kreises bzw. Küstenteils.
 
 ## Weiteres Land hinzufügen
@@ -180,3 +182,4 @@ python scripts/live_check.py     # Prüfung gegen Live-Daten
 * Gemeindegrenzen Österreichs: Statistik Austria (CC BY 4.0), vereinfacht von Flooh Perlot, [ginseng666/GeoJSON-TopoJSON-Austria](https://github.com/ginseng666/GeoJSON-TopoJSON-Austria) (CC BY 4.0)
 * Warnungen für Kroatien, Slowenien und die Ukraine: © DHMZ, © ARSO, © UHMC, über [MeteoAlarm](https://feeds.meteoalarm.org/) (EUMETNET, CC BY 4.0)
 * Grenzen der kroatischen Gespanschaften und ukrainischen Oblaste: [Natural Earth](https://www.naturalearthdata.com/) (gemeinfrei); Warnregionen Sloweniens: ARSO über MeteoAlarm
+* Database: Meteorological Database, HungaroMet Nonprofit Zrt.: Warnungen ([odp.met.hu](https://odp.met.hu/)) und die Bezirkskarte der Warnseite, georeferenziert anhand der Komitatsgrenzen aus Natural Earth

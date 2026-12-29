@@ -30,13 +30,20 @@ Zdroje:
   SI – prognostické regióny ARSO: polygóny z výstrah ARSO v MeteoAlarme (ARSO hranice
        regiónov samostatne nepublikuje; keď platí výstraha, sú v nej všetky):
        https://feeds.meteoalarm.org/api/v1/warnings/feeds-slovenia
+  HU – okresy (járás, kód HungaroMetu 101 … 2006): obrázková mapa (<MAP NAME="kistersegek">,
+       polygóny v pixeloch) zo stránky výstrah HungaroMetu
+       https://www.met.hu/idojaras/veszelyjelzes/riasztas/ ; prevod pixelov na WGS84 je
+       afinná transformácia nafitovaná na ťažiská žúp z Natural Earth (odchýlka ~2 km).
+       Názvy okresov a žúp zo súborov výstrah https://odp.met.hu/weather/warnings/wahx/
+       a .../wbhx/ (rozbalené XML).
 
 Použitie (každá krajina je voliteľná):
     python scripts/build_geodata.py --sk meteo_map.json --cz-svg map.svg --cz-names obce_orp.csv \
         --pl-powiaty powiaty.json --pl-wojewodztwa wojewodztwa.json \
         --de kreise.json --at-gemeinden gemeinden_995_geo.json --at-bezirke bezirke_995_geo.json \
         --at-wien gemeinden_wien_bezirke_geo.json \
-        --natural-earth ne_10m_admin_1_states_provinces.geojson --si feeds-slovenia.json
+        --natural-earth ne_10m_admin_1_states_provinces.geojson --si feeds-slovenia.json \
+        --hu-map riasztas.html --hu-districts wahx.xml --hu-counties wbhx.xml
 """
 
 from __future__ import annotations
@@ -376,6 +383,134 @@ def build_si(path: Path) -> dict:
     return {"areas": dict(sorted(areas.items()))}
 
 
+# Natural Earth (name) -> kód župy HungaroMetu
+HU_NE_COUNTIES = {
+    "Baranya": 2, "Bács-Kiskun": 3, "Békés": 4, "Borsod-Abaúj-Zemplén": 5, "Csongrád": 6,
+    "Fejér": 7, "Gyor-Moson-Sopron": 8, "Hajdú-Bihar": 9, "Heves": 10,
+    "Komárom-Esztergom": 11, "Nógrád": 12, "Pest": 13, "Somogy": 14,
+    "Szabolcs-Szatmár-Bereg": 15, "Jász-Nagykun-Szolnok": 16, "Tolna": 17, "Vas": 18,
+    "Veszprém": 19, "Zala": 20,
+}
+
+
+def _hu_county(code: str) -> int:
+    """Kód okresu -> kód župy (101 Budapešť -> 1)."""
+    return 1 if code == "101" else int(code) // 100
+
+
+def _centroid(rings_list: list[list[list[float]]]) -> tuple[float, float]:
+    """Ťažisko viacerých kružníc vážené ich plochou."""
+    tx = ty = ta = 0.0
+    for ring in rings_list:
+        a = cx = cy = 0.0
+        for (x1, y1), (x2, y2) in zip(ring, ring[1:] + ring[:1]):
+            c = x1 * y2 - x2 * y1
+            a += c
+            cx += (x1 + x2) * c
+            cy += (y1 + y2) * c
+        if a:
+            area = abs(a) / 2
+            tx += cx / (3 * a) * area
+            ty += cy / (3 * a) * area
+            ta += area
+    return tx / ta, ty / ta
+
+
+def _lstsq3(rows: list[tuple[float, float]], values: list[float]) -> tuple[float, float, float]:
+    """Najmenšie štvorce pre value = a + b*x + c*y (bez numpy)."""
+    m = [[0.0] * 3 for _ in range(3)]
+    v = [0.0] * 3
+    for (x, y), t in zip(rows, values):
+        f = (1.0, x, y)
+        for i in range(3):
+            v[i] += f[i] * t
+            for j in range(3):
+                m[i][j] += f[i] * f[j]
+    for i in range(3):  # Gaussova eliminácia
+        piv = max(range(i, 3), key=lambda r: abs(m[r][i]))
+        m[i], m[piv], v[i], v[piv] = m[piv], m[i], v[piv], v[i]
+        for r in range(i + 1, 3):
+            k = m[r][i] / m[i][i]
+            m[r] = [a - k * b for a, b in zip(m[r], m[i])]
+            v[r] -= k * v[i]
+    out = [0.0] * 3
+    for i in (2, 1, 0):
+        out[i] = (v[i] - sum(m[i][j] * out[j] for j in range(i + 1, 3))) / m[i][i]
+    return out[0], out[1], out[2]
+
+
+def build_hu(map_html: Path, districts_xml: Path, counties_xml: Path, features: list[dict]) -> dict:
+    html = map_html.read_text(encoding="utf-8", errors="replace")
+    pixels: dict[str, list[list[list[float]]]] = {}
+    for coords, code in re.findall(r'COORDS="([\d,]+)" HREF="index\.php\?kt=(\d+)"', html):
+        v = [float(n) for n in coords.split(",")]
+        pixels.setdefault(code, []).append([list(p) for p in zip(v[0::2], v[1::2])])
+    districts = dict(
+        re.findall(r'<msgArea code="(\d+)">([^<]+)<', districts_xml.read_text(encoding="utf-8"))
+    )
+    counties = {
+        int(k): n
+        for k, n in re.findall(
+            r'<msgArea code="(\d+)">([^<]+)<', counties_xml.read_text(encoding="utf-8")
+        )
+    }
+    if set(pixels) != set(districts) or len(districts) != 175:
+        raise SystemExit(f"HU: mapa {len(pixels)} okresov, výstrahy {len(districts)}")
+
+    # župy z Natural Earth (mestá so župným právom patria do župy, v ktorej ležia)
+    ne: dict[int, list[list[list[float]]]] = {}
+    urban = []
+    for feature in features:
+        props = feature["properties"]
+        if props.get("adm0_a3") != "HUN":
+            continue
+        geom = feature["geometry"]
+        polys = geom["coordinates"] if geom["type"] == "MultiPolygon" else [geom["coordinates"]]
+        outer = [poly[0] for poly in polys]
+        if props["type_en"] == "County":
+            ne.setdefault(HU_NE_COUNTIES[props["name"]], []).extend(outer)
+        elif props["type_en"] == "Capital City":
+            ne.setdefault(1, []).extend(outer)
+        else:
+            urban.append(outer)
+    boxes = {
+        c: (
+            min(x for r in rs for x, _ in r), min(y for r in rs for _, y in r),
+            max(x for r in rs for x, _ in r), max(y for r in rs for _, y in r),
+        )
+        for c, rs in ne.items()
+        if c != 1
+    }
+    for outer in urban:
+        cx, cy = _centroid(outer)
+        inside = [c for c, (x1, y1, x2, y2) in boxes.items() if x1 <= cx <= x2 and y1 <= cy <= y2]
+        ne[min(inside or boxes, key=lambda c: (cx - sum(boxes[c][0::2]) / 2) ** 2
+               + (cy - sum(boxes[c][1::2]) / 2) ** 2)].extend(outer)
+
+    by_county: dict[int, list[list[list[float]]]] = {}
+    for code, rings in pixels.items():
+        by_county.setdefault(_hu_county(code), []).extend(rings)
+    codes = sorted(by_county)
+    src = [_centroid(by_county[c]) for c in codes]
+    dst = [_centroid(ne[c]) for c in codes]
+    lon = _lstsq3(src, [d[0] for d in dst])
+    lat = _lstsq3(src, [d[1] for d in dst])
+
+    def to_wgs(x: float, y: float) -> list[float]:
+        return [lon[0] + lon[1] * x + lon[2] * y, lat[0] + lat[1] * x + lat[2] * y]
+
+    areas = {}
+    for code in sorted(pixels, key=int):
+        name = districts[code].strip()
+        county = _hu_county(code)
+        areas[code] = {
+            "name": name if code == "101" else f"{name} járás",
+            "region": "Budapest" if county == 1 else f"{counties[county]} vármegye",
+            "polygons": [_ring([to_wgs(x, y) for x, y in r], 0.002, 4) for r in pixels[code]],
+        }
+    return {"areas": areas}
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--sk", type=Path)
@@ -389,6 +524,9 @@ def main() -> None:
     ap.add_argument("--at-wien", type=Path)
     ap.add_argument("--natural-earth", type=Path, help="HR a UA")
     ap.add_argument("--si", type=Path, help="výstrahy ARSO z MeteoAlarmu (JSON)")
+    ap.add_argument("--hu-map", type=Path, help="stránka výstrah HungaroMetu (HTML)")
+    ap.add_argument("--hu-districts", type=Path, help="výstrahy pre okresy (wahx XML)")
+    ap.add_argument("--hu-counties", type=Path, help="výhľad pre župy (wbhx XML)")
     args = ap.parse_args()
     OUT.mkdir(parents=True, exist_ok=True)
     builds = []
@@ -407,6 +545,11 @@ def main() -> None:
         builds += [("hr", build_hr(features)), ("ua", build_ua(features))]
     if args.si:
         builds.append(("si", build_si(args.si)))
+    if args.hu_map and args.hu_districts and args.hu_counties and args.natural_earth:
+        builds.append((
+            "hu",
+            build_hu(args.hu_map, args.hu_districts, args.hu_counties, features),
+        ))
     if not builds:
         ap.error("zadaj aspoň jednu krajinu")
     for country, data in builds:

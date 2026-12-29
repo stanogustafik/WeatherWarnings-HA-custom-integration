@@ -33,10 +33,10 @@
         }
       },
       "area_select": {
-        "title": "Područje / okrug / powiat / Kreis / Gemeinde / županija / regija / oblast",
+        "title": "Područje / okrug / powiat / Kreis / Gemeinde / županija / regija / oblast / járás",
         "description": "Područja kako ih koristi {provider}.",
         "data": {
-          "area": "Područje / okrug / powiat / Kreis / Gemeinde / županija / regija / oblast",
+          "area": "Područje / okrug / powiat / Kreis / Gemeinde / županija / regija / oblast / járás",
           "name": "Naziv (neobavezno)"
         }
       },
@@ -50,11 +50,11 @@
       }
     },
     "error": {
-      "outside_supported": "Ovo mjesto nije u podržanoj državi (trenutačno Slovačka, Češka, Poljska, Njemačka, Austrija, Hrvatska, Slovenija i Ukrajina)."
+      "outside_supported": "Ovo mjesto nije u podržanoj državi (trenutačno Slovačka, Češka, Poljska, Njemačka, Austrija, Hrvatska, Slovenija, Ukrajina i Mađarska)."
     },
     "abort": {
       "already_configured": "Ova se lokacija već prati.",
-      "home_outside": "Lokacija vašeg doma nije u podržanoj državi (trenutačno Slovačka, Češka, Poljska, Njemačka, Austrija, Hrvatska, Slovenija i Ukrajina). Umjesto toga odaberite mjesto na karti ili s popisa."
+      "home_outside": "Lokacija vašeg doma nije u podržanoj državi (trenutačno Slovačka, Češka, Poljska, Njemačka, Austrija, Hrvatska, Slovenija, Ukrajina i Mađarska). Umjesto toga odaberite mjesto na karti ili s popisa."
     }
   },
   "options": {
@@ -69,8 +69,8 @@
           "ai_task_entity": "Entitet AI Task (neobavezno)"
         },
         "data_description": {
-          "language": "Jezik naziva pojava, tekstova u stanjima senzora i u kalendaru. Nazivi entiteta slijede jezik Home Assistanta. Puni tekstovi upozorenja dolaze iz izvora: SHMÚ ih objavljuje samo na slovačkom, ČHMÚ na češkom i engleskom, IMGW samo na poljskom, DWD samo na njemačkom, GeoSphere na njemačkom i engleskom. DHMZ (Hrvatska), ARSO (Slovenija) i UHMC (Ukrajina) objavljuju ih putem MeteoAlarma na svom jeziku i na engleskom.",
-          "translate": "Prevodi puni tekst upozorenja na jezik upozorenja ako ga izvor ne objavljuje na tom jeziku (npr. SHMÚ samo na slovačkom, IMGW samo na poljskom). Koristi AI postavljen u Home Assistantu (Postavke → AI Task). Svaki se tekst prevodi samo jednom i sprema; izvornik ostaje u atributu upozorenja 'original'.",
+          "language": "Jezik naziva pojava, tekstova u stanjima senzora i u kalendaru. Nazivi entiteta slijede jezik Home Assistanta. Puni tekstovi upozorenja dolaze iz izvora: SHMÚ ih objavljuje samo na slovačkom, ČHMÚ na češkom i engleskom, IMGW samo na poljskom, DWD samo na njemačkom, GeoSphere na njemačkom i engleskom. DHMZ (Hrvatska), ARSO (Slovenija) i UHMC (Ukrajina) objavljuju ih putem MeteoAlarma na svom jeziku i na engleskom. HungaroMet ih objavljuje na mađarskom i engleskom.",
+          "translate": "Prevodi puni tekst upozorenja na jezik upozorenja ako ga izvor ne objavljuje na tom jeziku (npr. SHMÚ samo na slovačkom, IMGW samo na poljskom). Koristi AI postavljen u Home Assistantu (Postavke → AI Task). Svaki se tekst prevodi samo jednom i sprema; izvornik ostaje u atributu upozorenja 'original'. Nije dostupno za HungaroMet: njegovi uvjeti dopuštaju prikaz upozorenja samo bez izmjena.",
           "ai_task_entity": "Ostavite prazno za zadani entitet AI Task iz postavki Home Assistanta."
         }
       }
@@ -86,7 +86,8 @@
         "at": "Austrija (GeoSphere)",
         "hr": "Hrvatska (DHMZ)",
         "si": "Slovenija (ARSO)",
-        "ua": "Ukrajina (UHMC)"
+        "ua": "Ukrajina (UHMC)",
+        "hu": "Mađarska (HungaroMet)"
       }
     },
     "language": {
@@ -99,6 +100,7 @@
         "hr": "Hrvatski",
         "sl": "Slovenščina",
         "uk": "Українська",
+        "hu": "Magyar",
         "en": "English"
       }
     }

@@ -29,6 +29,7 @@ providers = importlib.import_module("ww.providers")
 chmi = importlib.import_module("ww.providers.chmi")
 dwd = importlib.import_module("ww.providers.dwd")
 geosphere = importlib.import_module("ww.providers.geosphere")
+hungaromet = importlib.import_module("ww.providers.hungaromet")
 geo = importlib.import_module("ww.geo")
 imgw = importlib.import_module("ww.providers.imgw")
 meteoalarm = importlib.import_module("ww.providers.meteoalarm")
@@ -222,10 +223,34 @@ async def check_ua(session: aiohttp.ClientSession) -> list[str]:
     return problems
 
 
+async def check_hu(session: aiohttp.ClientSession) -> list[str]:
+    problems = []
+    codes = known_codes("hu")
+    for language in ("hu", "en"):
+        provider = hungaromet.HungaroMetProvider(session, language)
+        texts = [await provider._fetch_product(p) for p in "abcde"]
+        data = provider.parse(texts[0], texts[1:])
+        districts = set()
+        for text in texts:
+            root, events = hungaromet.parse_message(text)
+            if bad := set(events.values()) - set(hungaromet.EVENT_IDS):
+                problems.append(f"HU: neznáme javy {sorted(bad)}")
+            if root.find("msgType").get("code") == "wa":
+                districts = {m.get("code") for m in root.iter("msgArea")}
+        if districts != codes:
+            problems.append(
+                f"HU: okresy sa líšia od mapy (navyše {sorted(districts - codes)},"
+                f" chýba {sorted(codes - districts)})"
+            )
+        if language == "hu":
+            print(f"HU: {len(data.areas)} okresov s výstrahou, vydané {data.updated}")
+    return sorted(set(problems))
+
+
 async def main() -> int:
     async with aiohttp.ClientSession(trust_env=True) as session:
         problems: list[str] = []
-        for check in (check_sk, check_cz, check_pl, check_de, check_at, check_hr, check_si, check_ua):
+        for check in (check_sk, check_cz, check_pl, check_de, check_at, check_hr, check_si, check_ua, check_hu):
             try:
                 problems += await check(session)
             except Exception as err:  # noqa: BLE001 – každá chyba je nález

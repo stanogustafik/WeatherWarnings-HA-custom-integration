@@ -1,6 +1,9 @@
 """Nastavenie integrácie a entity v Home Assistant."""
 
+import io
+import zipfile
 from datetime import datetime
+from pathlib import Path
 from zoneinfo import ZoneInfo
 
 import pytest
@@ -15,6 +18,7 @@ from custom_components.weather_warnings.geo import load_areas, point_inside
 from custom_components.weather_warnings.providers.chmi import CAP_URL
 from custom_components.weather_warnings.providers.dwd import API_URL as DWD_URL
 from custom_components.weather_warnings.providers.geosphere import COORDS_URL, STATUS_URL
+from custom_components.weather_warnings.providers.hungaromet import BASE_URL as HU_URL
 from custom_components.weather_warnings.providers.imgw import API_URL as IMGW_URL
 from custom_components.weather_warnings.providers.meteoalarm import API_URL as METEOALARM_URL
 from custom_components.weather_warnings.providers.shmu import PAGE_URL, POPUP_URL
@@ -24,12 +28,21 @@ from .conftest import load_fixture
 NOW = datetime(2026, 12, 12, 14, 0, tzinfo=ZoneInfo("Europe/Bratislava"))
 BANSKA_BYSTRICA = (48.7363, 19.1462)
 LIBEREC = (50.7671, 15.0562)
-BUDAPEST = (47.4979, 19.0402)  # mimo podporovaných krajín
+BELGRADE = (44.7866, 20.4489)  # mimo podporovaných krajín
 MUNICH = (48.1374, 11.5755)
 ALBERSCHWENDE = (47.4579, 9.8372)
 SPLIT = (43.5081, 16.4402)
 KRANJ = (46.239, 14.355)
 KYIV = (50.4501, 30.5234)
+MISKOLC = (48.1035, 20.7784)
+HU_FIXTURES = Path(__file__).parent / "fixtures" / "hu"
+
+
+def _zip(name: str, text: str) -> bytes:
+    buffer = io.BytesIO()
+    with zipfile.ZipFile(buffer, "w") as archive:
+        archive.writestr(name, text)
+    return buffer.getvalue()
 
 
 @pytest.fixture
@@ -45,6 +58,16 @@ def site(aioclient_mock):
         aioclient_mock.get(
             METEOALARM_URL.format(feed=feed), text=load_fixture(f"meteoalarm_{country}.json")
         )
+    # HungaroMet: zoznam súborov v priečinku a ZIP s XML
+    for product in "abcde":
+        for letter in "eh":
+            folder = f"w{product}{letter}x"
+            name = f"{folder}20261229_0535.xml"
+            aioclient_mock.get(f"{HU_URL}{folder}/", text=f'<a href="{name}.zip">{name}.zip</a>')
+            aioclient_mock.get(
+                f"{HU_URL}{folder}/{name}.zip",
+                content=_zip(name, (HU_FIXTURES / f"{folder}.xml").read_text(encoding="utf-8")),
+            )
     lon, lat = point_inside(load_areas("at")["80201"])
     for lang in ("de", "en"):
         aioclient_mock.get(
@@ -92,7 +115,7 @@ async def test_flow_home(hass: HomeAssistant, site) -> None:
 
 
 async def test_flow_home_outside(hass: HomeAssistant, site) -> None:
-    hass.config.latitude, hass.config.longitude = BUDAPEST
+    hass.config.latitude, hass.config.longitude = BELGRADE
     result = await hass.config_entries.flow.async_init(DOMAIN, context={"source": "user"})
     result = await hass.config_entries.flow.async_configure(result["flow_id"], {"next_step_id": "home"})
     assert result["type"] is FlowResultType.ABORT
@@ -103,7 +126,7 @@ async def test_flow_coordinates(hass: HomeAssistant, site) -> None:
     result = await hass.config_entries.flow.async_init(DOMAIN, context={"source": "user"})
     result = await hass.config_entries.flow.async_configure(result["flow_id"], {"next_step_id": "coordinates"})
     result = await hass.config_entries.flow.async_configure(
-        result["flow_id"], {"location": {"latitude": BUDAPEST[0], "longitude": BUDAPEST[1]}}
+        result["flow_id"], {"location": {"latitude": BELGRADE[0], "longitude": BELGRADE[1]}}
     )
     assert result["errors"] == {"base": "outside_supported"}
     result = await hass.config_entries.flow.async_configure(
@@ -265,7 +288,7 @@ async def test_person_moves_between_countries(hass: HomeAssistant, site) -> None
 
     hass.states.async_set(
         "person.jana", "not_home",
-        {"friendly_name": "Jana", "latitude": BUDAPEST[0], "longitude": BUDAPEST[1]},
+        {"friendly_name": "Jana", "latitude": BELGRADE[0], "longitude": BELGRADE[1]},
     )
     await hass.async_block_till_done()
     assert _state(hass, "sensor.jana_district").state == "Outside supported area"
@@ -432,3 +455,39 @@ async def test_ukraine(hass: HomeAssistant, site, freezer, language, district, a
     assert _state(hass, "sensor.home_warnings_tomorrow").state == {
         "uk": "Немає", "en": "None", "sk": "Žiadne"
     }[language]
+
+
+HUNGARY_NOW = datetime(2026, 12, 29, 6, 40, tzinfo=ZoneInfo("Europe/Budapest"))
+
+
+@pytest.mark.parametrize(
+    ("language", "active", "today", "text"),
+    [
+        ("hu", "Ónos eső (1)", "Ónos eső (1) egész nap", "Gyenge ónos eső."),
+        ("en", "Freezing rain (1)", "Freezing rain (1) all day", "There might be light freezing rain."),
+        # podmienky HungaroMetu: výstrahy bez zmeny – názov javu sa neprekladá
+        ("sk", "Freezing rain (1)", "Freezing rain (1) celý deň", "There might be light freezing rain."),
+    ],
+)
+async def test_hungary(hass: HomeAssistant, site, freezer, language, active, today, text) -> None:
+    freezer.move_to(HUNGARY_NOW)
+    hass.config.latitude, hass.config.longitude = MISKOLC
+    await _setup(hass, {"mode": "home"}, "Home", "home", {"language": language})
+    assert _state(hass, "sensor.home_district").state == "Miskolci járás"
+    assert _state(hass, "sensor.home_current_warning_level").state == "1"
+    state = _state(hass, "sensor.home_active_now")
+    assert state.state == active
+    assert state.attributes["warnings"][0]["description"].startswith(text)
+    assert "HungaroMet" in state.attributes["attribution"]
+    assert _state(hass, "sensor.home_warnings_today").state == today
+    assert _state(hass, "sensor.home_warning_level_tomorrow").state == "0"
+
+
+async def test_hungary_budapest_quiet(hass: HomeAssistant, site, freezer) -> None:
+    freezer.move_to(HUNGARY_NOW)
+    await _setup(
+        hass, {"mode": "area", "country": "hu", "area": "101"}, "Budapest", "hu_101",
+        {"language": "hu"},
+    )
+    assert _state(hass, "sensor.budapest_current_warning_level").state == "0"
+    assert _state(hass, "sensor.budapest_active_now").state == "Nincs"

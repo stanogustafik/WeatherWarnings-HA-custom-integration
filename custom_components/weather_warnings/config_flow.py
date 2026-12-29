@@ -69,7 +69,7 @@ from .providers import PROVIDERS
 
 HOME_NAME = {
     "sk": "Domov", "cs": "Domov", "pl": "Dom", "de": "Zuhause", "en": "Home",
-    "hr": "Dom", "sl": "Doma", "uk": "Дім",
+    "hr": "Dom", "sl": "Doma", "uk": "Дім", "hu": "Otthon",
 }
 
 

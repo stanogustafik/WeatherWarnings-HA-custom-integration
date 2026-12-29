@@ -173,3 +173,18 @@ async def test_failing_location_does_not_block_others(hass: HomeAssistant, site,
     await hass.async_block_till_done(wait_background_tasks=True)
     other = _state(hass, "sensor.druha_current_warning_level").attributes["warnings"]
     assert other and other[0]["description"].startswith("[sk] ")
+
+
+async def test_hungaromet_never_translated(hass: HomeAssistant, site, ai, freezer) -> None:
+    """Podmienky HungaroMetu nedovoľujú výstrahy meniť – preklad sa nepoužije."""
+    from .test_integration import HUNGARY_NOW, MISKOLC
+
+    calls, _ = ai
+    freezer.move_to(HUNGARY_NOW)
+    hass.config.latitude, hass.config.longitude = MISKOLC
+    await _setup(hass, {"mode": "home"}, "Home", "home", options={"language": "sk", "translate": True})
+    await hass.async_block_till_done(wait_background_tasks=True)
+    assert calls == []
+    warning = _state(hass, "sensor.home_active_now").attributes["warnings"][0]
+    assert warning["phenomenon"] == "Freezing rain"
+    assert "original" not in warning
