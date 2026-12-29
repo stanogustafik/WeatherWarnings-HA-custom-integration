@@ -1,10 +1,22 @@
-<p align="center"><img src="../custom_components/weather_warnings/brand/logo@2x.png" alt="Weather Warnings" width="380"></p>
+<p align="center">
+  <img src="../custom_components/zapny_weather_warnings/brand/icon.png" width="128" alt="Zapny">
+</p>
 
-[English](../README.md) | [Slovensky](README.sk.md) | [Česky](README.cs.md) | [Polski](README.pl.md) | **Deutsch**
+<h1 align="center">Zapny Weather Warnings</h1>
 
-# Weather Warnings für Home Assistant
+<p align="center"><a href="../README.md">English</a> · <a href="README.sk.md">Slovensky</a> · <a href="README.cs.md">Česky</a> · <a href="README.pl.md">Polski</a> · <b>Deutsch</b> · <a href="https://zapny.eu">zapny.eu</a></p>
+
+<p align="center">
+  <a href="https://hacs.xyz"><img src="https://img.shields.io/badge/HACS-Custom-orange.svg" alt="HACS Custom"></a>
+  <img src="https://img.shields.io/github/v/release/zapny-ha/zapny-weather-warnings" alt="Release">
+</p>
 
 Diese Integration bringt **amtliche Unwetterwarnungen nationaler Wetterdienste** für ein bestimmtes Gebiet (Kreis, Gemeinde, Bezirk …) in Home Assistant. Sie erstellt Sensoren und einen Kalender, die zeigen, was **gerade gilt**, was **als Nächstes kommt** und welche Warnungen für **heute, morgen und übermorgen** ausgegeben sind – einschließlich des vollständigen Warntexts.
+
+Teil der [Zapny](https://zapny.eu)-Familie: kleine, zuverlässige Erweiterungen für Home Assistant. Die passende Dashboard-Karte ist die [Zapny Weather Warnings Card](https://github.com/zapny-ha/zapny-weather-warnings-card).
+
+> [!NOTE]
+> Die Integration gibt weiter, was die Wetterdienste veröffentlichen. Sie ersetzt nicht deren amtliche Warnungen, und eine Quelle kann verspätet oder nicht erreichbar sein.
 
 Ziel ist es, möglichst viele europäische Länder abzudecken. Derzeit unterstützt:
 
@@ -24,11 +36,21 @@ Ziel ist es, möglichst viele europäische Länder abzudecken. Derzeit unterstü
 
 **HACS:** HACS → Integrationen → ⋮ → *Benutzerdefinierte Repositories* → `https://github.com/zapny-ha/zapny-weather-warnings`, Kategorie *Integration* → installieren → Home Assistant neu starten.
 
-**Manuell:** den Ordner `custom_components/weather_warnings` nach `config/custom_components/` kopieren und Home Assistant neu starten.
+**Manuell:** den Ordner `custom_components/zapny_weather_warnings` nach `config/custom_components/` kopieren und Home Assistant neu starten.
+
+**Karte:** Die [Zapny Weather Warnings Card](https://github.com/zapny-ha/zapny-weather-warnings-card) zeigt einen Ort auf einer Karte (in HACS als *Dashboard* installieren).
+
+## Umstieg von Weather Warnings 0.9 oder älter
+
+Version 0.10 benennt die Integration in `zapny_weather_warnings` um. Home Assistant behandelt sie als neue Integration, bestehende Orte werden daher nicht übernommen:
+
+1. In HACS aktualisieren und Home Assistant neu starten.
+2. Orte unter **Zapny Weather Warnings** neu hinzufügen. Die neuen Entitäten haben neue IDs; Automationen und Dashboards anpassen (die Karte braucht Version 0.8 oder neuer und `type: custom:zapny-weather-warnings-card`).
+3. Die alten Einträge **Weather Warnings** löschen und, falls noch vorhanden, den Ordner `config/custom_components/weather_warnings`, dann erneut neu starten.
 
 ## Ort hinzufügen
 
-**Einstellungen → Geräte & Dienste → Integration hinzufügen → „Weather Warnings“**, dann wählen, wie der Ort bestimmt wird:
+**Einstellungen → Geräte & Dienste → Integration hinzufügen → „Zapny Weather Warnings“**, dann wählen, wie der Ort bestimmt wird:
 
 | Methode | Was sie tut |
 |---|---|
@@ -37,11 +59,11 @@ Ziel ist es, möglichst viele europäische Länder abzudecken. Derzeit unterstü
 | **Land und Gebiet aus einer Liste** | Land wählen, dann Kreis / Gemeinde / Bezirk. |
 | **Person oder Gerät** | Folgt einer `person.*`- oder `device_tracker.*`-Entität (z. B. einem Handy mit der Companion-App). Bewegt sie sich, wechseln die Warnungen in das neue Gebiet, auch über Landesgrenzen. Außerhalb unterstützter Länder sind die Warnungen *nicht verfügbar* und der Sensor „Gebiet“ zeigt „Außerhalb des unterstützten Gebiets“. |
 
-Es lassen sich beliebig viele Orte hinzufügen (z. B. zwei Kreise) über **Weather Warnings → Dienst hinzufügen**. Jeder Ort ist ein eigenes Gerät mit eigenen Entitäten. Die Quelldaten werden pro Land nur einmal heruntergeladen und von allen Orten gemeinsam genutzt.
+Es lassen sich beliebig viele Orte hinzufügen (z. B. zwei Kreise) über **Zapny Weather Warnings → Dienst hinzufügen**. Jeder Ort ist ein eigenes Gerät mit eigenen Entitäten. Die Quelldaten werden pro Land nur einmal heruntergeladen und von allen Orten gemeinsam genutzt.
 
 ## Optionen
 
-In den Optionen des Orts (**Weather Warnings → ⚙️**) lässt sich einstellen:
+In den Optionen des Orts (**Zapny Weather Warnings → ⚙️**) lässt sich einstellen:
 
 * **Sprache der Warnungen**: *Wie Home Assistant* (Standard), Slowakisch, Tschechisch, Polnisch, Deutsch, Kroatisch, Slowenisch, Ukrainisch, Ungarisch oder Englisch. Betrifft die Namen der Ereignisse, Texte in Sensorzuständen und den Kalender. Entitätsnamen folgen der Sprache von Home Assistant.
   * Der vollständige Warntext stammt von der Quelle: SHMÚ veröffentlicht ihn nur auf Slowakisch, ČHMÚ auf Tschechisch und Englisch, IMGW nur auf Polnisch, DWD nur auf Deutsch, GeoSphere auf Deutsch und Englisch, DHMZ, ARSO und UHMC in ihrer Sprache und auf Englisch (für andere Sprachen wird Englisch verwendet), HungaroMet auf Ungarisch und Englisch (für andere Sprachen wird Englisch verwendet). Die Namen der Ereignisse übersetzt die Integration selbst.
@@ -151,8 +173,8 @@ Entitäts-IDs hängen vom Namen des Orts und der Sprache von Home Assistant ab.
 
 ## Weiteres Land hinzufügen
 
-1. `custom_components/weather_warnings/providers/<dienst>.py`: eine Unterklasse von `Provider`, die Warnungen für alle Gebiete des Landes liefert (`ProviderData`) und die Sprachen der Quelle angibt (`languages`).
-2. `custom_components/weather_warnings/data/<land>.json`: Gebiete mit Namen und Grenzen (WGS84), siehe `scripts/build_geodata.py`.
+1. `custom_components/zapny_weather_warnings/providers/<dienst>.py`: eine Unterklasse von `Provider`, die Warnungen für alle Gebiete des Landes liefert (`ProviderData`) und die Sprachen der Quelle angibt (`languages`).
+2. `custom_components/zapny_weather_warnings/data/<land>.json`: Gebiete mit Namen und Grenzen (WGS84), siehe `scripts/build_geodata.py`.
 3. Ein Eintrag in `providers/__init__.py`, der Landesname in den Übersetzungen (`selector.country`) und die Ereignisnamen in `phenomena.py`.
 4. Tests mit gespeicherten Daten in `tests/fixtures/` und eine Prüfung in `scripts/live_check.py`.
 
@@ -160,7 +182,7 @@ Veröffentlicht der Dienst seine Warnungen bei MeteoAlarm, lässt sich `provider
 
 ## Logo
 
-Symbol und Logo werden mit der Integration in [`custom_components/weather_warnings/brand/`](../custom_components/weather_warnings/brand) ausgeliefert. Home Assistant 2026.3 und neuer zeigt sie automatisch an; ältere Versionen zeigen einen grauen Platzhalter. SVG-Quellen liegen in [`brand/`](../brand).
+Symbol und Logo werden mit der Integration in [`custom_components/zapny_weather_warnings/brand/`](../custom_components/zapny_weather_warnings/brand) ausgeliefert. Home Assistant 2026.3 und neuer zeigt sie automatisch an; ältere Versionen zeigen einen grauen Platzhalter. SVG-Quellen liegen in [`brand/`](../brand).
 
 ## Entwicklung
 
@@ -183,3 +205,12 @@ python scripts/live_check.py     # Prüfung gegen Live-Daten
 * Warnungen für Kroatien, Slowenien und die Ukraine: © DHMZ, © ARSO, © UHMC, über [MeteoAlarm](https://feeds.meteoalarm.org/) (EUMETNET, CC BY 4.0)
 * Grenzen der kroatischen Gespanschaften und ukrainischen Oblaste: [Natural Earth](https://www.naturalearthdata.com/) (gemeinfrei); Warnregionen Sloweniens: ARSO über MeteoAlarm
 * Database: Meteorological Database, HungaroMet Nonprofit Zrt.: Warnungen ([odp.met.hu](https://odp.met.hu/)) und die Bezirkskarte der Warnseite, georeferenziert anhand der Komitatsgrenzen aus Natural Earth
+
+## Unterstützung
+
+- Fehler und Ideen: [Issues](https://github.com/zapny-ha/zapny-weather-warnings/issues)
+- Bitte Home-Assistant-Version, Version der Integration und ein Log angeben (Einstellungen → System → Protokolle).
+- Dokumentation und Neuigkeiten: [zapny.eu](https://zapny.eu)
+
+---
+<sub>Zapny is an independent project and is not affiliated with Home Assistant or Nabu Casa. / Zapny je nezávislý projekt, nie je spojený s Home Assistant ani Nabu Casa.</sub>

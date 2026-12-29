@@ -33,10 +33,10 @@
         }
       },
       "area_select": {
-        "title": "Okres / ORP / powiat / Kreis / Gemeinde / županija / regija / oblast / járás",
-        "description": "Obszary według podziału stosowanego przez {provider}.",
+        "title": "Obszar",
+        "description": "{provider} wydaje ostrzeżenia dla tych obszarów, na przykład powiatów w Polsce, okresów na Słowacji lub ORP w Czechach. Wybierz ten, który chcesz obserwować.",
         "data": {
-          "area": "Okres / ORP / powiat / Kreis / Gemeinde / županija / regija / oblast / járás",
+          "area": "Obszar",
           "name": "Nazwa (opcjonalnie)"
         }
       },
@@ -185,7 +185,7 @@
   "issues": {
     "source_format": {
       "title": "{provider}: zmienił się format danych",
-      "description": "Nie można odczytać ostrzeżeń z {provider}, ponieważ źródło zmieniło format danych ({error}). Do czasu aktualizacji integracji ostrzeżenia dla tych lokalizacji są niedostępne. Sprawdź, czy w HACS jest dostępna aktualizacja Weather Warnings."
+      "description": "Nie można odczytać ostrzeżeń z {provider}, ponieważ źródło zmieniło format danych ({error}). Do czasu aktualizacji integracji ostrzeżenia dla tych lokalizacji są niedostępne. Sprawdź, czy w HACS jest dostępna aktualizacja Zapny Weather Warnings."
     }
   }
 }

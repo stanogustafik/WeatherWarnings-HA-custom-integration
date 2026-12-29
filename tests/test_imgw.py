@@ -5,8 +5,8 @@ from zoneinfo import ZoneInfo
 
 import pytest
 
-from custom_components.weather_warnings.providers.base import ProviderFormatError
-from custom_components.weather_warnings.providers.imgw import parse_warnings
+from custom_components.zapny_weather_warnings.providers.base import ProviderFormatError
+from custom_components.zapny_weather_warnings.providers.imgw import parse_warnings
 
 from .conftest import load_fixture
 

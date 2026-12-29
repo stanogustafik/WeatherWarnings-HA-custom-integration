@@ -2,7 +2,7 @@
 
 import pytest
 
-from custom_components.weather_warnings.geo import get_area, load_areas, locate, point_inside
+from custom_components.zapny_weather_warnings.geo import get_area, load_areas, locate, point_inside
 
 COUNTRIES = ["sk", "cz", "pl", "de", "at"]
 

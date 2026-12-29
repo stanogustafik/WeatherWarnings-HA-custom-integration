@@ -19,7 +19,7 @@ from pathlib import Path
 
 import aiohttp
 
-ROOT = Path(__file__).resolve().parent.parent / "custom_components" / "weather_warnings"
+ROOT = Path(__file__).resolve().parent.parent / "custom_components" / "zapny_weather_warnings"
 
 # Načítanie zdrojov bez __init__.py integrácie (ten importuje Home Assistant)
 pkg = types.ModuleType("ww")

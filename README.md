@@ -1,10 +1,22 @@
-<p align="center"><img src="custom_components/weather_warnings/brand/logo@2x.png" alt="Weather Warnings" width="380"></p>
+<p align="center">
+  <img src="custom_components/zapny_weather_warnings/brand/icon.png" width="128" alt="Zapny">
+</p>
 
-**English** | [Slovensky](docs/README.sk.md) | [Česky](docs/README.cs.md) | [Polski](docs/README.pl.md) | [Deutsch](docs/README.de.md)
+<h1 align="center">Zapny Weather Warnings</h1>
 
-# Weather Warnings for Home Assistant
+<p align="center"><b>English</b> · <a href="docs/README.sk.md">Slovensky</a> · <a href="docs/README.cs.md">Česky</a> · <a href="docs/README.pl.md">Polski</a> · <a href="docs/README.de.md">Deutsch</a> · <a href="https://zapny.eu">zapny.eu</a></p>
+
+<p align="center">
+  <a href="https://hacs.xyz"><img src="https://img.shields.io/badge/HACS-Custom-orange.svg" alt="HACS Custom"></a>
+  <img src="https://img.shields.io/github/v/release/zapny-ha/zapny-weather-warnings" alt="Release">
+</p>
 
 This integration brings **official severe weather warnings from national meteorological services** into Home Assistant for a specific area (district, ORP, county …). It creates sensors and a calendar showing what is in effect **right now**, what is **coming next**, and which warnings are issued for **today, tomorrow and the day after**, including the full warning text.
+
+Part of the [Zapny](https://zapny.eu) family: small, dependable add-ons for Home Assistant. The matching dashboard card is [Zapny Weather Warnings Card](https://github.com/zapny-ha/zapny-weather-warnings-card).
+
+> [!NOTE]
+> The integration passes on what the meteorological services publish. It does not replace their official warnings, and a source can be late or unavailable.
 
 The goal is to cover as many European countries as possible. Currently supported:
 
@@ -24,11 +36,21 @@ The goal is to cover as many European countries as possible. Currently supported
 
 **HACS:** HACS → Integrations → ⋮ → *Custom repositories* → `https://github.com/zapny-ha/zapny-weather-warnings`, category *Integration* → install → restart Home Assistant.
 
-**Manual:** copy the `custom_components/weather_warnings` folder to `config/custom_components/` and restart Home Assistant.
+**Manual:** copy the `custom_components/zapny_weather_warnings` folder to `config/custom_components/` and restart Home Assistant.
+
+**Card:** [Zapny Weather Warnings Card](https://github.com/zapny-ha/zapny-weather-warnings-card) shows one location on one card (install it from HACS as a *Dashboard*).
+
+## Upgrading from Weather Warnings 0.9 or older
+
+Version 0.10 renames the integration to `zapny_weather_warnings`. Home Assistant treats it as a new integration, so existing locations do not move over:
+
+1. Update in HACS and restart Home Assistant.
+2. Add your locations again under **Zapny Weather Warnings**. The new entities get new IDs; update automations and dashboards (the card needs version 0.8 or newer and `type: custom:zapny-weather-warnings-card`).
+3. Delete the old **Weather Warnings** entries and, if it is still there, the folder `config/custom_components/weather_warnings`, then restart again.
 
 ## Adding a location
 
-**Settings → Devices & services → Add integration → “Weather Warnings”**, then choose how the location is determined:
+**Settings → Devices & services → Add integration → “Zapny Weather Warnings”**, then choose how the location is determined:
 
 | Method | What it does |
 |---|---|
@@ -37,11 +59,11 @@ The goal is to cover as many European countries as possible. Currently supported
 | **Country and area from a list** | Pick a country, then a district / ORP / county. |
 | **Person or device** | Follows a `person.*` or `device_tracker.*` (e.g. a phone with the Companion app). When it moves, warnings switch to the new area, even across countries. Outside supported countries the warnings are *unavailable* and the District sensor shows “Outside supported area”. |
 
-You can add as many locations as you like (e.g. two districts) via **Weather Warnings → Add service**. Each location is a separate device with its own entities. Source data is downloaded once per country and shared by all locations.
+You can add as many locations as you like (e.g. two districts) via **Zapny Weather Warnings → Add service**. Each location is a separate device with its own entities. Source data is downloaded once per country and shared by all locations.
 
 ## Options
 
-In the location options (**Weather Warnings → ⚙️**) you can set:
+In the location options (**Zapny Weather Warnings → ⚙️**) you can set:
 
 * **Warning language**: *Same as Home Assistant* (default), Slovak, Czech, Polish, German, Croatian, Slovenian, Ukrainian, Hungarian or English. This applies to phenomenon names, the text in sensor states and the calendar. Entity names follow the Home Assistant language.
   * The full warning text comes from the source: SHMÚ publishes it in Slovak only, ČHMÚ in Czech and English (Czech is used for Slovak), IMGW in Polish only, DWD in German only, GeoSphere in German and English (English is used for languages other than German), DHMZ, ARSO and UHMC in their own language and English (English is used for other languages), HungaroMet in Hungarian and English (English is used for other languages). Phenomenon names are translated by the integration.
@@ -142,8 +164,8 @@ Entity IDs depend on the location name and the Home Assistant language.
 
 ## Adding another country
 
-1. `custom_components/weather_warnings/providers/<service>.py`: a `Provider` subclass returning warnings for all areas of the country (`ProviderData`) and listing the languages the source publishes (`languages`).
-2. `custom_components/weather_warnings/data/<country>.json`: areas with names and boundaries (WGS84), see `scripts/build_geodata.py`.
+1. `custom_components/zapny_weather_warnings/providers/<service>.py`: a `Provider` subclass returning warnings for all areas of the country (`ProviderData`) and listing the languages the source publishes (`languages`).
+2. `custom_components/zapny_weather_warnings/data/<country>.json`: areas with names and boundaries (WGS84), see `scripts/build_geodata.py`.
 3. An entry in `providers/__init__.py`, the country name in translations (`selector.country`) and phenomenon names in `phenomena.py`.
 4. Tests with saved data in `tests/fixtures/` and a check in `scripts/live_check.py`.
 
@@ -151,7 +173,7 @@ If the service publishes its warnings on MeteoAlarm, `providers/meteoalarm.py` c
 
 ## Logo
 
-The icon and logo ship inside the integration in [`custom_components/weather_warnings/brand/`](custom_components/weather_warnings/brand). Home Assistant 2026.3 and newer show them automatically; older versions show a grey placeholder. SVG sources are in [`brand/`](brand).
+The icon and logo ship inside the integration in [`custom_components/zapny_weather_warnings/brand/`](custom_components/zapny_weather_warnings/brand). Home Assistant 2026.3 and newer show them automatically; older versions show a grey placeholder. SVG sources are in [`brand/`](brand).
 
 ## Development
 
@@ -174,3 +196,12 @@ python scripts/live_check.py     # check against live data
 * Warnings for Croatia, Slovenia and Ukraine: © DHMZ, © ARSO, © UHMC, via [MeteoAlarm](https://feeds.meteoalarm.org/) (EUMETNET, CC BY 4.0)
 * County boundaries of Croatia and oblast boundaries of Ukraine: [Natural Earth](https://www.naturalearthdata.com/) (public domain); warning regions of Slovenia: ARSO via MeteoAlarm
 * Database: Meteorological Database, HungaroMet Nonprofit Zrt.: warnings ([odp.met.hu](https://odp.met.hu/)) and the district map of the warnings page, georeferenced to county boundaries from Natural Earth
+
+## Support
+
+- Bugs and ideas: [Issues](https://github.com/zapny-ha/zapny-weather-warnings/issues)
+- Please include your Home Assistant version, the integration version and a log (Settings → System → Logs).
+- Docs and news: [zapny.eu](https://zapny.eu)
+
+---
+<sub>Zapny is an independent project and is not affiliated with Home Assistant or Nabu Casa. / Zapny je nezávislý projekt, nie je spojený s Home Assistant ani Nabu Casa.</sub>

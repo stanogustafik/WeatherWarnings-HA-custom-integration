@@ -7,7 +7,7 @@ from homeassistant.core import HomeAssistant, ServiceCall, SupportsResponse
 from homeassistant.data_entry_flow import FlowResultType
 from homeassistant.exceptions import HomeAssistantError
 
-from custom_components.weather_warnings import texts
+from custom_components.zapny_weather_warnings import texts
 
 from .test_integration import _setup, _state, frozen, site  # noqa: F401
 

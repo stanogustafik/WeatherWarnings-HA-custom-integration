@@ -33,10 +33,10 @@
         }
       },
       "area_select": {
-        "title": "District / ORP / county / Kreis / Gemeinde / županija / regija / oblast / járás",
-        "description": "Areas as used by {provider}.",
+        "title": "Area",
+        "description": "{provider} issues warnings for these areas, for example districts in Slovakia, ORP in Czechia or counties in Poland. Choose the one you want to watch.",
         "data": {
-          "area": "District / ORP / county / Kreis / Gemeinde / županija / regija / oblast / járás",
+          "area": "Area",
           "name": "Name (optional)"
         }
       },
@@ -185,7 +185,7 @@
   "issues": {
     "source_format": {
       "title": "{provider}: data format changed",
-      "description": "Weather warnings from {provider} cannot be read because the source changed its format ({error}). Warnings for affected locations are unavailable until the integration is updated. Please check for an update of Weather Warnings in HACS."
+      "description": "Weather warnings from {provider} cannot be read because the source changed its format ({error}). Warnings for affected locations are unavailable until the integration is updated. Please check for an update of Zapny Weather Warnings in HACS."
     }
   }
 }

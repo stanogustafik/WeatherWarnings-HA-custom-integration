@@ -275,5 +275,7 @@ class WarningsSensor(WarningsEntity, SensorEntity):
     @property
     def icon(self) -> str | None:
         if self.entity_description.is_level:
+            if self.native_value is None:  # no data: do not suggest a warning
+                return "mdi:shield-off-outline"
             return LEVEL_ICONS.get(self.native_value, "mdi:alert")
         return super().icon

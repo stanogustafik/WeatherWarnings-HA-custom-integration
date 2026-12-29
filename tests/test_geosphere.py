@@ -4,10 +4,10 @@ from datetime import datetime, timezone
 
 import pytest
 
-from custom_components.weather_warnings.geo import load_areas
-from custom_components.weather_warnings.phenomena import phenomenon_name
-from custom_components.weather_warnings.providers.base import ProviderFormatError
-from custom_components.weather_warnings.providers.geosphere import apply_details, parse_status
+from custom_components.zapny_weather_warnings.geo import load_areas
+from custom_components.zapny_weather_warnings.phenomena import phenomenon_name
+from custom_components.zapny_weather_warnings.providers.base import ProviderFormatError
+from custom_components.zapny_weather_warnings.providers.geosphere import apply_details, parse_status
 
 from .conftest import load_fixture
 

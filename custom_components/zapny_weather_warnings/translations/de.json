@@ -33,10 +33,10 @@
         }
       },
       "area_select": {
-        "title": "Okres / ORP / powiat / Kreis / Gemeinde / županija / regija / oblast / járás",
-        "description": "Gebiete, wie sie {provider} verwendet.",
+        "title": "Gebiet",
+        "description": "{provider} gibt Warnungen für diese Gebiete aus, zum Beispiel Kreise in Deutschland oder Gemeinden in Österreich. Wählen Sie das Gebiet, das Sie beobachten möchten.",
         "data": {
-          "area": "Okres / ORP / powiat / Kreis / Gemeinde / županija / regija / oblast / járás",
+          "area": "Gebiet",
           "name": "Name (optional)"
         }
       },
@@ -185,7 +185,7 @@
   "issues": {
     "source_format": {
       "title": "{provider}: Datenformat geändert",
-      "description": "Die Wetterwarnungen von {provider} können nicht gelesen werden, weil die Quelle ihr Format geändert hat ({error}). Warnungen für betroffene Orte sind bis zu einem Update der Integration nicht verfügbar. Bitte prüfe in HACS, ob es ein Update für Weather Warnings gibt."
+      "description": "Die Wetterwarnungen von {provider} können nicht gelesen werden, weil die Quelle ihr Format geändert hat ({error}). Warnungen für betroffene Orte sind bis zu einem Update der Integration nicht verfügbar. Bitte prüfe in HACS, ob es ein Update für Zapny Weather Warnings gibt."
     }
   }
 }
