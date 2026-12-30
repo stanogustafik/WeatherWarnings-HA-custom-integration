@@ -7,7 +7,7 @@
 <p align="center"><a href="../README.md">English</a> · <a href="README.sk.md">Slovensky</a> · <b>Česky</b> · <a href="README.pl.md">Polski</a> · <a href="README.de.md">Deutsch</a> · <a href="https://zapny.eu">zapny.eu</a></p>
 
 <p align="center">
-  <a href="https://hacs.xyz"><img src="https://img.shields.io/badge/HACS-Custom-orange.svg" alt="HACS Custom"></a>
+  <a href="https://www.home-assistant.io/integrations/marketplace/"><img src="https://img.shields.io/badge/Marketplace-Custom-orange.svg" alt="Marketplace: custom repository"></a>
   <img src="https://img.shields.io/github/v/release/zapny-ha/zapny-weather-warnings" alt="Release">
 </p>
 
@@ -34,17 +34,17 @@ Cílem je postupně pokrýt co nejvíce evropských zemí. Zatím podporované:
 
 ## Instalace
 
-**HACS:** HACS → Integrace → ⋮ → *Custom repositories* → `https://github.com/zapny-ha/zapny-weather-warnings`, kategorie *Integration* → nainstalovat → restartovat HA.
+**Marketplace:** Otevřete **Nastavení → Marketplace**, zvolte **Přidat z odkazu** a vložte `https://github.com/zapny-ha/zapny-weather-warnings`. Nainstalujte ji a restartujte Home Assistant. V Home Assistantu 2026.10 a starším přidejte stejný odkaz v HACS přes **Custom repositories**, typ **Integration**.
 
 **Ručně:** složku `custom_components/zapny_weather_warnings` zkopírujte do `config/custom_components/` a restartujte HA.
 
-**Karta:** [Zapny Weather Warnings Card](https://github.com/zapny-ha/zapny-weather-warnings-card) ukáže jednu lokalitu na jedné kartě (v HACS ji nainstalujte jako *Dashboard*).
+**Karta:** [Zapny Weather Warnings Card](https://github.com/zapny-ha/zapny-weather-warnings-card) ukáže jednu lokalitu na jedné kartě (nainstalujte ji z Marketplace stejně).
 
 ## Přechod z Weather Warnings 0.9 a starších
 
 Verze 0.10 přejmenovává integraci na `zapny_weather_warnings`. Home Assistant ji bere jako novou integraci, proto se stávající lokality nepřenesou:
 
-1. Aktualizujte v HACS a restartujte Home Assistant.
+1. Aktualizujte v Marketplace a restartujte Home Assistant.
 2. Lokality přidejte znovu v **Zapny Weather Warnings**. Nové entity mají nová ID; upravte automatizace a dashboardy (karta potřebuje verzi 0.8 nebo novější a `type: custom:zapny-weather-warnings-card`).
 3. Odstraňte staré záznamy **Weather Warnings** a pokud ještě existuje, i složku `config/custom_components/weather_warnings`, pak znovu restartujte.
 
