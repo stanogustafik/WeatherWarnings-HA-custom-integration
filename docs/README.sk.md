@@ -203,5 +203,9 @@ python scripts/live_check.py     # kontrola proti živým dátam
 - Pri hlásení uveď verziu Home Assistantu, verziu integrácie a log (Nastavenia → Systém → Záznamy).
 - Dokumentácia a novinky: [zapny.eu](https://zapny.eu)
 
+## Licencia
+
+Kód je pod [licenciou MIT](../LICENSE). Výstrahy a mapové dáta v `custom_components/zapny_weather_warnings/data` majú podmienky svojich zdrojov, uvedených vyššie.
+
 ---
 <sub>Zapny is an independent project and is not affiliated with Home Assistant or Nabu Casa. / Zapny je nezávislý projekt, nie je spojený s Home Assistant ani Nabu Casa.</sub>
