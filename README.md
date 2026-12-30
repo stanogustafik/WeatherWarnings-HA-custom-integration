@@ -7,7 +7,7 @@
 <p align="center"><b>English</b> · <a href="docs/README.sk.md">Slovensky</a> · <a href="docs/README.cs.md">Česky</a> · <a href="docs/README.pl.md">Polski</a> · <a href="docs/README.de.md">Deutsch</a> · <a href="https://zapny.eu">zapny.eu</a></p>
 
 <p align="center">
-  <a href="https://hacs.xyz"><img src="https://img.shields.io/badge/HACS-Custom-orange.svg" alt="HACS Custom"></a>
+  <a href="https://www.home-assistant.io/integrations/marketplace/"><img src="https://img.shields.io/badge/Marketplace-Custom-orange.svg" alt="Marketplace: custom repository"></a>
   <img src="https://img.shields.io/github/v/release/zapny-ha/zapny-weather-warnings" alt="Release">
 </p>
 
@@ -34,17 +34,17 @@ The goal is to cover as many European countries as possible. Currently supported
 
 ## Installation
 
-**HACS:** HACS → Integrations → ⋮ → *Custom repositories* → `https://github.com/zapny-ha/zapny-weather-warnings`, category *Integration* → install → restart Home Assistant.
+**Marketplace:** Go to **Settings → Marketplace**, select **Add from link** and enter `https://github.com/zapny-ha/zapny-weather-warnings`. Install it and restart Home Assistant. On Home Assistant 2026.10 or older, add the same link in HACS under **Custom repositories**, type **Integration**.
 
 **Manual:** copy the `custom_components/zapny_weather_warnings` folder to `config/custom_components/` and restart Home Assistant.
 
-**Card:** [Zapny Weather Warnings Card](https://github.com/zapny-ha/zapny-weather-warnings-card) shows one location on one card (install it from HACS as a *Dashboard*).
+**Card:** [Zapny Weather Warnings Card](https://github.com/zapny-ha/zapny-weather-warnings-card) shows one location on one card (install it from the Marketplace the same way).
 
 ## Upgrading from Weather Warnings 0.9 or older
 
 Version 0.10 renames the integration to `zapny_weather_warnings`. Home Assistant treats it as a new integration, so existing locations do not move over:
 
-1. Update in HACS and restart Home Assistant.
+1. Update in the Marketplace and restart Home Assistant.
 2. Add your locations again under **Zapny Weather Warnings**. The new entities get new IDs; update automations and dashboards (the card needs version 0.8 or newer and `type: custom:zapny-weather-warnings-card`).
 3. Delete the old **Weather Warnings** entries and, if it is still there, the folder `config/custom_components/weather_warnings`, then restart again.
 
