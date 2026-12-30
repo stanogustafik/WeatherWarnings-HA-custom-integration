@@ -203,5 +203,9 @@ python scripts/live_check.py     # check against live data
 - Please include your Home Assistant version, the integration version and a log (Settings → System → Logs).
 - Docs and news: [zapny.eu](https://zapny.eu)
 
+## License
+
+The code is under the [MIT license](LICENSE). The warnings and the map data in `custom_components/zapny_weather_warnings/data` keep the terms of their sources, listed under [Data sources](#data-sources).
+
 ---
 <sub>Zapny is an independent project and is not affiliated with Home Assistant or Nabu Casa. / Zapny je nezávislý projekt, nie je spojený s Home Assistant ani Nabu Casa.</sub>
